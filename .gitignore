@@ -1,0 +1,8 @@
+# browser profiles and checker output, rebuilt on every run
+.taste-skill/chrome-*/
+.taste-skill/consistency/
+.taste-skill/gate/
+.taste-skill/found.json
+shots/layout/
+shots/1440.png
+shots/390.png
