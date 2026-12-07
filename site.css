@@ -1,0 +1,115 @@
+/* PoNy's Miches: the site's own layer over the kit (assets/ stays untouched).
+   1. teals on a black ground  2. sections sized to their content  3. the opening-hours table
+   4. the font switch (four pairings)  5. parts that sized themselves to a screen */
+
+/* ------------------------------------------------------------------ 1. teals on black */
+:root {
+  --teal: #2ec4b6;        /* the neon: buttons, links, today's row */
+  --teal-hi: #7fe3d8;     /* headings */
+  --teal-lo: #0f2e2c;     /* tinted panels */
+  color-scheme: dark;
+}
+:root, .ground-base, .ground-surface {
+  --line: color-mix(in oklab, var(--teal) 20%, transparent);
+  --line-strong: color-mix(in oklab, var(--teal) 34%, transparent);
+}
+main h2, .closing__cta h2, main h1:not(.hero h1) { color: var(--teal-hi); }
+#visit .section-head > p.type-moment a { color: var(--teal); }
+.nav { border-bottom-color: color-mix(in oklab, var(--teal) 18%, transparent); }
+.visit--card, .faq > *, .menu-card .panel { --line: color-mix(in oklab, var(--teal) 22%, transparent); }
+@media (min-width: 1024px) {
+  .visit--card { --bg: #0b1d1c; border: 1px solid color-mix(in oklab, var(--teal) 22%, transparent); }
+}
+::selection { background: var(--teal); color: #050707; }
+
+/* ------------------------------------------------------------------ 2. sections sized to their content
+   Every section takes its own height; one even space (--sec) above each one is the only gap between them. */
+:root { --sec: clamp(64px, 7vw, 104px); }
+html main > :is(section, .section):not(.hero, .section--hero),
+html footer.closing { height: auto; min-height: 0; padding: calc(var(--sec) / 2) 0; scroll-margin-top: var(--nav); }
+html footer.closing { padding-bottom: calc(var(--s-7) + var(--bar, 0px)); }
+html main > :is(section, .section):not(.hero, .section--hero) > .wrap,
+html footer.closing > .wrap { flex: none; height: auto; min-height: 0; }
+/* the first section of a sub-page clears the fixed nav */
+html main > section:is(.menu-top, .room-top):not(.hero) { padding-top: calc(var(--nav) + clamp(40px, 5vw, 72px)); }
+/* the screens a phone used to split (.g2m, the close) now simply stack */
+@media (max-width: 639px) {
+  html main > :is(section, .section).g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); }
+  html footer.closing > .wrap,
+  html footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
+}
+footer.closing > .wrap { row-gap: var(--s-8); }
+
+/* the hero: the photograph takes every pixel the words leave (site.js measures the words into --hero-words), so the
+   first screen ends on the button, not on empty ground; without the script the kit's own photograph height stands */
+@media (min-width: 640px) {
+  html main > section.hero--place { --hpadb: clamp(40px, 5vw, 64px); }
+  html main > section.hero--place[style*="--hero-words"] { --photo: max(280px, calc(100svh - var(--nav) - var(--hgap) - var(--hero-words) - var(--hpadb) - var(--bar, 0px))); }
+}
+
+/* ------------------------------------------------------------------ 5. parts that sized themselves to a screen */
+.develop { height: auto !important; aspect-ratio: 4 / 3; }
+.closing__cta > .close__media { flex: none; height: clamp(200px, 28vw, 380px); }
+
+/* ------------------------------------------------------------------ 3. the opening-hours table
+   one row a day-range: the days left, the times right on tabular figures, a rule above each row, the
+   same 44px rows as Parking and Access under it; today in teal with a "Today" tag */
+#visit .visit__head { align-items: center; }
+#visit .visit__head h3 { margin: 0; }
+[data-open-now]:not(:empty) { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 500; }
+[data-open-now]:not(:empty)::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in oklab, currentColor 22%, transparent); }
+.hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; margin: 0; font-variant-numeric: tabular-nums; }
+.hours > dt, .hours > dd { display: flex; align-items: center; min-height: 44px; padding-block: 8px; border-top: 1px solid var(--line); margin: 0; }
+.hours > dd { justify-content: flex-end; text-align: right; padding-left: var(--s-5); white-space: nowrap; }
+.hours > dt { display: block; padding-block: 10px; line-height: 24px; }
+.hours > :is(dt, dd).is-today { color: var(--teal); font-weight: 600; }
+.hours > dt.is-today::after { content: "Today"; width: auto; height: auto; margin: 0; padding: 2px 8px; border-radius: 999px; background: color-mix(in oklab, var(--teal) 18%, transparent);
+  display: inline-block; margin-left: var(--s-3); color: var(--teal); font-size: 12px; font-weight: 600; line-height: 18px; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+#visit .visit { gap: var(--s-5); }
+#visit .visit__rows > li { min-height: 44px; padding-block: 8px; }
+#visit .visit__rows > li:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 639px) {
+  #visit .visit__head { flex-direction: column; align-items: flex-start; gap: var(--s-1, 4px); }
+  #visit .visit { gap: var(--s-4); }
+  .hours > dt.is-today::after { display: none; }
+  #visit .grid--top { row-gap: var(--s-6); }
+}
+
+/* ------------------------------------------------------------------ 4. the font switch
+   html[data-font] swaps the pair; the choice is kept in localStorage (site.js) and set before paint (the head) */
+html[data-font="soft"]   { --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+html[data-font="street"] { --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 500; --display-tracking: -0.03em; }
+html[data-font="bold"]   { --font-display: "Archivo", system-ui, sans-serif; --font-text: "Archivo", system-ui, sans-serif; --display-weight: 600; --display-tracking: -0.025em; }
+
+.type-switch__btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: transparent; color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer;
+  transition: border-color var(--dur, .15s) var(--ease, ease), background-color var(--dur, .15s) var(--ease, ease); }
+.type-switch__btn:hover { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 10%, transparent); }
+.type-switch__btn:active { transform: translateY(1px); }
+.type-switch__btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.type-switch__btn .aa { font: 600 16px/1 var(--font-display); color: var(--teal); }
+
+.type-switch__pop { position: fixed; inset: auto; top: calc(var(--nav) + 8px); right: max(24px, calc((100vw - 1200px) / 2)); margin: 0;
+  width: min(340px, calc(100vw - 32px)); padding: var(--s-4); border: 1px solid var(--line-strong); border-radius: 16px;
+  background: #0a1314; color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.type-switch__pop::backdrop { background: transparent; }
+.type-switch__pop fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.type-switch__pop legend { padding: 0 0 var(--s-3); color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.type-switch__pop label { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 12px; border-radius: 10px; border: 1px solid transparent; cursor: pointer;
+  transition: background-color .15s, border-color .15s; }
+.type-switch__pop label:hover { background: color-mix(in oklab, var(--teal) 8%, transparent); }
+.type-switch__pop label:has(input:checked) { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 12%, transparent); }
+.type-switch__pop label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.type-switch__pop input { grid-row: span 2; accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
+.type-switch__pop .ts-name { font-size: 22px; line-height: 1.15; color: var(--teal-hi); }
+.type-switch__pop .ts-sub { font: 400 13px/1.4 var(--font-text); color: var(--muted); }
+.ts-classic { font-family: "Lora", Georgia, serif; }
+.ts-soft { font-family: "Fraunces", Georgia, serif; }
+.ts-street { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 500; }
+.ts-bold { font-family: "Archivo", system-ui, sans-serif; font-weight: 600; }
+/* a phone: the switch sits in the open menu, full width */
+@media (max-width: 1023px) {
+  .nav.is-open .type-switch { order: 3; width: 100%; }
+  .nav.is-open .type-switch__btn { width: 100%; justify-content: center; height: 48px; }
+  .type-switch__pop { right: 16px; left: 16px; width: auto; }
+}

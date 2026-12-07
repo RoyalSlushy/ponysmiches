@@ -2,23 +2,23 @@
 
 Kind: place (page type place, site-kind other). A seafood-focused Mexican bar and grill in Downtown Phoenix.
 
-Deal: place hero (printed, never dealt) · nav-split · footer-columns · rhythm space · buttons solid · mark stack · offer strip · place trio, dealt and built on room.html (the home page uses story: with the trio and the questions on it, the phone page ran 10 screens, over the place limit of 7) · type moment address · rooms not used (no rooms) · close close-photo · moment picture-develops in #story (moments.mjs pick, first of the first deal; one moment on a five-section page) · palette: the client's own colours through start.mjs brand, a pale aqua ground (#eef4f3) and an ocean-blue accent (#0b6477) taken from the aqua neon and the ocean-blue room in the client's own photographs · type lora (Lora / Nunito Sans), the first pairing dealt for a restaurant · radius square (place).
+Deal: place hero (printed, never dealt) · nav-split · footer-columns · rhythm space · buttons solid · mark stack · offer strip · place trio, dealt and built on room.html (the home page uses story: with the trio and the questions on it, the phone page ran 10 screens, over the place limit of 7) · type moment address · rooms not used (no rooms) · close close-photo · moment picture-develops in #story (moments.mjs pick, first of the first deal; one moment on a five-section page) · palette: teals on a black ground at the client's request (#050707 ground, #2ec4b6 teal from the aqua neon in their photographs, #7fe3d8 headings), the token block printed by start.mjs brand; the logo recoloured teal · type lora (Lora / Nunito Sans) by default, with a font switch in the nav for three more pairings from the kit's type library: Fraunces / Figtree, Bricolage Grotesque / Figtree, Archivo · radius square (place).
 
 Voice: sensory facts in the second person (copy-registers 7), the story told as a dated scene (8) · Pairs: plain, not loud; warm by fact, never by adjective · Person: "you" for the guest, "we" for the crew; Pony and Analiz by name in the story only · Sentences: 8 to 16 words, one long one in the story · Humour: only the client's own neon line, quoted once · House words: michelada, ceviche, aguachile, tostada, PoNy's, Portland Street · Never: virtue words, invented reviews, a pun on the name.
 
-## Screens (1440x900; phone 390x844 in brackets)
+## Screens
 
-Every picture is the client's own photograph (the zip and the Dropbox folder).
+At the client's request every section takes its own content height, with one even space between sections (site.css: --sec), in place of the skill's one-section-per-screen rule. The hero fills the first screen and its photograph takes what the words leave. Every picture is the client's own photograph.
 
-| # | id | idea | picture (kind) | screens | motion |
-|---|---|---|---|---|---|
-| 1 | hero | what and where, open daily from 11 | the burned-wood portrait wall under the aqua neon, full-bleed (place) | 1 (1) | hero entrance |
-| 2 | visit | the street, the hours, parking, access | the shopfront on opening day, 4:3; the type moment `address` | 1 (1) | open-now line, filled once at load |
-| 3 | menu | the plates and drinks people come for, priced | `strip`: four 1:1 dishes, each a link to its menu group | 1 (2) | hover zoom |
-| 4 | story | tailgate 2020 to Portland Street 2026 | the opening-day crowd, 4:3, `picture-develops` | 1 (1) | picture-develops: the story's photograph develops once |
-| 5 | contact | book a table; footer | `close-photo`, the seafood platter 1:1 | 1 (2) | none |
+| # | id | idea | picture (kind) | motion |
+|---|---|---|---|---|
+| 1 | hero | what and where, open daily from 11 | the burned-wood portrait wall under the aqua neon, full-bleed (place) | hero entrance |
+| 2 | visit | the street, the hours, parking, access | the shopfront on opening day, 4:3; the type moment `address` | open-now line, filled once at load |
+| 3 | menu | the plates and drinks people come for, priced | `strip`: four 1:1 dishes, each a link to its menu group | hover zoom |
+| 4 | story | tailgate 2020 to Portland Street 2026 | the opening-day crowd, 4:3, `picture-develops` | picture-develops: the story's photograph develops once |
+| 5 | contact | book a table; footer | `close-photo`, the seafood platter 1:1 | none |
 
-Home: 5 screens on desktop, 7 on a phone. `menu.html` holds the full menu (three sections); `room.html` holds the room (the dealt trio: the green room, the portrait wall, the tiki bar) and the eight questions.
+Home: about 4.4 screens on desktop, 5.7 on a phone. `menu.html` holds the full menu (three sections); `room.html` holds the room (the dealt trio: the green room, the portrait wall, the tiki bar) and the eight questions.
 
 ## Copy
 
