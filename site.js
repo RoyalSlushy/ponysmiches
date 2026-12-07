@@ -123,3 +123,22 @@ if (neons.length && root.classList.contains('sm')) {
     else nio.observe(el);
   }
 } else neons.forEach((el) => el.classList.add('is-lit'));
+
+/* ---------------------------------------------------------------- the food-and-drink panel: Escape closes it until the pointer
+   leaves the word (the kit opens it on hover and on focus) */
+{
+  const menuItems = [...document.querySelectorAll('.nav__item')].filter((it) => it.querySelector('.nav__menu'));
+  // capture phase: runs before the kit's own Escape handler, which would blur the focused link
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || document.querySelector('.nav.is-open')) return;
+    const item = menuItems.find((it) => it.matches(':hover') || it.contains(document.activeElement));
+    if (!item) return;
+    e.stopPropagation();
+    item.classList.add('is-dismissed');
+    if (item.contains(document.activeElement)) item.querySelector('.nav__link')?.focus();
+  }, true);
+  for (const item of menuItems) {
+    item.addEventListener('pointerleave', () => item.classList.remove('is-dismissed'));
+    item.addEventListener('focusout', (e) => { if (e.relatedTarget && !item.contains(e.relatedTarget)) item.classList.remove('is-dismissed'); });
+  }
+}

@@ -77,12 +77,17 @@ html main > section.hero--cover {
   display: grid; place-items: center; overflow: clip; text-align: center; color: #f2fbfa; background: #050707;
 }
 .hero--cover > .hero__bg { position: absolute; inset: 0; z-index: 0; display: block; overflow: clip; height: auto; border-radius: 0; }
-.hero--cover > .hero__bg > img { display: block; width: 100%; height: 118%; margin-top: -9%; object-fit: cover; object-position: 50% 40%; will-change: transform; }
+.hero--cover > .hero__bg > img { display: block; width: 100%; height: 112%; margin-top: -6%; object-fit: cover; object-position: 50% 50%; will-change: transform;
+  filter: saturate(1.1) contrast(1.05); }
 .hero--cover::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(5,7,7,.82) 0, rgba(5,7,7,.35) 22%, rgba(5,7,7,.45) 55%, rgba(5,7,7,.92) 100%); }
+  background: linear-gradient(180deg, rgba(5,7,7,.72) 0, rgba(5,7,7,.12) 20%, rgba(5,7,7,.12) 62%, rgba(5,7,7,.9) 100%); }
 html main > section.hero--cover > .wrap { position: relative; z-index: 2; height: auto; display: block; }
 .hero--cover .hero-text { display: block; }
-.cover { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); max-width: 980px; margin: 0 auto; will-change: transform, opacity; }
+.cover { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s-5); max-width: 980px; margin: 0 auto; will-change: transform, opacity; }
+/* a soft dark patch behind the words only, so the platter stays bright around them */
+.cover::before { content: ""; position: absolute; z-index: -1; inset: -16% -12% -18%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5,7,7,.78), rgba(5,7,7,.55) 55%, rgba(5,7,7,0)); }
+@media (max-width: 639px) { .cover::before { inset: -14% -18% -16%; background: radial-gradient(closest-side, rgba(5,7,7,.84), rgba(5,7,7,.62) 60%, rgba(5,7,7,0)); } }
 .cover .kicker { font-size: clamp(44px, 5vw, 76px); margin-bottom: 0; }
 .cover__title { margin: 0; color: #f2fbfa; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
 .cover__lead { margin: 0; max-width: 44ch; font-size: var(--t-lead); line-height: 1.5; color: #e4f2f0; }
@@ -256,3 +261,60 @@ html.sm .neon.is-lit { animation: neon-on 1.5s both; }
   72%  { opacity: 1;  text-shadow: 0 0 2px #fff, 0 0 10px #a6f4ec, 0 0 26px #2ec4b6, 0 0 64px rgba(46, 196, 182, .95), 0 0 130px rgba(46, 196, 182, .65); animation-timing-function: ease-in-out; }
   100% { opacity: 1;  text-shadow: 0 0 1px #fff, 0 0 7px #5fd8cc, 0 0 18px #2ec4b6, 0 0 40px rgba(46, 196, 182, .75), 0 0 80px rgba(46, 196, 182, .45); }
 }
+
+/* ------------------------------------------------------------------ 12. address, phone and booking details (critique F1, F2, F9, F12, F14) */
+.cover__note { margin: calc(var(--s-2) * -1) 0 0; font-size: 14px; color: #d3e6e3; }
+#visit .type-moment { margin: 0; }
+address { font-style: normal; }
+.visit__addr { margin: var(--s-5) auto 0; font-size: var(--t-lead); color: var(--ink); }
+.links-row--centre { justify-content: center; margin-top: var(--s-4); }
+#visit .visit__rows a { color: var(--teal); text-decoration: none; }
+#visit .visit__rows a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.band__lead { max-width: 52ch; margin-inline: auto; }
+.btn-row--centre { justify-content: center; }
+.footer__addr { margin: 0 0 var(--s-3); color: var(--ink); line-height: 1.5; }
+.footer__map-bar address { color: var(--ink); }
+/* the phone number sits in the nav only while the phone menu is open */
+.nav__call { display: none; }
+@media (max-width: 1023px) { .nav.is-open .nav__call { display: inline-flex; } }
+
+/* ------------------------------------------------------------------ 13. nav, dots and the phone bar (critique F3, F8, F18, F19) */
+/* 1024 to 1199: the split nav's words would run into the centred logo, so they tighten and Order pickup
+   steps out (it stays in the hero, the phone bar and the footer) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav__links .nav__link, .nav__actions > .nav__link { letter-spacing: .06em; font-size: 12px; }
+  .nav__actions > .nav__link:not(.nav__call) { display: none; }
+  .nav__logo img.logo { height: 34px; }
+}
+/* the food-and-drink panel waits longer before opening, so a pointer passing over the word does not drop it
+   over the hero; Escape closes it (site.js) */
+@media (min-width: 1024px) {
+  html .nav .nav__item:hover > .nav__menu { transition-delay: 320ms, 320ms, 320ms; }
+  html .nav .nav__item.is-dismissed > .nav__menu { opacity: 0; visibility: hidden; transform: translateY(-6px); transition-delay: 0s; }
+}
+/* each dot names its section on hover and focus */
+.dots a::before { content: attr(aria-label); position: absolute; right: 22px; top: 50%; translate: 0 -50%; padding: 4px 10px; border-radius: 999px;
+  background: color-mix(in oklab, #050707 85%, transparent); color: #e4f2f0; font: 600 12px/1.4 var(--font-text); letter-spacing: .1em;
+  text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 6px -50%; transition: opacity .2s, translate .2s; pointer-events: none; }
+.dots a:is(:hover, :focus-visible)::before { opacity: 1; translate: 0 -50%; }
+/* the phone bar: Book a table first, Order pickup beside it */
+.actionbar .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* ------------------------------------------------------------------ 14. content (critique F7, F11, F13, F17) */
+/* each dish and drink photograph carries its name and price on a dark tag at its foot */
+:is(.dish-grid, .drinks__pair) > a { position: relative; }
+.dish-tag { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3);
+  padding: 8px 12px; border-radius: var(--r-sm, 4px); background: rgba(5, 7, 7, .82); color: #f2fbfa; font-size: 14px; font-weight: 600; line-height: 1.3;
+  backdrop-filter: blur(6px); }
+.dish-tag > span:last-child { color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 639px) { .dish-tag { left: 6px; right: 6px; bottom: 6px; padding: 6px 8px; font-size: 12.5px; flex-direction: column; gap: 0; } }
+/* the sign band: the client's own neon words, Spanish, over the wall they hang on */
+.band--sign .band__title { max-width: 18ch; }
+.band--sign .band__lead { margin: var(--s-4) 0 0; }
+/* on a phone each band keeps its subject: its own crop point (style="--mpos"), the photograph's whole height */
+@media (max-width: 639px) {
+  .band__media > img { object-position: var(--mpos, 50% 50%); }
+}
+/* a long value (the address) wraps beside its label instead of running into it */
+#visit .visit__rows > li > :first-child { flex: none; margin-right: var(--s-5); }
+#visit .visit__rows > li > :last-child { text-align: right; }

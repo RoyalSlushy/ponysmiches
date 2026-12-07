@@ -199,36 +199,28 @@
   [
    "hero-food-1440.webp",
    1440,
-   720,
-   140
+   960,
+   178
   ],
   [
    "hero-food-1920.webp",
    1920,
-   960,
-   206
-  ]
- ],
- "hero-food-tablet": [
-  [
-   "hero-food-tablet-1100.webp",
-   1100,
-   880,
-   138
-  ],
-  [
-   "hero-food-tablet-1600.webp",
-   1600,
    1280,
-   233
+   263
   ]
  ],
  "hero-food-phone": [
   [
+   "hero-food-phone-1024.webp",
+   1024,
+   1280,
+   164
+  ],
+  [
    "hero-food-phone-780.webp",
    780,
    975,
-   110
+   113
   ]
  ]
 }

@@ -5,8 +5,8 @@
    "width": 1440,
    "height": 900,
    "navH": 72,
-   "scrollHeight": 7395,
-   "screens": 8.22,
+   "scrollHeight": 7383,
+   "screens": 8.2,
    "sections": [
     {
      "n": 1,
@@ -62,9 +62,9 @@
      "id": "menu",
      "cls": "section",
      "top": 2283,
-     "h": 948,
-     "hScreens": 1.05,
-     "offGrid": 48,
+     "h": 934,
+     "hScreens": 1.04,
+     "offGrid": 34,
      "tiles": [
       {
        "file": "desktop-sec-04-a.jpg",
@@ -72,7 +72,7 @@
       },
       {
        "file": "desktop-sec-04-b.jpg",
-       "scrollY": 2331
+       "scrollY": 2317
       }
      ]
     },
@@ -80,15 +80,15 @@
      "n": 5,
      "tag": "section",
      "id": "",
-     "cls": "band",
-     "top": 3230,
+     "cls": "band band--sign",
+     "top": 3216,
      "h": 612,
      "hScreens": 0.68,
      "offGrid": 612,
      "tiles": [
       {
        "file": "desktop-sec-05-a.jpg",
-       "scrollY": 3230
+       "scrollY": 3216
       }
      ]
     },
@@ -97,14 +97,14 @@
      "tag": "section",
      "id": "drinks",
      "cls": "section",
-     "top": 3842,
-     "h": 873,
-     "hScreens": 0.97,
-     "offGrid": 873,
+     "top": 3828,
+     "h": 795,
+     "hScreens": 0.88,
+     "offGrid": 795,
      "tiles": [
       {
        "file": "desktop-sec-06-a.jpg",
-       "scrollY": 3842
+       "scrollY": 3828
       }
      ]
     },
@@ -113,18 +113,18 @@
      "tag": "section",
      "id": "visit",
      "cls": "section",
-     "top": 4716,
-     "h": 934,
-     "hScreens": 1.04,
-     "offGrid": 34,
+     "top": 4624,
+     "h": 1013,
+     "hScreens": 1.13,
+     "offGrid": 113,
      "tiles": [
       {
        "file": "desktop-sec-07-a.jpg",
-       "scrollY": 4716
+       "scrollY": 4624
       },
       {
        "file": "desktop-sec-07-b.jpg",
-       "scrollY": 4750
+       "scrollY": 4737
       }
      ]
     },
@@ -133,14 +133,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 5649,
+     "top": 5637,
      "h": 774,
      "hScreens": 0.86,
      "offGrid": 774,
      "tiles": [
       {
        "file": "desktop-sec-08-a.jpg",
-       "scrollY": 5649
+       "scrollY": 5637
       }
      ]
     },
@@ -149,18 +149,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 6423,
+     "top": 6411,
      "h": 972,
      "hScreens": 1.08,
      "offGrid": 72,
      "tiles": [
       {
        "file": "desktop-sec-09-a.jpg",
-       "scrollY": 6423
+       "scrollY": 6411
       },
       {
        "file": "desktop-sec-09-b.jpg",
-       "scrollY": 6495
+       "scrollY": 6483
       }
      ]
     }
@@ -171,8 +171,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 8626,
-   "screens": 10.22,
+   "scrollHeight": 8837,
+   "screens": 10.47,
    "sections": [
     {
      "n": 1,
@@ -196,9 +196,9 @@
      "id": "story",
      "cls": "section",
      "top": 844,
-     "h": 959,
-     "hScreens": 1.14,
-     "offGrid": 115,
+     "h": 908,
+     "hScreens": 1.08,
+     "offGrid": 64,
      "tiles": [
       {
        "file": "mobile-sec-02-a.jpg",
@@ -206,7 +206,7 @@
       },
       {
        "file": "mobile-sec-02-b.jpg",
-       "scrollY": 959
+       "scrollY": 908
       }
      ]
     },
@@ -215,14 +215,14 @@
      "tag": "section",
      "id": "",
      "cls": "band",
-     "top": 1803,
+     "top": 1752,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-03-a.jpg",
-       "scrollY": 1803
+       "scrollY": 1752
       }
      ]
     },
@@ -231,18 +231,18 @@
      "tag": "section",
      "id": "menu",
      "cls": "section",
-     "top": 2647,
-     "h": 1122,
-     "hScreens": 1.33,
-     "offGrid": 278,
+     "top": 2596,
+     "h": 1071,
+     "hScreens": 1.27,
+     "offGrid": 227,
      "tiles": [
       {
        "file": "mobile-sec-04-a.jpg",
-       "scrollY": 2647
+       "scrollY": 2596
       },
       {
        "file": "mobile-sec-04-b.jpg",
-       "scrollY": 2925
+       "scrollY": 2823
       }
      ]
     },
@@ -250,15 +250,15 @@
      "n": 5,
      "tag": "section",
      "id": "",
-     "cls": "band",
-     "top": 3769,
+     "cls": "band band--sign",
+     "top": 3667,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-05-a.jpg",
-       "scrollY": 3769
+       "scrollY": 3667
       }
      ]
     },
@@ -267,18 +267,18 @@
      "tag": "section",
      "id": "drinks",
      "cls": "section",
-     "top": 4613,
-     "h": 1025,
-     "hScreens": 1.21,
-     "offGrid": 181,
+     "top": 4511,
+     "h": 974,
+     "hScreens": 1.15,
+     "offGrid": 130,
      "tiles": [
       {
        "file": "mobile-sec-06-a.jpg",
-       "scrollY": 4613
+       "scrollY": 4511
       },
       {
        "file": "mobile-sec-06-b.jpg",
-       "scrollY": 4794
+       "scrollY": 4641
       }
      ]
     },
@@ -287,18 +287,18 @@
      "tag": "section",
      "id": "visit",
      "cls": "section",
-     "top": 5638,
-     "h": 981,
-     "hScreens": 1.16,
-     "offGrid": 137,
+     "top": 5485,
+     "h": 1196,
+     "hScreens": 1.42,
+     "offGrid": 352,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
-       "scrollY": 5638
+       "scrollY": 5485
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 5775
+       "scrollY": 5837
       }
      ]
     },
@@ -307,14 +307,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 6619,
+     "top": 6680,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-08-a.jpg",
-       "scrollY": 6619
+       "scrollY": 6680
       }
      ]
     },
@@ -323,18 +323,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 7463,
-     "h": 1163,
-     "hScreens": 1.38,
-     "offGrid": 319,
+     "top": 7524,
+     "h": 1313,
+     "hScreens": 1.56,
+     "offGrid": 469,
      "tiles": [
       {
        "file": "mobile-sec-09-a.jpg",
-       "scrollY": 7463
+       "scrollY": 7524
       },
       {
        "file": "mobile-sec-09-b.jpg",
-       "scrollY": 7782
+       "scrollY": 7993
       }
      ]
     }
@@ -342,5 +342,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-07T22:14:34.091Z"
+ "at": "2026-12-07T22:50:25.053Z"
 }
