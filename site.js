@@ -1,36 +1,107 @@
-/* the place hero: its photograph fills what the words leave of the first screen (site.css reads --hero-words);
-   measured again when the words reflow (a resize, another font pairing) */
-const hero = document.querySelector('main > section.hero--place');
-const words = hero && hero.querySelector(':scope > .wrap > .hero-text > .hero__text');
-if (words && 'ResizeObserver' in window) {
-  const wide = matchMedia('(min-width: 640px)');
-  const fit = () => {
-    if (wide.matches) hero.style.setProperty('--hero-words', Math.ceil(words.getBoundingClientRect().height) + 'px');
-    else hero.style.removeProperty('--hero-words');
-  };
-  new ResizeObserver(fit).observe(words);
-  wide.addEventListener('change', fit);
-  fit();
+/* PoNy's Miches: scroll motion after casacorazonrestaurant.com (parallax photographs, reveals as sections come on
+   screen, a nav that turns solid, dots for the section you are in) and the heading-font switch. */
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const moving = () => !still.matches && root.dataset.motion !== 'off';
+
+/* ---------------------------------------------------------------- the nav: clear over the cover, solid once scrolled */
+const cover = document.querySelector('main > .hero--cover');
+if (cover) root.classList.add('has-cover');
+const onScrolled = () => root.classList.toggle('is-scrolled', scrollY > 24);
+addEventListener('scroll', onScrolled, { passive: true });
+onScrolled();
+
+/* ---------------------------------------------------------------- reveals */
+// a sub-page without its own marks: each block of each section reveals
+if (!document.querySelector('[data-reveal]')) {
+  for (const el of document.querySelectorAll('main > section:not(.hero, .band) > .wrap > *, main > section:not(.hero) .faq > *, main > section .groups > *')) {
+    if (!el.closest('[data-reveal]') && !el.querySelector('[data-reveal]')) el.setAttribute('data-reveal', '');
+  }
+}
+const reveals = [...document.querySelectorAll('[data-reveal]')];
+if (moving() && 'IntersectionObserver' in window && reveals.length) {
+  root.classList.add('sm');
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  reveals.forEach((el) => io.observe(el));
+  // whatever is already above the fold shows at once (an anchor link, a reload part-way down)
+  requestAnimationFrame(() => reveals.forEach((el) => { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in'); }));
 }
 
-/* the font switch: four pairings, kept between visits (the head sets html[data-font] before paint) */
-const KEY = 'pm-font';
-const root = document.documentElement;
+/* ---------------------------------------------------------------- parallax */
+const layers = [...document.querySelectorAll('[data-parallax]')];
+if (layers.length) {
+  let ticking = false;
+  const place = () => {
+    ticking = false;
+    const vh = innerHeight;
+    for (const el of layers) {
+      if (!moving()) { el.style.translate = ''; continue; }
+      const k = parseFloat(el.dataset.parallax) || 0;
+      if (el.classList.contains('hero__bg')) {               // the cover: the photograph sinks at k of the scroll
+        el.style.translate = `0 ${Math.round(Math.min(scrollY, vh * 1.2) * k)}px`;
+        continue;
+      }
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -vh * 0.5 || box.top > vh * 1.5) continue;
+      if (el.classList.contains('band__media')) {             // a band: the photograph travels within its own spare height
+        const spare = (el.offsetHeight - el.parentElement.offsetHeight) / 2;
+        const p = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / (vh / 2 + box.height / 2)));
+        el.style.translate = `0 ${Math.round(-p * spare)}px`;
+      } else {                                                // a small photograph drifts against the page
+        const r = el.getBoundingClientRect();
+        const off = r.top - parseFloat(el.style.translate?.split(' ')[1] || 0) + r.height / 2 - vh / 2;
+        el.style.translate = `0 ${Math.round(off * k)}px`;
+      }
+    }
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  still.addEventListener('change', ask);
+  place();
+}
+
+/* ---------------------------------------------------------------- the cover's words drift up and fade as it leaves */
+const words = cover && cover.querySelector('.cover');
+if (words) {
+  let t = false;
+  const drift = () => {
+    t = false;
+    if (!moving()) { words.style.translate = ''; words.style.opacity = ''; return; }
+    const p = Math.min(1, scrollY / (innerHeight * 0.8));
+    words.style.translate = `0 ${Math.round(p * -80)}px`;
+    words.style.opacity = String(1 - p * 0.9);
+  };
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(drift); } }, { passive: true });
+  drift();
+}
+
+/* ---------------------------------------------------------------- dots: the section you are in */
+const dots = [...document.querySelectorAll('.dots a')];
+if (dots.length) {
+  const targets = dots.map((a) => { const id = a.getAttribute('href').slice(1); return id === 'top' ? cover : document.getElementById(id); });
+  const mark = () => {
+    const mid = innerHeight / 2; let on = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= mid) on = i; });
+    dots.forEach((a, i) => { a.classList.toggle('is-active', i === on); if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}
+
+/* ---------------------------------------------------------------- the heading-font switch: four faces from the Adobe kit,
+   kept between visits (the head sets html[data-font] before paint) */
 const pop = document.getElementById('type-pop');
 if (pop) {
-  const now = root.dataset.font || 'classic';
   const radios = [...pop.querySelectorAll('input[name="font"]')];
-  const btnName = document.querySelector('.type-switch__btn .ts-current');
-  const show = (v) => {
-    const r = radios.find((x) => x.value === v) || radios[0];
-    r.checked = true;
-    if (btnName) btnName.textContent = r.dataset.name;
-  };
-  show(now);
+  const show = (v) => { (radios.find((x) => x.value === v) || radios[0]).checked = true; };
+  show(root.dataset.font || 'loos');
   pop.addEventListener('change', (e) => {
     const v = e.target.value;
-    if (v === 'classic') delete root.dataset.font; else root.dataset.font = v;
-    try { localStorage.setItem(KEY, v); } catch {}
+    if (v === 'loos') delete root.dataset.font; else root.dataset.font = v;
+    try { localStorage.setItem('pm-font', v); } catch {}
     show(v);
   });
 }

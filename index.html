@@ -17,7 +17,8 @@
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..600&family=Nunito+Sans:wght@400..600&family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400..600&family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Archivo:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400..700&family=Figtree:wght@400..700&family=Archivo:wght@400..700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/bcx0xsy.css">
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/ui/cards.css"><link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="assets/backgrounds/backgrounds.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
@@ -25,79 +26,26 @@
   --p-accent: #2ec4b6; --p-accent-ink: #050707; --p-action: #2ec4b6; --p-action-ink: #050707;
   --p-inv-bg: #0f2e2c; --p-inv-surface: #15403d; --p-inv-ink: #e4f2f0; --p-inv-muted: #9cc4bf;
   --p-inv-accent: #7fe3d8; --p-inv-accent-ink: #050707; --p-inv-action: #7fe3d8; --p-inv-action-ink: #050707;
-  --font-display: "Lora", Georgia, serif;
+  --font-display: "loos-compressed", "Arial Narrow", Impact, sans-serif;
   --font-text: "Nunito Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
+  --display-weight: 700;
+  --display-tracking: 0.02em;
 }
 </style>
-<script>try{const f=localStorage.getItem('pm-font');if(f&&f!=='classic')document.documentElement.dataset.font=f}catch(e){}</script>
+<script>try{const f=localStorage.getItem('pm-font');if(['shuttle','strenuous','grime'].includes(f))document.documentElement.dataset.font=f}catch(e){}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
-<style>
-  /* the client's wordmark (two lines of type on a transparent ground) in place of the text logo */
-  .nav__logo img.logo { height: 40px; width: auto; }
-  .footer .nav__logo img.logo { height: 56px; }
-  /* the type moment: the street set large under the visit's h2 (sections.md, Designed variety) */
-  .section-head > p.type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; }
-  /* a phone: the link runs from line to line (and is a tall tap target); wider screens keep it inline, its underline under the words */
-  @media (max-width: 639px) { .section-head > p.type-moment a { display: block; } }
-  #visit .section-head { max-width: none; }
-  /* the street's underline is a text line, not a drawn background, so the large link stays words, not a box */
-  #visit .type-moment a { background: none; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em;
-    text-decoration-color: color-mix(in oklab, currentColor 30%, transparent); transition: text-decoration-color var(--dur) var(--ease); }
-  #visit .type-moment a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-  #visit .hours { margin: 0; }
-  /* a phone: the two rows keep their label and value on one 44px line, so the visit screen ends in its photograph */
-  @media (max-width: 639px) { #visit .visit__rows > li { flex-direction: row; align-items: center; justify-content: space-between; padding-block: 0; } #visit .visit__rows > li > :last-child { text-align: right; } }
-  /* the offer: three groups on span-4, the strip of four 1:1 photographs under them, each a link */
-  .menu-group .t-label { font-weight: 500; color: var(--ink); margin-bottom: var(--s-3); }
-  .strip { align-items: start; }
-  .strip > a { display: block; }
-  .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-lg); }
-  /* 640 and up: one 12-column grid for the head row, the three groups and the strip (the two .group wrappers are
-     the phone's two screens and step aside here) */
-  @media (min-width: 640px) {
-    #menu > .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-content: start; }
-    #menu .group { display: contents; }
-    #menu .section-head { grid-column: 1 / -1; }
-    #menu .menu-group { margin-bottom: var(--s-6); }
-    #menu .strip { grid-column: 1 / -1; }
-  }
-  /* a tablet: the groups three-up, the photographs two-up in a wider frame, so the offer fills its one screen */
-  @media (min-width: 640px) and (max-width: 1023px) { #menu .menu-group { grid-column: auto / span 4; } .strip > a { grid-column: auto / span 6; } .strip img { aspect-ratio: 16 / 9; } }
-  /* a phone: two screens, the head row and two groups, then the third group and the strip */
-  @media (max-width: 639px) {
-    #menu .group { gap: var(--s-6); }
-    #menu .section-head { margin-bottom: 0; }
-    #menu .rows > li { padding-block: 12px; }
-    #menu .rows > li:first-child { padding-top: 0; }
-    .strip > a { grid-column: auto / span 6; }
-  }
-  .head-line { font-size: var(--t-body); line-height: 24px; max-width: 46ch; }
-  /* the head row: the h2 on the left line, its line and link from the split line (x 732 at 1440) */
-  @media (min-width: 1024px) { #menu .section-head--split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; } #menu .section-head--split > h2 { grid-column: 1 / span 6; } #menu .section-head--split > .head-line { grid-column: 7 / span 6; } }
-  /* a tablet: the three groups and the four photographs stay in their rows, so the offer holds one screen */
-  @media (min-width: 1024px) { #visit .visit--card { align-self: stretch; } }
-  /* a tablet: the visit photograph a wider frame under the panel, so the screen holds both */
-  @media (max-width: 1023px) { #visit .pl-photo > img { aspect-ratio: 16 / 9; } }
-  /* picture-develops: the story's one photograph on the split's right column, as tall as the text beside it */
-  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
-  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
-  @media (max-width: 639px) { .develop { margin-top: var(--s-5); } }
-</style>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <!-- type: place (page type place, site-kind other)
-     deal: hero place (printed, never dealt), nav nav-split, footer footer-columns, close close-photo, rhythm space,
+     deal: hero cover (full-screen photo, after casacorazonrestaurant.com at the client's request), nav nav-split, footer footer-columns, close close-photo, rhythm space,
            buttons solid, mark stack (favicon), offer strip, place story (the trio moved to room.html: the phone page holds 7 screens), type moment address, rooms none,
-           palette teals on black at the client's request (start.mjs brand), type lora plus a font switch (site.css, site.js), radius square
+           palette teals on black at the client's request (start.mjs brand), headings in the client's Adobe kit (loos-compressed) with a heading-font switch (site.css, site.js), radius square
      moments: picture-develops in #story
      Every photograph is the client's own (Ponys_Miches.zip and the Dropbox shoot). -->
 
@@ -142,11 +90,11 @@
         <button class="type-switch__btn" type="button" popovertarget="type-pop"><span class="aa" aria-hidden="true">Aa</span>Change fonts</button>
         <div class="type-switch__pop" id="type-pop" popover>
           <fieldset>
-            <legend>Fonts</legend>
-            <label><input type="radio" name="font" value="classic" data-name="Classic" checked><span class="ts-name ts-classic">Classic</span><span class="ts-sub">Lora and Nunito Sans</span></label>
-            <label><input type="radio" name="font" value="soft" data-name="Soft serif"><span class="ts-name ts-soft">Soft serif</span><span class="ts-sub">Fraunces and Figtree</span></label>
-            <label><input type="radio" name="font" value="street" data-name="Street"><span class="ts-name ts-street">Street</span><span class="ts-sub">Bricolage Grotesque and Figtree</span></label>
-            <label><input type="radio" name="font" value="bold" data-name="Bold"><span class="ts-name ts-bold">Bold</span><span class="ts-sub">Archivo</span></label>
+            <legend>Heading fonts</legend>
+            <label><input type="radio" name="font" value="loos" data-name="Loos" checked><span class="ts-name ts-loos">Loos Compressed</span><span class="ts-sub">with Nunito Sans</span></label>
+            <label><input type="radio" name="font" value="shuttle" data-name="Shuttleblock"><span class="ts-name ts-shuttle">Shuttleblock</span><span class="ts-sub">Shuttleblock Condensed with Figtree</span></label>
+            <label><input type="radio" name="font" value="strenuous" data-name="Strenuous"><span class="ts-name ts-strenuous">Strenuous</span><span class="ts-sub">with Archivo</span></label>
+            <label><input type="radio" name="font" value="grime" data-name="Fuel Grime"><span class="ts-name ts-grime">Fuel Grime</span><span class="ts-sub">PF Fuel Grime with Nunito Sans</span></label>
           </fieldset>
         </div>
       </div>
@@ -160,29 +108,115 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill>
+  <section class="hero hero--cover" data-enter data-chapter="Welcome" aria-labelledby="hero-h">
+    <picture class="hero__bg" data-parallax="0.35">
       <source media="(max-width: 639px)" srcset="assets/img/hero-phone-780.webp" width="780" height="975">
       <source media="(max-width: 1023px)" srcset="assets/img/hero-tablet-1100.webp 1100w, assets/img/hero-tablet-1640.webp 1640w" sizes="100vw" width="1100" height="880">
-      <img src="assets/img/hero-1440.webp" srcset="assets/img/hero-1440.webp 1440w, assets/img/hero-2160.webp 2160w, assets/img/hero-2880.webp 2880w" sizes="100vw" alt="Two people standing in front of a burned-wood portrait wall, under an aqua neon sign" width="1440" height="720" style="--ly-pos: 50% 40%" fetchpriority="high" data-source="client" data-subject="the dining room">
+      <img src="assets/img/hero-1440.webp" srcset="assets/img/hero-1440.webp 1440w, assets/img/hero-2160.webp 2160w, assets/img/hero-2880.webp 2880w" sizes="100vw" alt="Two people standing in front of a burned-wood portrait wall, under an aqua neon sign" width="1440" height="720" fetchpriority="high" data-source="client" data-subject="the dining room">
     </picture>
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Mexican seafood bar in Downtown Phoenix</h1>
-        <p class="hero__lead">Ceviche, aguachile and house micheladas on Portland Street, daily from 11 a.m.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://www.opentable.com/r/ponys-miches-michelada-bar-and-grill-phoenix">Book a table</a></div>
-      </div>
-    </div></div>
+    <div class="wrap">
+      <div class="hero-text"><div class="hero__text cover">
+        <p class="kicker">Bienvenidos</p>
+        <h1 id="hero-h" class="cover__title">Mexican seafood bar in Downtown Phoenix</h1>
+        <p class="hero__lead cover__lead">Ceviche, aguachile and house micheladas on Portland Street, daily from 11 a.m.</p>
+        <div class="btn-row cover__actions">
+          <a class="btn btn--primary" href="https://www.opentable.com/r/ponys-miches-michelada-bar-and-grill-phoenix">Book a table</a>
+          <a class="btn btn--ghost" href="https://www.toasttab.com/local/order/ponys-miches-micheladas-bar-grill-105-west-portland-street">Order pickup</a>
+        </div>
+      </div></div>
+    </div>
+    <a class="cover__cue" href="#story" aria-label="Scroll to our story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
-  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+  <section class="section" id="story" data-chapter="Story" aria-labelledby="story-h">
+    <div class="wrap grid grid--top story">
+      <div class="span-5 story__text title-block" data-reveal>
+        <p class="kicker">Since 2020</p>
+        <h2 id="story-h">From a tailgate to Portland Street</h2>
+        <p class="divider" aria-hidden="true"><span>&#9733;</span></p>
+        <p>In 2020 Jose &ldquo;Pony&rdquo; Flores and Analiz Gonzalez sold michelada mix and ceviche off their truck&rsquo;s tailgate. A food truck followed, then a Goodyear counter in 2024. Portland Street opened on April 30, 2026, with table service, a full bar and an ocean-blue room.</p>
+        <p class="links-row"><a class="link" href="menu.html">Full menu</a><a class="link" href="room.html">The room</a><a class="link" href="https://www.openstreetmap.org/search?query=West%20Portland%20Street%2C%20Phoenix">Get directions</a></p>
+      </div>
+      <div class="span-6 start-7 story__media">
+        <figure class="develop story__main" data-moment="picture-develops"><img src="assets/img/opening-1200.webp" srcset="assets/img/opening-600.webp 600w, assets/img/opening-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 588px" alt="The crew in black shirts cutting a red ribbon on the lawn outside the restaurant, aqua balloons behind them" width="1200" height="900" loading="lazy" decoding="async" data-source="client" data-subject="the downtown opening"></figure>
+        <figure class="story__inset" data-parallax="-0.12" data-reveal><img src="assets/img/wall-400.webp" srcset="assets/img/wall-400.webp 400w, assets/img/wall-800.webp 800w" sizes="(max-width: 1023px) 40vw, 240px" alt="An artist in a green jersey burning a portrait into the wooden wall" width="400" height="400" loading="lazy" decoding="async" data-source="client" data-subject="the portrait wall"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Micheladas and mariscos">
+    <div class="band__media" data-parallax="0.3"><img src="assets/img/band-table-1440.webp" srcset="assets/img/band-table-1440.webp 1440w, assets/img/band-table-2400.webp 2400w" sizes="100vw" alt="A table set with a red michelada, a seafood platter on cucumber and small plates of ceviche" width="1440" height="810" loading="lazy" decoding="async" data-source="client" data-subject="a table of seafood and micheladas"></div>
+    <div class="wrap band__text" data-reveal>
+      <p class="kicker">Del mar</p>
+      <p class="band__title">Micheladas and mariscos</p>
+    </div>
+  </section>
+
+  <section class="section" id="menu" data-chapter="Menu" aria-labelledby="menu-h">
+    <div class="wrap grid grid--top menu-split">
+      <div class="span-6 dish-grid" data-reveal>
+        <a class="m-zoom" href="menu.html#aguachiles"><img src="assets/img/aguachile-verde-600.webp" srcset="assets/img/aguachile-verde-300.webp 300w, assets/img/aguachile-verde-600.webp 600w" sizes="(max-width: 1023px) 50vw, 288px" alt="Aguachile verde from above: shrimp in green chile-lime sauce inside a ring of cucumber slices" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="aguachile verde"></a>
+        <a class="m-zoom" href="menu.html#appetizers"><img src="assets/img/empanadas-600.webp" srcset="assets/img/empanadas-300.webp 300w, assets/img/empanadas-600.webp 600w" sizes="(max-width: 1023px) 50vw, 288px" alt="Three golden shrimp empanadas on a blue plate with green and white dipping sauces" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="shrimp empanadas"></a>
+        <a class="m-zoom" href="menu.html#tacos"><img src="assets/img/tacos-600.webp" srcset="assets/img/tacos-300.webp 300w, assets/img/tacos-600.webp 600w" sizes="(max-width: 1023px) 50vw, 288px" alt="Crisp yellow tacos filled with grilled steak and guacamole, standing in a rack" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="tacos"></a>
+        <a class="m-zoom" href="menu.html#specialties"><img src="assets/img/tasajo-sq-600.webp" srcset="assets/img/tasajo-sq-300.webp 300w, assets/img/tasajo-sq-600.webp 600w" sizes="(max-width: 1023px) 50vw, 288px" alt="Sliced hanger steak in red chile sauce on a plate ringed with cucumber" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="aguachile tasajo steak"></a>
+      </div>
+      <div class="span-5 start-8 title-block" data-reveal>
+        <p class="kicker">Discover</p>
+        <h2 id="menu-h">Menu and prices</h2>
+        <p class="divider" aria-hidden="true"><span>&#9733;</span></p>
+        <p>Most plates $10 to $45: ceviches, aguachiles, tacos and seafood towers, made to order.</p>
+        <ul class="rows">
+          <li><span class="rows__name">Ceviche plate</span><span class="rows__value">$18</span></li>
+          <li><span class="rows__name">Aguachile verde</span><span class="rows__value">$26</span></li>
+          <li><span class="rows__name">Baja style tacos</span><span class="rows__value">$21</span></li>
+          <li><span class="rows__name">Camarones zarandeados</span><span class="rows__value">$26</span></li>
+          <li><span class="rows__name">La Torre del Pony</span><span class="rows__value">$40</span></li>
+        </ul>
+        <p class="links-row"><a class="link" href="menu.html">See the full menu</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="A full bar">
+    <div class="band__media" data-parallax="0.3"><img src="assets/img/band-bar-1440.webp" srcset="assets/img/band-bar-1440.webp 1440w, assets/img/band-bar-2400.webp 2400w" sizes="100vw" alt="Guests at the bar counter behind a row of beer taps" width="1440" height="810" loading="lazy" decoding="async" data-source="client" data-subject="the bar"></div>
+    <div class="wrap band__text" data-reveal>
+      <p class="kicker">Salud</p>
+      <p class="band__title">A full bar on Portland Street</p>
+    </div>
+  </section>
+
+  <section class="section" id="drinks" data-chapter="Drinks" aria-labelledby="drinks-h">
+    <div class="wrap grid grid--top drinks">
+      <div class="span-5 title-block" data-reveal>
+        <p class="kicker">House made</p>
+        <h2 id="drinks-h">Micheladas from $9</h2>
+        <p class="divider" aria-hidden="true"><span>&#9733;</span></p>
+        <p>The michelada mix is where it started in 2020. Have the house classic with Pacifico, a fruit michelada, or a cocktail from the full bar.</p>
+        <ul class="rows">
+          <li><span class="rows__name">House classic, Pacifico</span><span class="rows__value">$9</span></li>
+          <li><span class="rows__name">Mango michelada</span><span class="rows__value">$11</span></li>
+          <li><span class="rows__name">Mango, non-alcoholic</span><span class="rows__value">$8</span></li>
+          <li><span class="rows__name">Cantarito</span><span class="rows__value">$13</span></li>
+          <li><span class="rows__name">ELG Old Fashioned</span><span class="rows__value">$22</span></li>
+        </ul>
+        <p class="links-row"><a class="link" href="menu.html#micheladas">See the drinks</a></p>
+      </div>
+      <div class="span-6 start-7 drinks__pair">
+        <a class="m-zoom" href="menu.html#classics" data-reveal><img src="assets/img/cantarito-tall-1000.webp" srcset="assets/img/cantarito-tall-500.webp 500w, assets/img/cantarito-tall-1000.webp 1000w" sizes="(max-width: 1023px) 50vw, 288px" alt="A painted clay cantarito with a chile-salt rim and a dried orange wheel" width="1000" height="1333" loading="lazy" decoding="async" data-source="client" data-subject="cantarito"></a>
+        <a class="m-zoom drinks__low" href="menu.html#cocktails" data-parallax="-0.1" data-reveal><img src="assets/img/old-fashioned-tall-1000.webp" srcset="assets/img/old-fashioned-tall-500.webp 500w, assets/img/old-fashioned-tall-1000.webp 1000w" sizes="(max-width: 1023px) 50vw, 288px" alt="An amber old fashioned over one clear ice cube" width="1000" height="1333" loading="lazy" decoding="async" data-source="client" data-subject="old fashioned"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" data-chapter="Visit" aria-labelledby="visit-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head title-block title-block--centre" data-reveal>
+        <p class="kicker">Come by</p>
         <h2 id="visit-h">Find us in Downtown Phoenix</h2>
         <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=West%20Portland%20Street%2C%20Phoenix">West Portland Street</a></p>
       </div>
       <div class="grid grid--top">
-        <div class="visit visit--card span-6">
+        <div class="visit visit--card span-6" data-reveal>
           <div class="visit__head"><h3>Opening hours</h3><p class="t-small" data-open-now></p></div>
           <dl class="hours" data-tz="America/Phoenix"><dt data-days="sun,mon,tue,wed">Sunday to Wednesday</dt><dd><span hidden>11:00 to 20:00</span>11 a.m. to 8 p.m.</dd><dt data-days="thu">Thursday</dt><dd><span hidden>11:00 to 21:00</span>11 a.m. to 9 p.m.</dd><dt data-days="fri,sat">Friday and Saturday</dt><dd><span hidden>11:00 to 24:00</span>11 a.m. to midnight</dd></dl>
           <ul class="visit__rows">
@@ -190,88 +224,35 @@
             <li><span>Access</span><span>Wheelchair accessible</span></li>
           </ul>
         </div>
-        <figure class="pl-photo span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/front-600.webp" srcset="assets/img/front-600.webp 600w, assets/img/front-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 588px" alt="The corner building with the PoNy's Michés sign over the patio, aqua and white balloons at the door" width="600" height="450" loading="lazy" decoding="async" data-source="client" data-subject="the front on Portland Street"></figure>
+        <figure class="pl-photo span-6 start-7" data-reveal><img src="assets/img/front-1200.webp" srcset="assets/img/front-600.webp 600w, assets/img/front-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 588px" alt="The corner building with the PoNy's Michés sign over the patio, aqua and white balloons at the door" width="1200" height="900" loading="lazy" decoding="async" data-source="client" data-subject="the front on Portland Street"></figure>
       </div>
     </div>
   </section>
 
-  <section class="section g2m" id="menu" aria-labelledby="menu-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head section-head--split">
-          <h2 id="menu-h">Menu and prices</h2>
-          <p class="head-line">Most plates $10 to $45, micheladas $9 to $11. <a class="link" href="menu.html">See the full menu</a></p>
-        </div>
-        <div class="span-4 menu-group">
-          <p class="t-label">Ceviches and aguachiles</p>
-          <ul class="rows">
-            <li><span class="rows__name">Ceviche plate</span><span class="rows__value">$18</span></li>
-            <li><span class="rows__name">Tosticeviche</span><span class="rows__value">$20</span></li>
-            <li><span class="rows__name">Ceviche trio flight</span><span class="rows__value">$40</span></li>
-            <li><span class="rows__name">Aguachile verde</span><span class="rows__value">$26</span></li>
-          </ul>
-        </div>
-        <div class="span-4 menu-group">
-          <p class="t-label">Tacos and plates</p>
-          <ul class="rows">
-            <li><span class="rows__name">Baja style tacos</span><span class="rows__value">$21</span></li>
-            <li><span class="rows__name">Gobernador tacos</span><span class="rows__value">$14</span></li>
-            <li><span class="rows__name">Camarones zarandeados</span><span class="rows__value">$26</span></li>
-            <li><span class="rows__name">La Torre del Pony</span><span class="rows__value">$40</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="group">
-        <div class="span-4 menu-group">
-          <p class="t-label">Micheladas and cocktails</p>
-          <ul class="rows">
-            <li><span class="rows__name">House classic, Pacifico</span><span class="rows__value">$9</span></li>
-            <li><span class="rows__name">Mango michelada</span><span class="rows__value">$11</span></li>
-            <li><span class="rows__name">Mango, non-alcoholic</span><span class="rows__value">$8</span></li>
-            <li><span class="rows__name">Pony's Marg</span><span class="rows__value">$14</span></li>
-          </ul>
-        </div>
-        <div class="grid strip">
-          <a class="m-zoom span-3" href="menu.html#aguachiles"><img src="assets/img/aguachile-verde-300.webp" srcset="assets/img/aguachile-verde-300.webp 300w, assets/img/aguachile-verde-600.webp 600w" sizes="(max-width: 1023px) 50vw, 282px" alt="Aguachile verde from above: shrimp in green chile-lime sauce inside a ring of cucumber slices" width="300" height="300" loading="lazy" decoding="async" data-source="client" data-subject="aguachile verde"></a>
-          <a class="m-zoom span-3" href="menu.html#appetizers"><img src="assets/img/empanadas-300.webp" srcset="assets/img/empanadas-300.webp 300w, assets/img/empanadas-600.webp 600w" sizes="(max-width: 1023px) 50vw, 282px" alt="Three golden shrimp empanadas on a blue plate with green and white dipping sauces" width="300" height="300" loading="lazy" decoding="async" data-source="client" data-subject="shrimp empanadas"></a>
-          <a class="m-zoom span-3" href="menu.html#tacos"><img src="assets/img/tacos-300.webp" srcset="assets/img/tacos-300.webp 300w, assets/img/tacos-600.webp 600w" sizes="(max-width: 1023px) 50vw, 282px" alt="Crisp yellow tacos filled with grilled steak and guacamole, standing in a rack" width="300" height="300" loading="lazy" decoding="async" data-source="client" data-subject="tacos"></a>
-          <a class="m-zoom span-3" href="menu.html#cocktails"><img src="assets/img/cocktail-rim-300.webp" srcset="assets/img/cocktail-rim-300.webp 300w, assets/img/cocktail-rim-600.webp 600w" sizes="(max-width: 1023px) 50vw, 282px" alt="A pink cocktail in a beaded glass with a salt rim and two dried citrus wheels" width="300" height="300" loading="lazy" decoding="async" data-source="client" data-subject="a house cocktail"></a>
-        </div>
-      </div>
+  <section class="band band--close" id="book" data-chapter="Book" aria-labelledby="close-h">
+    <div class="band__media" data-parallax="0.3"><img src="assets/img/band-room-1440.webp" srcset="assets/img/band-room-1440.webp 1440w, assets/img/band-room-2400.webp 2400w" sizes="100vw" alt="A table of friends smiling in the green room under hanging plants" width="1440" height="810" loading="lazy" decoding="async" data-source="client" data-subject="the green room"></div>
+    <div class="wrap band__text" data-reveal>
+      <p class="kicker">Reserve</p>
+      <h2 id="close-h" class="band__title">Book a table on Portland Street</h2>
+      <p class="band__lead">Open until midnight on Friday and Saturday.</p>
+      <a class="btn btn--primary" href="https://www.opentable.com/r/ponys-miches-michelada-bar-and-grill-phoenix">Book a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
   </section>
-
-  <section class="section" id="story" aria-labelledby="story-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="story-h">From a tailgate to a downtown restaurant</h2>
-          <p>In 2020 Jose &ldquo;Pony&rdquo; Flores and Analiz Gonzalez sold michelada mix and ceviche off their truck&rsquo;s tailgate. A food truck followed, then a Goodyear counter in 2024. Portland Street opened on April 30, 2026, with table service, a full bar and an ocean-blue room.</p>
-        </div>
-        <a class="link" href="room.html">See the room and the patio</a>
-      </div>
-      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/opening-1200.webp" srcset="assets/img/opening-600.webp 600w, assets/img/opening-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 588px" alt="The crew in black shirts cutting a red ribbon on the lawn outside the restaurant, aqua balloons behind them" width="1200" height="900" loading="lazy" decoding="async" data-source="client" data-subject="the downtown opening"></figure>
-    </div>
-  </section>
-
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<nav class="dots" aria-label="Sections">
+  <a href="#top" aria-label="Welcome"></a><a href="#story" aria-label="Story"></a><a href="#menu" aria-label="Menu"></a><a href="#drinks" aria-label="Drinks"></a><a href="#visit" aria-label="Visit"></a><a href="#book" aria-label="Book"></a>
+</nav>
+
+<footer class="footer closing" id="contact" aria-label="Footer">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Book a table on Portland Street</h2><p class="t-lead">Open until midnight on Friday and Saturday.</p></div>
-        <a class="btn btn--primary" href="https://www.opentable.com/r/ponys-miches-michelada-bar-and-grill-phoenix">Book a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media"><img src="assets/img/platter-1000.webp" srcset="assets/img/platter-500.webp 500w, assets/img/platter-1000.webp 1000w" sizes="(max-width: 1023px) 100vw, 1200px" alt="A seafood platter from above: shrimp, langostinos and mussels in red chile sauce with cucumber" width="1000" height="1000" style="--pos: 50% 50%" loading="lazy" decoding="async" data-source="client" data-subject="seafood platter"></div>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><img class="logo" src="assets/img/logo-teal-420.webp" alt="PoNy's Michés, Michelada Bar and Grill" width="420" height="116" loading="lazy" decoding="async"></a>
           <p class="footer__lede">Mexican seafood, micheladas and a full bar on West Portland Street, Downtown Phoenix. Also in Goodyear.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Food and drink</h3><ul><li><a href="menu.html">Full menu</a></li><li><a href="menu.html#micheladas">Micheladas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Food and drink</h3><ul><li><a href="menu.html">Full menu</a></li><li><a href="#drinks">Micheladas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Story</h3><ul><li><a href="#story">From a tailgate</a></li><li><a href="room.html#questions">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Room</h3><ul><li><a href="room.html">The room</a></li><li><a href="https://www.toasttab.com/local/order/ponys-miches-micheladas-bar-grill-105-west-portland-street">Order pickup</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Visit</h3><ul><li><a href="#visit">Hours and parking</a></li><li><a href="https://www.openstreetmap.org/search?query=West%20Portland%20Street%2C%20Phoenix">West Portland Street</a></li></ul></div>
