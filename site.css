@@ -359,3 +359,22 @@ address { font-style: normal; }
   html body main > section.band.band--close { height: auto; min-height: 78svh; padding-block: var(--s-9, 72px); }
   .footer__map iframe { height: 220px; }
 }
+
+/* ------------------------------------------------------------------ 16. Visit: more room around the hours and the photo
+   The board takes five columns and the photo six, so a full column of air sits between them; the directions and the
+   call link close the section under both. */
+#visit .section-head { margin-bottom: clamp(56px, 7vw, 112px); }
+#visit .grid--top { row-gap: clamp(48px, 8vw, 72px); }
+#visit .visit__links { margin-top: clamp(56px, 7vw, 112px); padding-top: var(--s-7, 40px); border-top: 1px solid var(--line); }
+@media (min-width: 1024px) { #visit .hours-board { padding-block: var(--s-5); } }
+@media (max-width: 1023px) { #visit .hours-board { grid-column: 1 / -1; } }
+.hours-board .hours > dt { white-space: nowrap; }
+@media (min-width: 640px) and (max-width: 1279px) {
+  .hours-board .hours { grid-template-columns: 1fr; }
+  .hours-board .hours > dt { padding: 14px 0 2px; border-top: 1px solid var(--line); }
+  .hours-board .hours > dt:first-of-type { border-top: 0; }
+  .hours-board .hours > dt::after { display: none; }
+  .hours-board .hours > dd { padding: 0 0 14px; text-align: left; }
+}
+@media (max-width: 1023px) { #visit .pl-photo { grid-column: 1 / -1; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #visit .pl-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; } }

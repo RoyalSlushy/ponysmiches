@@ -5,8 +5,8 @@
    "width": 1440,
    "height": 900,
    "navH": 72,
-   "scrollHeight": 7346,
-   "screens": 8.16,
+   "scrollHeight": 7489,
+   "screens": 8.32,
    "sections": [
     {
      "n": 1,
@@ -114,9 +114,9 @@
      "id": "visit",
      "cls": "section",
      "top": 4624,
-     "h": 976,
-     "hScreens": 1.08,
-     "offGrid": 76,
+     "h": 1119,
+     "hScreens": 1.24,
+     "offGrid": 219,
      "tiles": [
       {
        "file": "desktop-sec-07-a.jpg",
@@ -124,7 +124,7 @@
       },
       {
        "file": "desktop-sec-07-b.jpg",
-       "scrollY": 4700
+       "scrollY": 4843
       }
      ]
     },
@@ -133,14 +133,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 5600,
+     "top": 5743,
      "h": 774,
      "hScreens": 0.86,
      "offGrid": 774,
      "tiles": [
       {
        "file": "desktop-sec-08-a.jpg",
-       "scrollY": 5600
+       "scrollY": 5743
       }
      ]
     },
@@ -149,18 +149,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 6374,
+     "top": 6517,
      "h": 972,
      "hScreens": 1.08,
      "offGrid": 72,
      "tiles": [
       {
        "file": "desktop-sec-09-a.jpg",
-       "scrollY": 6374
+       "scrollY": 6517
       },
       {
        "file": "desktop-sec-09-b.jpg",
-       "scrollY": 6446
+       "scrollY": 6589
       }
      ]
     }
@@ -171,8 +171,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 7855,
-   "screens": 9.31,
+   "scrollHeight": 7936,
+   "screens": 9.4,
    "sections": [
     {
      "n": 1,
@@ -288,9 +288,9 @@
      "id": "visit",
      "cls": "section",
      "top": 4758,
-     "h": 1166,
-     "hScreens": 1.38,
-     "offGrid": 322,
+     "h": 1247,
+     "hScreens": 1.48,
+     "offGrid": 403,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
@@ -298,7 +298,7 @@
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 5080
+       "scrollY": 5161
       }
      ]
     },
@@ -307,14 +307,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 5924,
+     "top": 6005,
      "h": 658,
      "hScreens": 0.78,
      "offGrid": 658,
      "tiles": [
       {
        "file": "mobile-sec-08-a.jpg",
-       "scrollY": 5924
+       "scrollY": 6005
       }
      ]
     },
@@ -323,18 +323,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 6582,
+     "top": 6663,
      "h": 1273,
      "hScreens": 1.51,
      "offGrid": 429,
      "tiles": [
       {
        "file": "mobile-sec-09-a.jpg",
-       "scrollY": 6582
+       "scrollY": 6663
       },
       {
        "file": "mobile-sec-09-b.jpg",
-       "scrollY": 7011
+       "scrollY": 7092
       }
      ]
     }
@@ -342,5 +342,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-07T23:07:19.333Z"
+ "at": "2026-12-07T23:17:31.873Z"
 }

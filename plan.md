@@ -42,9 +42,9 @@ Book a table
 
 ## Find us in Downtown Phoenix
 
-West Portland Street (the type moment)
+Come by / Our PHX Bar & Grill (the type moment)
 
-105 W Portland St, Phoenix, AZ 85003 · Get directions · Call (602) 633-6666
+105 W Portland St, Phoenix, AZ 85003; Get directions · Call (602) 633-6666 at the foot of the section
 
 Opening hours: Sunday to Wednesday 11 a.m. to 8 p.m. Thursday 11 a.m. to 9 p.m. Friday and Saturday 11 a.m. to midnight.
 
@@ -64,7 +64,7 @@ Micheladas and cocktails: House classic, Pacifico $9 · Mango michelada $11 · M
 
 ### Story
 
-## From a tailgate to a downtown restaurant
+## From a tailgate to Central Phoenix
 
 In 2020 Jose "Pony" Flores and Analiz Gonzalez sold michelada mix and ceviche off their truck's tailgate. A food truck followed, then a Goodyear counter in 2024. Portland Street opened on April 30, 2026, with table service, a full bar and an ocean-blue room.
 
