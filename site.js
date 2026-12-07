@@ -142,3 +142,15 @@ if (neons.length && root.classList.contains('sm')) {
     item.addEventListener('focusout', (e) => { if (e.relatedTarget && !item.contains(e.relatedTarget)) item.classList.remove('is-dismissed'); });
   }
 }
+
+/* ---------------------------------------------------------------- the OPEN sign on the hours board: lit only while the
+   kit's open-now line says the bar is open ("Open now, until ..."); dark when closed or when the hours can't be read */
+{
+  const board = document.querySelector('.hours-board');
+  const status = board?.querySelector('[data-open-now]');
+  if (status) {
+    const update = () => board.classList.toggle('is-open', /^Open now/.test(status.textContent.trim()));
+    update();
+    new MutationObserver(update).observe(status, { childList: true, characterData: true, subtree: true });
+  }
+}

@@ -5,8 +5,8 @@
    "width": 1440,
    "height": 900,
    "navH": 72,
-   "scrollHeight": 7383,
-   "screens": 8.2,
+   "scrollHeight": 7346,
+   "screens": 8.16,
    "sections": [
     {
      "n": 1,
@@ -114,9 +114,9 @@
      "id": "visit",
      "cls": "section",
      "top": 4624,
-     "h": 1013,
-     "hScreens": 1.13,
-     "offGrid": 113,
+     "h": 976,
+     "hScreens": 1.08,
+     "offGrid": 76,
      "tiles": [
       {
        "file": "desktop-sec-07-a.jpg",
@@ -124,7 +124,7 @@
       },
       {
        "file": "desktop-sec-07-b.jpg",
-       "scrollY": 4737
+       "scrollY": 4700
       }
      ]
     },
@@ -133,14 +133,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 5637,
+     "top": 5600,
      "h": 774,
      "hScreens": 0.86,
      "offGrid": 774,
      "tiles": [
       {
        "file": "desktop-sec-08-a.jpg",
-       "scrollY": 5637
+       "scrollY": 5600
       }
      ]
     },
@@ -149,18 +149,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 6411,
+     "top": 6374,
      "h": 972,
      "hScreens": 1.08,
      "offGrid": 72,
      "tiles": [
       {
        "file": "desktop-sec-09-a.jpg",
-       "scrollY": 6411
+       "scrollY": 6374
       },
       {
        "file": "desktop-sec-09-b.jpg",
-       "scrollY": 6483
+       "scrollY": 6446
       }
      ]
     }
@@ -171,8 +171,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 8837,
-   "screens": 10.47,
+   "scrollHeight": 7855,
+   "screens": 9.31,
    "sections": [
     {
      "n": 1,
@@ -216,9 +216,9 @@
      "id": "",
      "cls": "band",
      "top": 1752,
-     "h": 844,
-     "hScreens": 1,
-     "offGrid": 0,
+     "h": 540,
+     "hScreens": 0.64,
+     "offGrid": 540,
      "tiles": [
       {
        "file": "mobile-sec-03-a.jpg",
@@ -231,18 +231,18 @@
      "tag": "section",
      "id": "menu",
      "cls": "section",
-     "top": 2596,
-     "h": 1071,
-     "hScreens": 1.27,
-     "offGrid": 227,
+     "top": 2293,
+     "h": 951,
+     "hScreens": 1.13,
+     "offGrid": 107,
      "tiles": [
       {
        "file": "mobile-sec-04-a.jpg",
-       "scrollY": 2596
+       "scrollY": 2293
       },
       {
        "file": "mobile-sec-04-b.jpg",
-       "scrollY": 2823
+       "scrollY": 2400
       }
      ]
     },
@@ -251,14 +251,14 @@
      "tag": "section",
      "id": "",
      "cls": "band band--sign",
-     "top": 3667,
-     "h": 844,
-     "hScreens": 1,
-     "offGrid": 0,
+     "top": 3244,
+     "h": 540,
+     "hScreens": 0.64,
+     "offGrid": 540,
      "tiles": [
       {
        "file": "mobile-sec-05-a.jpg",
-       "scrollY": 3667
+       "scrollY": 3244
       }
      ]
     },
@@ -267,18 +267,18 @@
      "tag": "section",
      "id": "drinks",
      "cls": "section",
-     "top": 4511,
+     "top": 3784,
      "h": 974,
      "hScreens": 1.15,
      "offGrid": 130,
      "tiles": [
       {
        "file": "mobile-sec-06-a.jpg",
-       "scrollY": 4511
+       "scrollY": 3784
       },
       {
        "file": "mobile-sec-06-b.jpg",
-       "scrollY": 4641
+       "scrollY": 3914
       }
      ]
     },
@@ -287,18 +287,18 @@
      "tag": "section",
      "id": "visit",
      "cls": "section",
-     "top": 5485,
-     "h": 1196,
-     "hScreens": 1.42,
-     "offGrid": 352,
+     "top": 4758,
+     "h": 1166,
+     "hScreens": 1.38,
+     "offGrid": 322,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
-       "scrollY": 5485
+       "scrollY": 4758
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 5837
+       "scrollY": 5080
       }
      ]
     },
@@ -307,14 +307,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 6680,
-     "h": 844,
-     "hScreens": 1,
-     "offGrid": 0,
+     "top": 5924,
+     "h": 658,
+     "hScreens": 0.78,
+     "offGrid": 658,
      "tiles": [
       {
        "file": "mobile-sec-08-a.jpg",
-       "scrollY": 6680
+       "scrollY": 5924
       }
      ]
     },
@@ -323,18 +323,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 7524,
-     "h": 1313,
-     "hScreens": 1.56,
-     "offGrid": 469,
+     "top": 6582,
+     "h": 1273,
+     "hScreens": 1.51,
+     "offGrid": 429,
      "tiles": [
       {
        "file": "mobile-sec-09-a.jpg",
-       "scrollY": 7524
+       "scrollY": 6582
       },
       {
        "file": "mobile-sec-09-b.jpg",
-       "scrollY": 7993
+       "scrollY": 7011
       }
      ]
     }
@@ -342,5 +342,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-07T22:50:25.053Z"
+ "at": "2026-12-07T23:07:19.333Z"
 }

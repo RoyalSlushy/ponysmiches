@@ -14,15 +14,17 @@ At the client's request every section takes its own content height, with one eve
 |---|---|---|---|---|
 | 1 | hero | what and where, open daily from 11; OpenTable and Toast named | the seafood platter from above (langostinos, shrimp, mussels), full screen, a soft dark scrim behind the words | entrance; the title flickers on like neon after the entrance; the photograph sinks and the words drift up and fade on scroll |
 | 2 | story | tailgate 2020 to Portland Street 2026 | opening day, with the portrait being painted inset | picture-develops; the inset drifts against the page |
-| - | band | Micheladas and mariscos | a full table, full-bleed | parallax inside its frame |
-| 3 | menu | the plates people come for, priced | four dishes, staggered 2x2, each tagged with its name and price | reveal; hover zoom |
+| - | band | Seafood for the whole table | a full table, full-bleed | parallax inside its frame |
+| 3 | menu | the plates people come for, priced | four dishes, staggered 2x2 (one swipe row on phones), each tagged with its name and price | reveal; hover zoom |
 | - | band | the sign: "Fue sin querer queriendo" | the neon over the portrait wall, full-bleed | parallax; neon title |
 | 4 | drinks | micheladas from $9 | the cantarito and the Old Fashioned, tall, staggered | reveal; the second photograph drifts |
-| 5 | visit | the street, the address and phone, the hours, parking, access | the shopfront on opening day; the type moment `address` | open-now line; reveal |
+| 5 | visit | the street, the address and phone; the hours set like the door sign (a small neon OPEN sign lit only while open, today's row lit with a script "Today"), parking and access as sentences | the shopfront on opening day; the type moment `address` | open-now line; reveal |
 | 6 | book | book a table | the room, full-bleed band | parallax; neon title |
 | - | footer | links, the address and phone, the map | Google Maps embed, darkened, with an Open in Google Maps link | none |
 
 Address and phone: shown in full at the client's request (105 W Portland St, Phoenix, AZ 85003; (602) 633-6666), which overrides the skill's house rule 9. The phone is in the nav, the phone sheet, Visit, the close and the footer.
+
+Glow: only the neon headings, the welcome and booking kickers, and the OPEN sign glow; content-section kickers are flat. On phones the photo bands are 64% of a screen, so the page runs about 9.3 screens.
 
 Scroll motion (site.js): reveals as each block comes on screen (the kicker writes in, the heading unmasks, photographs settle from 1.12), parallax photographs, section dots at 1200px and wider. All of it stays off when the visitor's system asks for reduced motion.
 
@@ -30,9 +32,9 @@ Scroll motion (site.js): reveals as each block comes on screen (the kicker write
 
 ### Hero
 
-# Mexican seafood bar in Downtown Phoenix
+# Micheladas and mariscos in Downtown Phoenix
 
-Ceviche, aguachile and house micheladas on Portland Street, daily from 11 a.m.
+Ceviche, aguachile and a full bar on Portland Street. Open now, until 8 p.m. (live; reads "Open every day from 11 a.m." without script)
 
 Book a table
 
@@ -46,7 +48,7 @@ West Portland Street (the type moment)
 
 Opening hours: Sunday to Wednesday 11 a.m. to 8 p.m. Thursday 11 a.m. to 9 p.m. Friday and Saturday 11 a.m. to midnight.
 
-Parking: public lot at Central Avenue. Access: wheelchair accessible.
+Park in the public lot at Central Avenue and Portland Street. The restaurant is wheelchair accessible. For a big group or anything else, call (602) 633-6666.
 
 ### Menu
 
