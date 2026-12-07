@@ -5,8 +5,8 @@
    "width": 1440,
    "height": 900,
    "navH": 72,
-   "scrollHeight": 7226,
-   "screens": 8.03,
+   "scrollHeight": 7395,
+   "screens": 8.22,
    "sections": [
     {
      "n": 1,
@@ -30,9 +30,9 @@
      "id": "story",
      "cls": "section",
      "top": 900,
-     "h": 876,
-     "hScreens": 0.97,
-     "offGrid": 876,
+     "h": 771,
+     "hScreens": 0.86,
+     "offGrid": 771,
      "tiles": [
       {
        "file": "desktop-sec-02-a.jpg",
@@ -45,14 +45,14 @@
      "tag": "section",
      "id": "",
      "cls": "band",
-     "top": 1776,
+     "top": 1671,
      "h": 612,
      "hScreens": 0.68,
      "offGrid": 612,
      "tiles": [
       {
        "file": "desktop-sec-03-a.jpg",
-       "scrollY": 1776
+       "scrollY": 1671
       }
      ]
     },
@@ -61,18 +61,18 @@
      "tag": "section",
      "id": "menu",
      "cls": "section",
-     "top": 2388,
-     "h": 1009,
-     "hScreens": 1.12,
-     "offGrid": 109,
+     "top": 2283,
+     "h": 948,
+     "hScreens": 1.05,
+     "offGrid": 48,
      "tiles": [
       {
        "file": "desktop-sec-04-a.jpg",
-       "scrollY": 2388
+       "scrollY": 2283
       },
       {
        "file": "desktop-sec-04-b.jpg",
-       "scrollY": 2497
+       "scrollY": 2331
       }
      ]
     },
@@ -81,14 +81,14 @@
      "tag": "section",
      "id": "",
      "cls": "band",
-     "top": 3397,
+     "top": 3230,
      "h": 612,
      "hScreens": 0.68,
      "offGrid": 612,
      "tiles": [
       {
        "file": "desktop-sec-05-a.jpg",
-       "scrollY": 3397
+       "scrollY": 3230
       }
      ]
     },
@@ -97,14 +97,14 @@
      "tag": "section",
      "id": "drinks",
      "cls": "section",
-     "top": 4009,
-     "h": 882,
-     "hScreens": 0.98,
-     "offGrid": 882,
+     "top": 3842,
+     "h": 873,
+     "hScreens": 0.97,
+     "offGrid": 873,
      "tiles": [
       {
        "file": "desktop-sec-06-a.jpg",
-       "scrollY": 4009
+       "scrollY": 3842
       }
      ]
     },
@@ -113,18 +113,18 @@
      "tag": "section",
      "id": "visit",
      "cls": "section",
-     "top": 4891,
-     "h": 1097,
-     "hScreens": 1.22,
-     "offGrid": 197,
+     "top": 4716,
+     "h": 934,
+     "hScreens": 1.04,
+     "offGrid": 34,
      "tiles": [
       {
        "file": "desktop-sec-07-a.jpg",
-       "scrollY": 4891
+       "scrollY": 4716
       },
       {
        "file": "desktop-sec-07-b.jpg",
-       "scrollY": 5088
+       "scrollY": 4750
       }
      ]
     },
@@ -133,14 +133,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 5988,
+     "top": 5649,
      "h": 774,
      "hScreens": 0.86,
      "offGrid": 774,
      "tiles": [
       {
        "file": "desktop-sec-08-a.jpg",
-       "scrollY": 5988
+       "scrollY": 5649
       }
      ]
     },
@@ -149,16 +149,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 6762,
-     "h": 463,
-     "hScreens": 0.51,
-     "offGrid": 463,
+     "top": 6423,
+     "h": 972,
+     "hScreens": 1.08,
+     "offGrid": 72,
      "tiles": [
       {
        "file": "desktop-sec-09-a.jpg",
-       "scrollY": 6326,
-       "cutTop": 436,
-       "height": 463
+       "scrollY": 6423
+      },
+      {
+       "file": "desktop-sec-09-b.jpg",
+       "scrollY": 6495
       }
      ]
     }
@@ -169,8 +171,8 @@
    "width": 390,
    "height": 844,
    "navH": 56,
-   "scrollHeight": 8408,
-   "screens": 9.96,
+   "scrollHeight": 8626,
+   "screens": 10.22,
    "sections": [
     {
      "n": 1,
@@ -194,9 +196,9 @@
      "id": "story",
      "cls": "section",
      "top": 844,
-     "h": 994,
-     "hScreens": 1.18,
-     "offGrid": 150,
+     "h": 959,
+     "hScreens": 1.14,
+     "offGrid": 115,
      "tiles": [
       {
        "file": "mobile-sec-02-a.jpg",
@@ -204,7 +206,7 @@
       },
       {
        "file": "mobile-sec-02-b.jpg",
-       "scrollY": 994
+       "scrollY": 959
       }
      ]
     },
@@ -213,14 +215,14 @@
      "tag": "section",
      "id": "",
      "cls": "band",
-     "top": 1838,
+     "top": 1803,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-03-a.jpg",
-       "scrollY": 1838
+       "scrollY": 1803
       }
      ]
     },
@@ -229,18 +231,18 @@
      "tag": "section",
      "id": "menu",
      "cls": "section",
-     "top": 2682,
-     "h": 1147,
-     "hScreens": 1.36,
-     "offGrid": 303,
+     "top": 2647,
+     "h": 1122,
+     "hScreens": 1.33,
+     "offGrid": 278,
      "tiles": [
       {
        "file": "mobile-sec-04-a.jpg",
-       "scrollY": 2682
+       "scrollY": 2647
       },
       {
        "file": "mobile-sec-04-b.jpg",
-       "scrollY": 2985
+       "scrollY": 2925
       }
      ]
     },
@@ -249,14 +251,14 @@
      "tag": "section",
      "id": "",
      "cls": "band",
-     "top": 3829,
+     "top": 3769,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-05-a.jpg",
-       "scrollY": 3829
+       "scrollY": 3769
       }
      ]
     },
@@ -265,18 +267,18 @@
      "tag": "section",
      "id": "drinks",
      "cls": "section",
-     "top": 4673,
-     "h": 1051,
-     "hScreens": 1.25,
-     "offGrid": 207,
+     "top": 4613,
+     "h": 1025,
+     "hScreens": 1.21,
+     "offGrid": 181,
      "tiles": [
       {
        "file": "mobile-sec-06-a.jpg",
-       "scrollY": 4673
+       "scrollY": 4613
       },
       {
        "file": "mobile-sec-06-b.jpg",
-       "scrollY": 4880
+       "scrollY": 4794
       }
      ]
     },
@@ -285,18 +287,18 @@
      "tag": "section",
      "id": "visit",
      "cls": "section",
-     "top": 5724,
-     "h": 1111,
-     "hScreens": 1.32,
-     "offGrid": 267,
+     "top": 5638,
+     "h": 981,
+     "hScreens": 1.16,
+     "offGrid": 137,
      "tiles": [
       {
        "file": "mobile-sec-07-a.jpg",
-       "scrollY": 5724
+       "scrollY": 5638
       },
       {
        "file": "mobile-sec-07-b.jpg",
-       "scrollY": 5991
+       "scrollY": 5775
       }
      ]
     },
@@ -305,14 +307,14 @@
      "tag": "section",
      "id": "book",
      "cls": "band band--close",
-     "top": 6835,
+     "top": 6619,
      "h": 844,
      "hScreens": 1,
      "offGrid": 0,
      "tiles": [
       {
        "file": "mobile-sec-08-a.jpg",
-       "scrollY": 6835
+       "scrollY": 6619
       }
      ]
     },
@@ -321,16 +323,18 @@
      "tag": "footer",
      "id": "contact",
      "cls": "footer closing",
-     "top": 7679,
-     "h": 730,
-     "hScreens": 0.86,
-     "offGrid": 730,
+     "top": 7463,
+     "h": 1163,
+     "hScreens": 1.38,
+     "offGrid": 319,
      "tiles": [
       {
        "file": "mobile-sec-09-a.jpg",
-       "scrollY": 7564,
-       "cutTop": 115,
-       "height": 729
+       "scrollY": 7463
+      },
+      {
+       "file": "mobile-sec-09-b.jpg",
+       "scrollY": 7782
       }
      ]
     }
@@ -338,5 +342,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-07T21:45:48.337Z"
+ "at": "2026-12-07T22:14:34.091Z"
 }

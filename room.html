@@ -17,7 +17,7 @@
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400..700&family=Figtree:wght@400..700&family=Archivo:wght@400..700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/bcx0xsy.css">
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/ui/cards.css"><link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="assets/backgrounds/backgrounds.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/icons/icon.css">
 <style>
@@ -26,13 +26,12 @@
   --p-accent: #2ec4b6; --p-accent-ink: #050707; --p-action: #2ec4b6; --p-action-ink: #050707;
   --p-inv-bg: #0f2e2c; --p-inv-surface: #15403d; --p-inv-ink: #e4f2f0; --p-inv-muted: #9cc4bf;
   --p-inv-accent: #7fe3d8; --p-inv-accent-ink: #050707; --p-inv-action: #7fe3d8; --p-inv-action-ink: #050707;
-  --font-display: "loos-compressed", "Arial Narrow", Impact, sans-serif;
-  --font-text: "Nunito Sans", system-ui, sans-serif;
+  --font-display: "strenuous", "Archivo", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
   --display-weight: 700;
   --display-tracking: 0.02em;
 }
 </style>
-<script>try{const f=localStorage.getItem('pm-font');if(['shuttle','strenuous','grime'].includes(f))document.documentElement.dataset.font=f}catch(e){}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 
@@ -97,18 +96,6 @@
       <div class="nav__item"><a class="nav__link" href="index.html#visit">Visit</a></div>
     </nav>
     <div class="nav__actions">
-      <div class="type-switch">
-        <button class="type-switch__btn" type="button" popovertarget="type-pop"><span class="aa" aria-hidden="true">Aa</span>Change fonts</button>
-        <div class="type-switch__pop" id="type-pop" popover>
-          <fieldset>
-            <legend>Heading fonts</legend>
-            <label><input type="radio" name="font" value="loos" data-name="Loos" checked><span class="ts-name ts-loos">Loos Compressed</span><span class="ts-sub">with Nunito Sans</span></label>
-            <label><input type="radio" name="font" value="shuttle" data-name="Shuttleblock"><span class="ts-name ts-shuttle">Shuttleblock</span><span class="ts-sub">Shuttleblock Condensed with Figtree</span></label>
-            <label><input type="radio" name="font" value="strenuous" data-name="Strenuous"><span class="ts-name ts-strenuous">Strenuous</span><span class="ts-sub">with Archivo</span></label>
-            <label><input type="radio" name="font" value="grime" data-name="Fuel Grime"><span class="ts-name ts-grime">Fuel Grime</span><span class="ts-sub">PF Fuel Grime with Nunito Sans</span></label>
-          </fieldset>
-        </div>
-      </div>
       <a class="nav__link" href="https://www.toasttab.com/local/order/ponys-miches-micheladas-bar-grill-105-west-portland-street">Order pickup</a>
       <a class="btn btn--primary" href="https://www.opentable.com/r/ponys-miches-michelada-bar-and-grill-phoenix">Book a table</a>
     </div>
@@ -170,7 +157,14 @@
         <div class="span-2 footer__col"><h3>Food and drink</h3><ul><li><a href="menu.html">Full menu</a></li><li><a href="index.html#drinks">Micheladas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Story</h3><ul><li><a href="index.html#story">From a tailgate</a></li><li><a href="#questions">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Room</h3><ul><li><a href="#top">The room</a></li><li><a href="https://www.toasttab.com/local/order/ponys-miches-micheladas-bar-grill-105-west-portland-street">Order pickup</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Visit</h3><ul><li><a href="index.html#visit">Hours and parking</a></li><li><a href="https://www.openstreetmap.org/search?query=West%20Portland%20Street%2C%20Phoenix">West Portland Street</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Visit</h3><ul><li><a href="index.html#visit">Hours and parking</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=PoNy%27s%20Miches%20Michelada%20Bar%20%26%20Grill%2C%20West%20Portland%20Street%2C%20Phoenix%2C%20AZ">West Portland Street</a></li></ul></div>
+      </div>
+      <div class="footer__map">
+        <iframe src="https://www.google.com/maps?q=PoNy%27s%20Miches%20Michelada%20Bar%20%26%20Grill%2C%20West%20Portland%20Street%2C%20Phoenix%2C%20AZ&amp;z=16&amp;output=embed" title="Map: PoNy's Miches on West Portland Street, Downtown Phoenix" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="footer__map-bar">
+          <span>West Portland Street, Downtown Phoenix</span>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=PoNy%27s%20Miches%20Michelada%20Bar%20%26%20Grill%2C%20West%20Portland%20Street%2C%20Phoenix%2C%20AZ">Open in Google Maps</a>
+        </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 PoNy's Miches</span>

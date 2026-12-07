@@ -2,7 +2,7 @@
    Structure and scroll motion after casacorazonrestaurant.com, at the client's request: a full-screen cover hero
    behind a clear nav, script kickers over tall uppercase headings with a star rule, text-and-photo sections between
    full-width parallax photo bands, dots marking the section you are in, and a dark footer.
-   1 theme  2 type  3 layout and spacing  4 cover hero  5 bands  6 sections  7 hours  8 dots  9 font switch  10 motion */
+   1 theme  2 type  3 layout and spacing  4 cover hero  5 bands  6 sections  7 hours  8 dots  9 footer map  10 motion  11 neon */
 
 /* ------------------------------------------------------------------ 1. teals on black */
 :root {
@@ -21,7 +21,9 @@
 .footer .nav__logo img.logo { height: 56px; }
 
 /* ------------------------------------------------------------------ 2. type: the client's Adobe kit for headings */
-:root { --h-scale: 1; --h-track: .03em; --h-case: uppercase; --h-lh: .92; }
+/* Strenuous (wide, heavy) for headings, Archivo for text; the scale brings the wide face down to the old heading measure */
+:root { --h-scale: .62; --h-track: 0em; --h-case: uppercase; --h-lh: 1.04; }
+@media (max-width: 639px) { :root { --h-scale: .7; } }
 :root[data-type] body :is(h1, h2, h3, .band__title, .type-moment) {
   font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--h-case);
   letter-spacing: var(--h-track); line-height: var(--h-lh); text-wrap: balance;
@@ -32,10 +34,16 @@ html h3 { font-family: var(--font-display); font-weight: var(--display-weight); 
      font-size: calc(24px * var(--h-scale)); line-height: 1; }
 .footer__col h3 { font-size: calc(18px * var(--h-scale)); color: var(--teal-hi); }
 
-/* the script word over each heading (the neon in the photographs), tilted, overlapping the heading's top */
-.kicker { position: relative; z-index: 1; margin: 0 0 -.18em; font: 400 clamp(34px, 3.6vw, 54px)/1 var(--script); color: var(--teal);
+/* the script word over each heading (the neon in the photographs), tilted, a small gap above the heading,
+   underlined with a tapered brush stroke in the same teal */
+.kicker { position: relative; z-index: 1; width: fit-content; margin: 0 0 .3em; padding: 0 .08em .2em;
+          font: 400 clamp(34px, 3.6vw, 54px)/1 var(--script); color: var(--teal);
           transform: rotate(-4deg); transform-origin: left bottom; text-shadow: 0 0 18px color-mix(in oklab, var(--teal) 45%, transparent); }
-.title-block--centre .kicker, .band__text .kicker, .cover .kicker { transform-origin: center bottom; }
+.kicker::after { content: ""; position: absolute; left: -6%; right: -10%; bottom: 0; height: .2em; background: currentColor;
+  -webkit-mask: var(--swash) center / 100% 100% no-repeat; mask: var(--swash) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--teal) 60%, transparent)); }
+:root { --swash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 11C50 4 120 1.5 198 2.5 130 4.5 60 8 6 13.5 3 13.8 1 12.5 2 11Z'/%3E%3C/svg%3E"); }
+.title-block--centre .kicker, .band__text .kicker, .cover .kicker { transform-origin: center bottom; margin-inline: auto; }
 /* the star rule under a heading */
 .divider { display: flex; align-items: center; gap: 14px; margin: var(--s-5) 0; color: var(--teal); font-size: 14px; line-height: 1; }
 .divider::before, .divider::after { content: ""; width: 48px; height: 1px; background: var(--line-strong); }
@@ -75,7 +83,7 @@ html main > section.hero--cover {
 html main > section.hero--cover > .wrap { position: relative; z-index: 2; height: auto; display: block; }
 .hero--cover .hero-text { display: block; }
 .cover { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); max-width: 980px; margin: 0 auto; will-change: transform, opacity; }
-.cover .kicker { font-size: clamp(44px, 5vw, 76px); margin-bottom: -.32em; }
+.cover .kicker { font-size: clamp(44px, 5vw, 76px); margin-bottom: 0; }
 .cover__title { margin: 0; color: #f2fbfa; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
 .cover__lead { margin: 0; max-width: 44ch; font-size: var(--t-lead); line-height: 1.5; color: #e4f2f0; }
 .cover__actions { justify-content: center; margin-top: var(--s-2); }
@@ -105,7 +113,7 @@ html main > section.band {
 html main > section.band > .wrap { height: auto; }
 .band__text { display: flex; flex-direction: column; align-items: center; }
 .band .band__title { color: #f2fbfa; max-width: 14ch; text-shadow: 0 2px 28px rgba(0,0,0,.5); }
-.band .kicker { margin-bottom: -.12em; }
+.band .kicker { margin-bottom: .3em; }
 .band__lead { margin: var(--s-5) 0 var(--s-6); font-size: var(--t-lead); color: #e4f2f0; }
 html main > section.band--close { height: clamp(520px, 86vh, 820px); }
 .band--close .band__title { max-width: 16ch; }
@@ -137,7 +145,7 @@ html main > section.band--close { height: clamp(520px, 86vh, 820px); }
 #visit .type-moment a { color: var(--teal); background: none; padding: 0; text-decoration: none; transition: color .2s; }
 #visit .type-moment a:is(:hover, :focus-visible) { color: var(--teal-hi); }
 #visit .pl-photo { display: block; width: 100%; margin: 0; border-radius: var(--r-lg); overflow: hidden; }
-#visit .section-head > p.kicker { font-size: clamp(34px, 3.6vw, 54px); line-height: 1; max-width: none; color: var(--teal); }
+#visit .section-head > p.kicker { font-size: clamp(34px, 3.6vw, 54px); line-height: 1; max-width: none; color: var(--teal); margin-bottom: 0; }
 #visit .pl-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 1024px) { #visit .visit--card { align-self: stretch; --bg: #0b1d1c; border: 1px solid color-mix(in oklab, var(--teal) 22%, transparent); } }
 @media (max-width: 1023px) {
@@ -181,40 +189,14 @@ html main > section.band--close { height: clamp(520px, 86vh, 820px); }
 .dots a.is-active { background: var(--teal); border-color: var(--teal); scale: 1.25; }
 .dots a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 
-/* ------------------------------------------------------------------ 9. the heading-font switch: four faces from the Adobe kit */
-html[data-font="shuttle"]   { --font-display: "shuttleblock-condensed", "Arial Narrow", sans-serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 700; --h-scale: .82; --h-track: .01em; --h-lh: .98; }
-html[data-font="strenuous"] { --font-display: "strenuous", system-ui, sans-serif; --font-text: "Archivo", system-ui, sans-serif; --display-weight: 700; --h-scale: .6; --h-track: 0em; --h-lh: 1.02; }
-html[data-font="grime"]     { --font-display: "pf-fuel-grime", Impact, sans-serif; --font-text: "Nunito Sans", system-ui, sans-serif; --display-weight: 400; --h-scale: .92; --h-track: .02em; --h-lh: .95; }
-
-.type-switch__btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
-  background: transparent; color: var(--ink); font: 600 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; cursor: pointer;
-  transition: border-color .15s, background-color .15s; }
-.type-switch__btn:hover { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 10%, transparent); }
-.type-switch__btn:active { transform: translateY(1px); }
-.type-switch__btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.type-switch__btn .aa { font: 400 20px/1 var(--script); color: var(--teal); text-transform: none; letter-spacing: 0; }
-.type-switch__pop { position: fixed; inset: auto; top: calc(var(--nav) + 8px); right: max(24px, calc((100vw - 1200px) / 2)); margin: 0;
-  width: min(340px, calc(100vw - 32px)); padding: var(--s-4); border: 1px solid var(--line-strong); border-radius: 16px;
-  background: #0a1314; color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
-.type-switch__pop::backdrop { background: transparent; }
-.type-switch__pop fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
-.type-switch__pop legend { padding: 0 0 var(--s-3); color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-.type-switch__pop label { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 12px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s, border-color .15s; }
-.type-switch__pop label:hover { background: color-mix(in oklab, var(--teal) 8%, transparent); }
-.type-switch__pop label:has(input:checked) { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 12%, transparent); }
-.type-switch__pop label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
-.type-switch__pop input { grid-row: span 2; accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
-.type-switch__pop .ts-name { font-size: 26px; line-height: 1.05; color: var(--teal-hi); text-transform: uppercase; }
-.type-switch__pop .ts-sub { font: 400 13px/1.4 var(--font-text); color: var(--muted); }
-.ts-loos { font-family: "loos-compressed", sans-serif; font-weight: 700; letter-spacing: .03em; }
-.ts-shuttle { font-family: "shuttleblock-condensed", sans-serif; font-weight: 700; font-size: 24px !important; }
-.ts-strenuous { font-family: "strenuous", sans-serif; font-weight: 700; font-size: 19px !important; }
-.ts-grime { font-family: "pf-fuel-grime", sans-serif; }
-@media (max-width: 1023px) {
-  .nav.is-open .type-switch { order: 3; width: 100%; }
-  .nav.is-open .type-switch__btn { width: 100%; justify-content: center; height: 48px; }
-  .type-switch__pop { right: 16px; left: 16px; width: auto; }
-}
+/* ------------------------------------------------------------------ 9. the footer map: Google Maps, darkened to sit on the black */
+.footer .footer__lede { font: 600 18px/1.45 var(--font-text); text-transform: none; letter-spacing: 0; color: var(--ink); max-width: 34ch; }
+.footer__map { margin-top: var(--s-7); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; background: #0d1819; }
+.footer__map iframe { display: block; width: 100%; height: clamp(260px, 28vw, 380px); border: 0;
+  filter: invert(.92) hue-rotate(180deg) saturate(.75) brightness(.92) contrast(.92); }
+.footer__map-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5);
+  padding: 14px 20px; border-top: 1px solid var(--line); font-size: 15px; }
+.footer__map-bar .link { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; }
 
 /* ------------------------------------------------------------------ 10. scroll motion (site.js adds html.sm; never with reduced motion)
    [data-reveal]: fades up as it comes on screen; in a title block the kicker writes in from the left, the heading
@@ -230,6 +212,8 @@ html.sm :is(.title-block, .band__text)[data-reveal] > :nth-child(3) { transition
 html.sm :is(.title-block, .band__text)[data-reveal] > :nth-child(4) { transition-delay: .34s; }
 html.sm :is(.title-block, .band__text)[data-reveal] > :nth-child(n+5) { transition-delay: .44s; }
 html.sm :is(.title-block, .band__text)[data-reveal] > :is(h2, .band__title) { clip-path: inset(-10% -5% -20% -5%); }
+/* room for the neon's glow once the heading is in */
+html.sm .band__text[data-reveal] > .band__title { clip-path: inset(-60% -30% -60% -30%); }
 html.sm :is(.title-block, .band__text)[data-reveal]:not(.is-in) > :is(h2, .band__title) { clip-path: inset(0 0 100% 0); }
 html.sm :is(.title-block, .band__text)[data-reveal] > .kicker { clip-path: inset(-30% -10% -30% -10%); }
 html.sm :is(.title-block, .band__text)[data-reveal]:not(.is-in) > .kicker { clip-path: inset(-30% 100% -30% 0); transform: rotate(-4deg); opacity: 1; }
@@ -244,3 +228,27 @@ html.sm :is(.pl-photo, .story__inset, .drinks__pair > a)[data-reveal] img { tran
 html.sm :is(.pl-photo, .story__inset, .drinks__pair > a)[data-reveal]:not(.is-in) img { scale: 1.12; }
 html.sm .drinks__pair > a:nth-child(2)[data-reveal] { --d: .15s; }
 @media (prefers-reduced-motion: reduce) { .cover__cue { animation: none; } }
+
+/* ------------------------------------------------------------------ 11. neon: select headings flicker and light up like the
+   sign over the bar (the cover title at load, the band titles and the street as they come on screen; site.js adds
+   .is-lit). Without the scroll motion they are simply lit. */
+.neon { --on: #f4fffd; --off: color-mix(in oklab, #f4fffd 40%, #0d1819);
+  --glow: 0 0 1px #fff, 0 0 7px color-mix(in oklab, var(--teal) 95%, white), 0 0 18px var(--teal), 0 0 40px color-mix(in oklab, var(--teal) 75%, transparent), 0 0 80px color-mix(in oklab, var(--teal) 45%, transparent);
+  --glow-weak: 0 0 6px color-mix(in oklab, var(--teal) 70%, transparent), 0 0 20px color-mix(in oklab, var(--teal) 35%, transparent);
+  color: var(--on); text-shadow: var(--glow); }
+.type-moment .neon { --on: #c8f7f1; --off: color-mix(in oklab, var(--teal) 34%, #050707); }
+.type-moment a:is(:hover, :focus-visible) .neon { --on: #ffffff; }
+html.sm .neon:not(.is-lit) { color: var(--off); text-shadow: none; }
+html.sm .neon.is-lit { animation: neon-on 1.1s both; }
+@keyframes neon-on {
+  0%        { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
+  7%        { color: var(--on);  text-shadow: var(--glow); animation-timing-function: steps(1, end); }
+  10%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
+  17%       { color: var(--on);  text-shadow: var(--glow-weak); animation-timing-function: steps(1, end); }
+  20%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
+  34%       { color: var(--on);  text-shadow: var(--glow); animation-timing-function: steps(1, end); }
+  37%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
+  41%       { color: var(--on);  text-shadow: var(--glow-weak); animation-timing-function: steps(1, end); }
+  44%       { color: var(--off); text-shadow: none; animation-timing-function: ease-out; }
+  52%, 100% { color: var(--on);  text-shadow: var(--glow); }
+}

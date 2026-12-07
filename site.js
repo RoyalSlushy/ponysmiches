@@ -1,5 +1,5 @@
 /* PoNy's Miches: scroll motion after casacorazonrestaurant.com (parallax photographs, reveals as sections come on
-   screen, a nav that turns solid, dots for the section you are in) and the heading-font switch. */
+   screen, a nav that turns solid, dots for the section you are in) and neon headings that flicker on. */
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const moving = () => !still.matches && root.dataset.motion !== 'off';
@@ -91,17 +91,16 @@ if (dots.length) {
   mark();
 }
 
-/* ---------------------------------------------------------------- the heading-font switch: four faces from the Adobe kit,
-   kept between visits (the head sets html[data-font] before paint) */
-const pop = document.getElementById('type-pop');
-if (pop) {
-  const radios = [...pop.querySelectorAll('input[name="font"]')];
-  const show = (v) => { (radios.find((x) => x.value === v) || radios[0]).checked = true; };
-  show(root.dataset.font || 'loos');
-  pop.addEventListener('change', (e) => {
-    const v = e.target.value;
-    if (v === 'loos') delete root.dataset.font; else root.dataset.font = v;
-    try { localStorage.setItem('pm-font', v); } catch {}
-    show(v);
-  });
-}
+/* ---------------------------------------------------------------- neon: select headings flicker on like the sign over the bar.
+   The cover title lights once the hero has entered; the rest as they come on screen. Lit at once without the motion. */
+const neons = [...document.querySelectorAll('.neon')];
+if (neons.length && root.classList.contains('sm')) {
+  const light = (el) => el.classList.add('is-lit');
+  const nio = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { nio.unobserve(e.target); setTimeout(() => light(e.target), 200); }
+  }, { rootMargin: '0px 0px -15% 0px', threshold: 0.4 });
+  for (const el of neons) {
+    if (el.dataset.neon === 'load') setTimeout(() => light(el), 750);
+    else nio.observe(el);
+  }
+} else neons.forEach((el) => el.classList.add('is-lit'));

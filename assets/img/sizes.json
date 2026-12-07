@@ -1,32 +1,4 @@
 {
- "hero": [
-  [
-   "hero-1440.webp",
-   1440,
-   720,
-   103
-  ],
-  [
-   "hero-2160.webp",
-   2160,
-   1080,
-   201
-  ],
-  [
-   "hero-2880.webp",
-   2880,
-   1440,
-   404
-  ]
- ],
- "hero-phone": [
-  [
-   "hero-phone-780.webp",
-   780,
-   975,
-   104
-  ]
- ],
  "front": [
   [
    "front-600.webp",
@@ -221,6 +193,42 @@
    600,
    450,
    26
+  ]
+ ],
+ "hero-food": [
+  [
+   "hero-food-1440.webp",
+   1440,
+   720,
+   140
+  ],
+  [
+   "hero-food-1920.webp",
+   1920,
+   960,
+   206
+  ]
+ ],
+ "hero-food-tablet": [
+  [
+   "hero-food-tablet-1100.webp",
+   1100,
+   880,
+   138
+  ],
+  [
+   "hero-food-tablet-1600.webp",
+   1600,
+   1280,
+   233
+  ]
+ ],
+ "hero-food-phone": [
+  [
+   "hero-food-phone-780.webp",
+   780,
+   975,
+   110
   ]
  ]
 }

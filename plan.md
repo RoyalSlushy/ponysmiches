@@ -2,7 +2,7 @@
 
 Kind: place (page type place, site-kind other). A seafood-focused Mexican bar and grill in Downtown Phoenix.
 
-Deal: place hero, now a full-screen cover after casacorazonrestaurant.com (the client's reference for structure and scroll motion) · nav-split, clear over the cover and solid once scrolled · footer-columns · rhythm: photo bands between text-and-photo sections · buttons solid · mark stack · type moment address · close: a full-bleed booking band · moment picture-develops in #story · palette: teals on a black ground at the client's request (#050707 ground, #2ec4b6 teal from the aqua neon in their photographs, #7fe3d8 headings), the token block printed by start.mjs brand; the logo recoloured teal · headings from the client's Adobe Fonts kit (bcx0xsy): Loos Compressed by default, uppercase, with a font switch for three more kit faces (Shuttleblock Condensed with Figtree, Strenuous with Archivo, PF Fuel Grime with Nunito Sans); body Nunito Sans; script kickers in Yellowtail · radius square (place).
+Deal: place hero, now a full-screen cover after casacorazonrestaurant.com (the client's reference for structure and scroll motion) · nav-split, clear over the cover and solid once scrolled · footer-columns · rhythm: photo bands between text-and-photo sections · buttons solid · mark stack · type moment address · close: a full-bleed booking band · moment picture-develops in #story · palette: teals on a black ground at the client's request (#050707 ground, #2ec4b6 teal from the aqua neon in their photographs, #7fe3d8 headings), the token block printed by start.mjs brand; the logo recoloured teal · headings from the client's Adobe Fonts kit (bcx0xsy): Strenuous, uppercase, with Archivo for text (the font switch removed at the client's request); script kickers in Yellowtail with a small gap and a brush-stroke underline; neon flicker on the cover title, the band titles and the street · radius square (place).
 
 Voice: sensory facts in the second person (copy-registers 7), the story told as a dated scene (8) · Pairs: plain, not loud; warm by fact, never by adjective · Person: "you" for the guest, "we" for the crew; Pony and Analiz by name in the story only · Sentences: 8 to 16 words, one long one in the story · Humour: only the client's own neon line, quoted once · House words: michelada, ceviche, aguachile, tostada, PoNy's, Portland Street · Never: virtue words, invented reviews, a pun on the name.
 
@@ -12,14 +12,15 @@ At the client's request every section takes its own content height, with one eve
 
 | # | id | idea | picture | motion |
 |---|---|---|---|---|
-| 1 | hero | what and where, open daily from 11 | the burned-wood portrait wall under the aqua neon, full screen | entrance; the photograph sinks and the words drift up and fade on scroll |
+| 1 | hero | what and where, open daily from 11 | the seafood platter from above (langostinos, shrimp, mussels), full screen | entrance; the title flickers on like neon; the photograph sinks and the words drift up and fade on scroll |
 | 2 | story | tailgate 2020 to Portland Street 2026 | opening day, with the portrait being painted inset | picture-develops; the inset drifts against the page |
 | - | band | Micheladas and mariscos | a full table, full-bleed | parallax inside its frame |
 | 3 | menu | the plates people come for, priced | four dishes, staggered 2x2 | reveal; hover zoom |
 | - | band | A full bar on Portland Street | the bar, full-bleed | parallax |
 | 4 | drinks | micheladas from $9 | the cantarito and the Old Fashioned, tall, staggered | reveal; the second photograph drifts |
 | 5 | visit | the street, the hours, parking, access | the shopfront on opening day; the type moment `address` | open-now line; reveal |
-| 6 | book | book a table | the room, full-bleed band | parallax |
+| 6 | book | book a table | the room, full-bleed band | parallax; neon title |
+| - | footer | links, the map | Google Maps embed, darkened, with an Open in Google Maps link | none |
 
 Scroll motion (site.js): reveals as each block comes on screen (the kicker writes in, the heading unmasks, photographs settle from 1.12), parallax photographs, section dots at 1200px and wider. All of it stays off when the visitor's system asks for reduced motion.
 
