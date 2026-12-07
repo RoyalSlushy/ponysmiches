@@ -92,15 +92,34 @@ if (dots.length) {
 }
 
 /* ---------------------------------------------------------------- neon: select headings flicker on like the sign over the bar.
-   The cover title lights once the hero has entered; the rest as they come on screen. Lit at once without the motion. */
+   The cover title lights once the hero's entrance is through; the rest as they come on screen. Lit at once without the motion. */
 const neons = [...document.querySelectorAll('.neon')];
 if (neons.length && root.classList.contains('sm')) {
   const light = (el) => el.classList.add('is-lit');
+  // the kit's hero entrance (motion.js) marks the hero .is-entered when the words have risen; 2.6 s at most
+  const afterEntrance = (go) => {
+    const hero = document.querySelector('.hero[data-enter]');
+    if (!hero || hero.classList.contains('is-entered')) return go();
+    let fired = false;
+    const once = () => { if (!fired) { fired = true; mo.disconnect(); go(); } };
+    const mo = new MutationObserver(() => { if (hero.classList.contains('is-entered')) once(); });
+    mo.observe(hero, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(once, 2600);
+  };
+  // a band title lights as soon as it is a fifth of the way up the screen; a fast scroll that stops past it
+  // still lights whatever is on screen (scrollend, with a timer where it is missing)
   const nio = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { nio.unobserve(e.target); setTimeout(() => light(e.target), 200); }
-  }, { rootMargin: '0px 0px -15% 0px', threshold: 0.4 });
+    for (const e of es) if (e.isIntersecting) { nio.unobserve(e.target); light(e.target); }
+  }, { rootMargin: '0px 0px -20% 0px', threshold: 0 });
+  let settle;
+  const sweep = () => neons.forEach((el) => {
+    if (el.classList.contains('is-lit') || el.dataset.neon === 'load') return;
+    const r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) { nio.unobserve(el); light(el); }
+  });
+  addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(sweep, 160); }, { passive: true });
   for (const el of neons) {
-    if (el.dataset.neon === 'load') setTimeout(() => light(el), 750);
+    if (el.dataset.neon === 'load') afterEntrance(() => setTimeout(() => light(el), 150));
     else nio.observe(el);
   }
 } else neons.forEach((el) => el.classList.add('is-lit'));

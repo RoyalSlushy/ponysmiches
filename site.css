@@ -230,25 +230,29 @@ html.sm .drinks__pair > a:nth-child(2)[data-reveal] { --d: .15s; }
 @media (prefers-reduced-motion: reduce) { .cover__cue { animation: none; } }
 
 /* ------------------------------------------------------------------ 11. neon: select headings flicker and light up like the
-   sign over the bar (the cover title at load, the band titles and the street as they come on screen; site.js adds
-   .is-lit). Without the scroll motion they are simply lit. */
-.neon { --on: #f4fffd; --off: color-mix(in oklab, #f4fffd 40%, #0d1819);
-  --glow: 0 0 1px #fff, 0 0 7px color-mix(in oklab, var(--teal) 95%, white), 0 0 18px var(--teal), 0 0 40px color-mix(in oklab, var(--teal) 75%, transparent), 0 0 80px color-mix(in oklab, var(--teal) 45%, transparent);
-  --glow-weak: 0 0 6px color-mix(in oklab, var(--teal) 70%, transparent), 0 0 20px color-mix(in oklab, var(--teal) 35%, transparent);
-  color: var(--on); text-shadow: var(--glow); }
-.type-moment .neon { --on: #c8f7f1; --off: color-mix(in oklab, var(--teal) 34%, #050707); }
-.type-moment a:is(:hover, :focus-visible) .neon { --on: #ffffff; }
-html.sm .neon:not(.is-lit) { color: var(--off); text-shadow: none; }
-html.sm .neon.is-lit { animation: neon-on 1.1s both; }
+   sign over the bar. The cover title waits for the hero's entrance to finish, the band titles and the street light as
+   they come on screen (site.js adds .is-lit). Off, the tube is the lettering at low strength with no glow; the flicker
+   ends in a warm-up and a short surge, then the steady glow. Literal values in the keyframes (Safari animates var()
+   in keyframes unreliably). Without the scroll motion the headings are simply lit. */
+.neon { color: #f4fffd;
+  text-shadow: 0 0 1px #fff, 0 0 7px #5fd8cc, 0 0 18px #2ec4b6, 0 0 40px rgba(46, 196, 182, .75), 0 0 80px rgba(46, 196, 182, .45); }
+.type-moment .neon { color: #c8f7f1; }
+.type-moment a:is(:hover, :focus-visible) .neon { color: #fff; }
+html.sm .neon:not(.is-lit) { opacity: .55; text-shadow: none; }
+html.sm .neon.is-lit { animation: neon-on 1.5s both; }
 @keyframes neon-on {
-  0%        { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
-  7%        { color: var(--on);  text-shadow: var(--glow); animation-timing-function: steps(1, end); }
-  10%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
-  17%       { color: var(--on);  text-shadow: var(--glow-weak); animation-timing-function: steps(1, end); }
-  20%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
-  34%       { color: var(--on);  text-shadow: var(--glow); animation-timing-function: steps(1, end); }
-  37%       { color: var(--off); text-shadow: none; animation-timing-function: steps(1, end); }
-  41%       { color: var(--on);  text-shadow: var(--glow-weak); animation-timing-function: steps(1, end); }
-  44%       { color: var(--off); text-shadow: none; animation-timing-function: ease-out; }
-  52%, 100% { color: var(--on);  text-shadow: var(--glow); }
+  0%   { opacity: .55; text-shadow: none; animation-timing-function: steps(1, end); }
+  6%   { opacity: 1;  text-shadow: 0 0 1px #fff, 0 0 7px #5fd8cc, 0 0 18px #2ec4b6, 0 0 40px rgba(46, 196, 182, .75), 0 0 80px rgba(46, 196, 182, .45); animation-timing-function: steps(1, end); }
+  9%   { opacity: .55; text-shadow: none; animation-timing-function: steps(1, end); }
+  15%  { opacity: .85; text-shadow: 0 0 6px rgba(46, 196, 182, .7), 0 0 20px rgba(46, 196, 182, .35); animation-timing-function: steps(1, end); }
+  18%  { opacity: .55; text-shadow: none; animation-timing-function: steps(1, end); }
+  29%  { opacity: 1;  text-shadow: 0 0 1px #fff, 0 0 7px #5fd8cc, 0 0 18px #2ec4b6, 0 0 40px rgba(46, 196, 182, .75), 0 0 80px rgba(46, 196, 182, .45); animation-timing-function: steps(1, end); }
+  32%  { opacity: .55; text-shadow: none; animation-timing-function: steps(1, end); }
+  36%  { opacity: .9; text-shadow: 0 0 6px rgba(46, 196, 182, .7), 0 0 20px rgba(46, 196, 182, .35); animation-timing-function: steps(1, end); }
+  39%  { opacity: .55; text-shadow: none; animation-timing-function: ease-in; }
+  /* the warm-up: the tube catches and holds, the glow builds */
+  56%  { opacity: 1;  text-shadow: 0 0 4px rgba(46, 196, 182, .8), 0 0 14px rgba(46, 196, 182, .5), 0 0 30px rgba(46, 196, 182, .25); animation-timing-function: ease-out; }
+  /* the surge, then it settles */
+  72%  { opacity: 1;  text-shadow: 0 0 2px #fff, 0 0 10px #a6f4ec, 0 0 26px #2ec4b6, 0 0 64px rgba(46, 196, 182, .95), 0 0 130px rgba(46, 196, 182, .65); animation-timing-function: ease-in-out; }
+  100% { opacity: 1;  text-shadow: 0 0 1px #fff, 0 0 7px #5fd8cc, 0 0 18px #2ec4b6, 0 0 40px rgba(46, 196, 182, .75), 0 0 80px rgba(46, 196, 182, .45); }
 }
