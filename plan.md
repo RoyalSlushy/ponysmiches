@@ -133,3 +133,10 @@ Book a table
 - Footer subtitle names two other locations: Goodyear, and 99th Ave & McDowell Rd, each with its own Maps link.
 - Book band buttons: 16px apart and 300px wide each on desktop; stacked 52px tall with a 14px gap on phones.
 - Phone side menu: 72px tap-out strip on the left with the close button at its foot (the header X hides while open); a Ken Burns slideshow of five dishes with a larger logo at the top; a one-line "Open now · Maps" row just above the words; Order pickup and Call us, then Book a table, then Follow us.
+
+## Dec 9, round 14: phone carousels and spacing
+- Phones: the dish photos (Menu) and drink photos (Craft Cocktails) are carousels: swipe, Previous/Next buttons with dots, auto-advance every 4.5 s, back to the first after the last. They hold while touched, focused, off screen, with the menu open, or for reduced motion.
+- A swipe to the right opens the side menu from the left; a swipe to the left opens it from the right. The header button opens it from the right.
+- Phone header 68px tall (was 56); phone booking bar has 8px above and below its buttons.
+- More space between Craft Cocktails and Read the walls on phones, and between the footer's logo block and its link columns.
+- Visit buttons carry the OpenTable and Toast marks.

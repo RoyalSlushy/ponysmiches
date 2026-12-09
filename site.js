@@ -218,7 +218,7 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
     // the close button, Escape and a tap on the dimmed page (the header's own box, under the scrim) slide it out first
     document.addEventListener('click', (e) => {
       if (passing) return;
-      if (!isOpen()) { if (toggle.contains(e.target)) byKeys = e.detail === 0; return; }
+      if (!isOpen()) { if (toggle.contains(e.target)) { byKeys = e.detail === 0; nav.classList.remove('from-left'); } return; }
       if (!narrow.matches) return;
       if (toggle.contains(e.target)) { e.stopPropagation(); close(false); }
       else if (e.target.closest?.('.nav__dismiss')) { e.stopPropagation(); close(false); }
@@ -256,8 +256,8 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
       if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { track = false; return; }   // a scroll: let it be
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
       track = false;
-      if (!isOpen()) open();
-      else if (dx > 0) close(false);
+      if (!isOpen()) { nav.classList.toggle('from-left', dx > 0); open(); }   // a swipe to the right brings it in from the left
+      else if ((dx > 0) !== nav.classList.contains('from-left')) close(false);
     }, { passive: true });
     const stop = () => { track = false; };
     document.addEventListener('touchend', stop, { passive: true });
@@ -336,3 +336,51 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
   const end = () => { if (!drag) return; drag = null; m.classList.remove('is-dragging'); vel = Math.max(-3000, Math.min(3000, vel)); };
   m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
 })();
+
+/* ---------------------------------------------------------------- phones: the dish and drink photographs as carousels.
+   A swipe row with Previous and Next buttons under it; it moves on by itself every 4.5 s and goes back to the first at
+   the end. It holds still while a finger or the pointer is on it, while it is off screen, and for reduced motion. */
+{
+  const phone = matchMedia('(max-width: 639px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'off';
+  const arrow = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  for (const strip of document.querySelectorAll('[data-carousel]')) {
+    const items = [...strip.children].filter((el) => el.tagName === 'A');
+    if (items.length < 2) continue;
+    const noun = strip.dataset.carousel === 'drinks' ? 'drink' : 'dish';
+    const ctl = document.createElement('div');
+    ctl.className = 'carousel-ctl';
+    ctl.innerHTML = `<button type="button" class="carousel-ctl__btn" aria-label="Previous ${noun}">${arrow('M15 18l-6-6 6-6')}</button>`
+      + `<span class="carousel-ctl__dots" aria-hidden="true">${items.map(() => '<i></i>').join('')}</span>`
+      + `<button type="button" class="carousel-ctl__btn" aria-label="Next ${noun}">${arrow('M9 18l6-6-6-6')}</button>`;
+    strip.after(ctl);
+    const [prev, next] = ctl.querySelectorAll('button');
+    const dots = [...ctl.querySelectorAll('i')];
+    const pad = () => parseFloat(getComputedStyle(strip).scrollPaddingInlineStart) || 0;
+    const index = () => {
+      const x = strip.scrollLeft + pad();
+      let best = 0, d = Infinity;
+      items.forEach((el, i) => { const dd = Math.abs(el.offsetLeft - strip.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+      return strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2 ? items.length - 1 : best;
+    };
+    const go = (i) => {
+      const n = (i + items.length) % items.length;
+      strip.scrollTo({ left: items[n].offsetLeft - strip.offsetLeft - pad(), behavior: still ? 'auto' : 'smooth' });
+    };
+    const mark = () => { const i = index(); dots.forEach((dot, k) => dot.classList.toggle('is-on', k === i)); };
+    strip.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+    let held = false, seen = false, rest = 0, timer = 0;
+    const hold = () => { held = true; clearTimeout(rest); };
+    const release = () => { clearTimeout(rest); rest = setTimeout(() => { held = false; }, 6000); };
+    prev.addEventListener('click', () => { go(index() - 1); hold(); release(); });
+    next.addEventListener('click', () => { go(index() + 1); hold(); release(); });
+    strip.addEventListener('touchstart', hold, { passive: true });
+    strip.addEventListener('touchend', release, { passive: true });
+    for (const el of [strip, ctl]) { el.addEventListener('focusin', hold); el.addEventListener('focusout', release); }
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 }).observe(strip);
+    if (!still) timer = setInterval(() => {
+      if (phone.matches && seen && !held && !document.hidden && !document.body.classList.contains('nav-locked')) go(index() + 1);
+    }, 4500);
+  }
+}
