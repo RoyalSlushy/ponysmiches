@@ -406,3 +406,9 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
     }, 4500);
   }
 }
+
+/* ---------------------------------------------------------------- the stars under the headings turn only while on screen */
+{
+  const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('is-on', e.isIntersecting); });
+  for (const d of document.querySelectorAll('.divider')) io.observe(d);
+}

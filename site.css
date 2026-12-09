@@ -75,7 +75,7 @@ html main > :is(section, .section):not(.hero, .section--hero) > .wrap,
 html footer.closing > .wrap { flex: none; height: auto; min-height: 0; }
 html footer.closing > .wrap { display: block; }
 /* a sub-page's first section clears the fixed nav */
-html main > section:is(.menu-top, .room-top):not(.hero) { padding-top: calc(var(--nav) + clamp(40px, 5vw, 72px)); }
+html main > section:is(.menu-top, .room-top, .faq-top):not(.hero) { padding-top: calc(var(--nav) + clamp(40px, 5vw, 72px)); }
 @media (max-width: 639px) {
   html main > :is(section, .section).g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); }
 }
@@ -502,7 +502,7 @@ html .footer .social-btns > li { margin: 0; }
   .nav__kb { -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent); mask-image: linear-gradient(to bottom, #000 52%, transparent); }
   html .nav.is-open .nav__links > .nav__item:last-of-type { border-bottom: 0; }
   .nav__kb img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform-origin: 50% 40%; }
-  html .nav.is-open .nav__kb img { animation: kb 25s linear infinite both; animation-delay: calc(var(--i) * 5s - .01s); }
+  html .nav.is-open .nav__kb img { animation: kb 25s linear infinite both; animation-delay: calc(var(--i) * 5s - 1s); }
   html .nav.is-open .nav__kb img:nth-child(even) { transform-origin: 30% 60%; }
   html .nav.is-open .nav__kb img:first-child { opacity: 1; }
   html .nav.is-open .nav__drawer-status { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex: none;
@@ -758,3 +758,45 @@ html[data-motion="off"] .marquee__track { animation: none; }
 
 /* footer: each column title a step above its links */
 .footer .footer__col h3 { font-size: 17px; letter-spacing: .02em; }
+
+/* ------------------------------------------------------------------ 25. the drawer slides in whole; the stars turn; menu photo rows */
+@media (max-width: 1023px) {
+  /* the kit fades its sheet in; the drawer only slides, so the panel is opaque from the first frame */
+  html:not([data-motion="off"]) .nav.is-open .nav__links { transition: none; opacity: 1; }
+  @starting-style { html:not([data-motion="off"]) .nav.is-open .nav__links { opacity: 1; transform: none; } }
+  /* the close tab rides on the panel's edge */
+  html .nav.is-open .nav__dismiss { animation: dismiss-in .34s cubic-bezier(.2, .8, .2, 1) both; }
+  html .nav.is-open.from-left .nav__dismiss { animation-name: dismiss-in-l; }
+  html .nav.is-closing .nav__dismiss { opacity: 1; animation: dismiss-out .24s cubic-bezier(.4, 0, 1, 1) both; }
+  html .nav.is-closing.from-left .nav__dismiss { animation-name: dismiss-out-l; }
+}
+@keyframes dismiss-in { from { transform: translateX(var(--drawer-w)); } to { transform: none; } }
+@keyframes dismiss-in-l { from { transform: translateX(calc(-1 * var(--drawer-w))); } to { transform: none; } }
+@keyframes dismiss-out { from { transform: none; } to { transform: translateX(var(--drawer-w)); } }
+@keyframes dismiss-out-l { from { transform: none; } to { transform: translateX(calc(-1 * var(--drawer-w))); } }
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  html .nav.is-open .nav__dismiss, html .nav.is-open.from-left .nav__dismiss { animation: drawer-dim .15s both; }
+  html .nav.is-closing .nav__dismiss, html .nav.is-closing.from-left .nav__dismiss { animation: drawer-undim .12s both; }
+}
+
+/* the star under each heading turns two points (144deg lands it on itself), rests, and turns again */
+.divider > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .divider > span { animation: star-turn 6s ease-in-out infinite; animation-play-state: paused; }
+  html:not([data-motion="off"]) .divider.is-on > span { animation-play-state: running; }
+}
+@keyframes star-turn { 0% { rotate: 0deg; } 22% { rotate: 144deg; } 100% { rotate: 144deg; } }
+
+/* menu page: three photographs under each section heading; on a phone, a carousel */
+.menu-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: var(--s-7, 40px); }
+.menu-photos > a { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; }
+.menu-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.menu-photos > a.dish--fav { outline: 2px solid var(--teal); outline-offset: -2px; }
+.menu-photos + .carousel-ctl { margin: calc(-1 * var(--s-5, 24px)) 0 var(--s-7, 40px); }
+@media (max-width: 639px) {
+  .menu-photos { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 4px; scroll-padding-inline: var(--gut); scrollbar-width: none; margin-bottom: 0; }
+  .menu-photos::-webkit-scrollbar { display: none; }
+  .menu-photos > a { flex: 0 0 72%; scroll-snap-align: start; }
+  .menu-photos + .carousel-ctl { margin: var(--s-4) 0 var(--s-7, 40px); }
+}

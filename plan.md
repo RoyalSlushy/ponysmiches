@@ -151,3 +151,10 @@ Book a table
 - Phone carousels: dots on the left, square Previous/Next buttons together on the right.
 - Footer column titles 17px over 14px links.
 - The side menu's close button is a tab attached to the panel's edge at the bottom, on whichever side the panel opened from.
+
+## Dec 9, round 17
+- Side menu opens as one piece: the panel no longer fades (the kit's sheet fade is turned off under 1024px), the close tab slides with the panel's edge, and the first dish photo is already showing.
+- The star under each heading turns 144deg (two points, so it lands on itself) with ease-in-out, rests, and repeats every 6 s while on screen; still for reduced motion.
+- room.html is now faq.html: the questions first (h1 "Questions before you come"), the three room photos under them with no heading text. room.html redirects. Nav says FAQ; the footer drops "The room".
+- Menu page: three photos under each section heading (seafood, plates, drinks), a carousel on phones.
+- Del Mar band: the client's table photo (shrimp platters, ceviche bowls, chips, michelada, old fashioned), 1440 and 1672 wide.
