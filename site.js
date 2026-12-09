@@ -199,12 +199,34 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
       closing = setTimeout(finish, moving() ? 240 : 120);
     };
 
+    // the words in the drawer: when one no longer fits beside its arrow, "Food and drink" becomes "Food & Drinks" first,
+    // and only then do all the words step down in size together (never below 18px)
+    const words = [...links.querySelectorAll('.nav__item > .nav__link')];
+    const labelNode = (a) => [...a.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    const longNames = new Map(words.map((a) => [a, labelNode(a)?.textContent]));
+    const cramped = () => words.some((a) => {
+      const item = a.parentElement, more = item.querySelector('.nav__expand');
+      return a.scrollWidth + (more?.offsetWidth || 0) > item.clientWidth + 0.5;
+    });
+    const unfit = () => {
+      for (const a of words) { a.style.fontSize = ''; const n = labelNode(a); if (n && longNames.get(a)) n.textContent = longNames.get(a); }
+    };
+    const fit = () => {
+      unfit();
+      if (!cramped()) return;
+      for (const a of words) { const n = labelNode(a); if (n && /^\s*Food and drink/i.test(n.textContent)) n.textContent = n.textContent.replace(/Food and drink/i, 'Food & Drinks'); }
+      let size = parseFloat(getComputedStyle(words[0]).fontSize);
+      while (cramped() && size > 18) { size -= 1; for (const a of words) a.style.fontSize = `${size}px`; }
+    };
+    new ResizeObserver(() => { if (isOpen() && narrow.matches) fit(); }).observe(links);
+
     // the page behind the drawer: inert while it is open (the logo and skip link too), so Tab and a screen reader stay inside
     const behind = () => [...document.body.children].filter((el) => el !== nav && !/^(SCRIPT|TEMPLATE)$/.test(el.tagName))
       .concat([...nav.querySelectorAll('.skip-link, .nav__logo')]);
     const sync = () => {
       const on = isOpen() && narrow.matches;
       for (const el of behind()) el.inert = on;
+      if (on) fit(); else unfit();
       if (on) {
         nav.style.setProperty('--drawer-foot', `${actions?.offsetHeight || 220}px`);
         if (byKeys) links?.querySelector('.nav__item a[href]')?.focus({ preventScroll: true });

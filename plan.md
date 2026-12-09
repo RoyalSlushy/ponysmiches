@@ -140,3 +140,9 @@ Book a table
 - Phone header 68px tall (was 56); phone booking bar has 8px above and below its buttons.
 - More space between Craft Cocktails and Read the walls on phones, and between the footer's logo block and its link columns.
 - Visit buttons carry the OpenTable and Toast marks.
+
+## Dec 9, round 15: side menu polish
+- The dish photos at the top of the side menu fade out through a mask into the panel itself; the panel's side border is gone, so the photos run edge to edge.
+- No line under Visit, the last word, so the list doesn't look like it continues.
+- When a word no longer fits beside its arrow, "Food and drink" becomes "Food & Drinks"; if still too tight, all the words step down together (to 18px at the least). It resets on close and on desktop.
+- Under 340px wide, the status line, buttons and socials shrink; on screens under 700px tall the photo area is shorter so Visit stays clear of the buttons.
