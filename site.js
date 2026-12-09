@@ -282,3 +282,19 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
     new ResizeObserver(fit).observe(row);
   }
 }
+
+/* ---------------------------------------------------------------- In the news: three articles, the rest behind View more */
+{
+  const list = document.getElementById('press-list');
+  const btn = document.querySelector('.press__toggle');
+  if (list && btn && list.querySelector('.press__more')) {
+    root.classList.add('js-press');
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const all = list.classList.toggle('is-all');
+      btn.setAttribute('aria-expanded', String(all));
+      btn.textContent = all ? 'View fewer' : 'View more';
+      if (all) list.querySelector('.press__more a')?.focus();
+    });
+  }
+}

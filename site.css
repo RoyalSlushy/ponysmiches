@@ -467,7 +467,7 @@ address { font-style: normal; }
 .press__link { color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.35; text-decoration: none; }
 .press__link::after { content: " \2197"; color: var(--teal); }
 .press__link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--teal); }
-@media (max-width: 1023px) { .press__video, .press__list { grid-column: 1 / -1; } }
+@media (max-width: 1023px) { .press__video, .press__col { grid-column: 1 / -1; } }
 
 /* the neon wall: three signs from media night, three across; a swipe row on phones */
 .neon-wall .section-head { margin-bottom: var(--s-7, 40px); }
@@ -617,3 +617,22 @@ html .footer .social-btns > li { margin: 0; }
   .footer__social .social-btn__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .neon-wall__row:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: var(--r-lg); }
+
+/* ------------------------------------------------------------------ 20. sticky socials, press list, second address */
+.nav__actions > .social-btns--sheet { display: none; }
+@media (max-width: 1023px) { html .nav.is-open .nav__actions > .social-btns--sheet { display: flex; } }
+.float-social { display: none; }
+@media (min-width: 1024px) {
+  .float-social { display: block; position: fixed; right: 24px; bottom: 24px; z-index: 45; }
+  .social-btns--float { flex-direction: column; gap: 10px; }
+  .social-btns--float .social-btn { width: 44px; height: 44px; min-height: 0; padding: 0; justify-content: center; border: 0; background: none;
+    box-shadow: 0 6px 18px -6px rgba(0,0,0,.7); border-radius: 50%; }
+  .social-btns--float .social-btn__icon { width: 44px; height: 44px; }
+  .social-btns--float .social-btn__icon svg { width: 22px; height: 22px; }
+  .social-btns--float .social-btn__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .social-btns--float .social-btn:is(:hover, :focus-visible) { background: none; translate: 0 -2px; }
+}
+html.js-press .press__list:not(.is-all) > .press__more { display: none; }
+.press__toggle { margin-top: var(--s-5); }
+.footer__addr--2 { margin-top: calc(var(--s-2) * -1); color: var(--muted); }
+.footer__addr--2 a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
