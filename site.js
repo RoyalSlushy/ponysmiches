@@ -315,15 +315,18 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
 }
 
 /* ---------------------------------------------------------------- the side socials (desktop): white once the hero has gone,
-   hidden (and out of the tab order) while the footer's Follow row is on screen */
+   hidden (and out of the tab order) from the Visit section ("Come by") on, which has its own follow row; on a page
+   without it, from the footer's Follow row */
 {
   const fl = document.querySelector('.float-social');
   if (fl) {
     const hero = document.querySelector('main > .hero--cover');
-    const follow = document.querySelector('.footer__social');
+    const follow = document.querySelector('main > #visit') || document.querySelector('.footer__social');
     if (hero) new IntersectionObserver(([e]) => fl.classList.toggle('is-white', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
     else fl.classList.add('is-white');
-    if (follow) new IntersectionObserver(([e]) => { const past = e.isIntersecting || e.boundingClientRect.top < 0; fl.classList.toggle('is-off', past); fl.inert = past; }).observe(follow);
+    // the root reaches far above the screen, so the target counts as reached from the moment its top passes 85% of the
+    // screen height until it is scrolled back below that line, however far past it the page has gone
+    if (follow) new IntersectionObserver(([e]) => { fl.classList.toggle('is-off', e.isIntersecting); fl.inert = e.isIntersecting; }, { rootMargin: '100000px 0px -15% 0px' }).observe(follow);
   }
 }
 

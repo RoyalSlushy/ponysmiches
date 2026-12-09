@@ -292,10 +292,14 @@ const doText = (n) => {
   if (skip(n.parentElement)) return;
   const cur = n.data;
   const english = ourText.get(n) === cur ? origText.get(n) : cur;
-  if (lang === 'en') { if (ourText.get(n) === cur && english != null) n.data = english; return; }
+  if (lang === 'en') {
+    if (ourText.get(n) === cur && english != null) { ourText.delete(n); if (cur !== english) n.data = english; }
+    return;
+  }
   const es = lookup(english);
   if (es == null) return;
   const out = keepSpace(english, es);
+  if (out === english) return; // same word in both languages: nothing to write or undo
   origText.set(n, english); ourText.set(n, out);
   if (cur !== out) n.data = out;
 };
@@ -308,9 +312,12 @@ const doAttrs = (el) => {
     const store = origAttr.get(el) || {};
     const cur = el.getAttribute(a);
     const english = store[a] && store[a].out === cur ? store[a].en : cur;
-    if (lang === 'en') { if (store[a] && store[a].out === cur) el.setAttribute(a, store[a].en); continue; }
+    if (lang === 'en') {
+      if (store[a] && store[a].out === cur) { const en = store[a].en; delete store[a]; if (en !== cur) el.setAttribute(a, en); }
+      continue;
+    }
     const es = lookup(english);
-    if (es == null) continue;
+    if (es == null || es === english) continue;
     store[a] = { en: english, out: es }; origAttr.set(el, store);
     if (cur !== es) el.setAttribute(a, es);
   }
@@ -328,22 +335,25 @@ const apply = () => {
   root.dataset.lang = lang;
   document.title = lang === 'es' ? (lookup(origTitle) || origTitle) : origTitle;
   walk(document.body);
+  // the switch: on = Spanish; the active half is the one filled
   for (const b of document.querySelectorAll('.lang-toggle')) {
-    const next = lang === 'es' ? 'en' : 'es';
-    b.textContent = next.toUpperCase();
-    b.setAttribute('lang', next);
-    b.setAttribute('aria-label', next === 'es' ? 'Ver la página en español' : 'View this page in English');
+    b.setAttribute('aria-checked', String(lang === 'es'));
+    b.dataset.active = lang;
   }
+  mo.takeRecords();
   document.dispatchEvent(new CustomEvent('pony:lang', { detail: { lang } }));
 };
 
-new MutationObserver((records) => {
+// our own writes queue records too: drop them after each pass, so a pass never feeds the next one
+const mo = new MutationObserver((records) => {
   for (const r of records) {
     if (r.type === 'characterData') doText(r.target);
     else if (r.type === 'attributes') doAttrs(r.target);
     else for (const n of r.addedNodes) walk(n);
   }
-}).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+  mo.takeRecords();
+});
+mo.observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('.lang-toggle');

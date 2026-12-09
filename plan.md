@@ -164,3 +164,10 @@ Book a table
 - Drawer: Order pickup sizes to its words with 18px either side; Call us takes the rest.
 - Reserve band: the storefront at night (Jose Pacheco, Picflow 03), sign above the heading; a full portrait version on phones.
 - English/Spanish: i18n.js swaps every string, alt text, label and tab title for Spanish and back, kept in localStorage; open-now times, dates and prices by rule. Article headlines and outlet names stay as published. The toggle sits left of Order pickup on desktop and at the bottom right of the landing screen under 1024px. The Spanish should be read by a native speaker before launch.
+
+## Dec 9, round 19
+- Spanish back to English froze the page: words that are the same in both languages (Aguachile verde, Micheladas, Del mar) were written back with the same value, which still counts as a change, so the translator's own observer kept answering itself. It now skips words that don't change, forgets a node once it is back in English, and drops the records its own writes make.
+- Language toggle: a two-way switch with the US and Mexican flags (drawn in SVG, so they show on Windows too). The language in use is the filled half; there is no border. Keyboard focus still gets a ring.
+- FAQ: the heading is set smaller (34 to 52px) so it fits its column, sits at the top, and stays put beside the questions on desktop.
+- Sub-page footer: space and a rule between the big Book a table bar and the footer links.
+- Desktop side socials hide (and leave the tab order) once Visit ("Come by") is on screen, and come back when you scroll above it; on pages without Visit, at the footer's follow row.

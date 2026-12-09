@@ -814,19 +814,42 @@ html[data-motion="off"] .marquee__track { animation: none; }
 }
 @media (max-width: 339px) { html .nav.is-open .nav__actions > a.nav__link:not(.nav__call) { padding-inline: 12px; } }
 
-.lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; padding: 0 10px;
-  border: 1px solid var(--line-strong); border-radius: var(--r-btn, 4px); background: none; color: var(--ink);
-  font: 600 13px/1 var(--font-body, inherit); letter-spacing: .08em; cursor: pointer; transition: border-color .2s, color .2s; }
-.lang-toggle:is(:hover, :focus-visible) { border-color: var(--teal); color: var(--teal-hi); }
+/* a two-way switch: the language in use is the filled half, the other sits quiet beside it; no border */
+.lang-toggle { --lt-pad: 3px; position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-items: stretch; height: 36px;
+  padding: var(--lt-pad); border: 0; outline: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 10%, transparent);
+  color: var(--ink); font: 600 12px/1 var(--font-body, inherit); letter-spacing: .08em; cursor: pointer; isolation: isolate;
+  -webkit-tap-highlight-color: transparent; }
+.lang-toggle::before { content: ""; position: absolute; z-index: -1; inset: var(--lt-pad) auto var(--lt-pad) var(--lt-pad);
+  width: calc(50% - var(--lt-pad)); border-radius: inherit; background: var(--teal); transition: translate .28s cubic-bezier(.3, .7, .2, 1); }
+.lang-toggle[data-active="es"]::before { translate: 100% 0; }
+.lang-toggle__opt { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border-radius: inherit;
+  color: color-mix(in oklab, var(--ink) 62%, transparent); transition: color .2s; }
+.lang-toggle:not([data-active="es"]) .lang-toggle__opt[data-lang="en"], .lang-toggle[data-active="es"] .lang-toggle__opt[data-lang="es"] { color: var(--night); }
+.lang-toggle:hover .lang-toggle__opt { color: var(--ink); }
+.lang-toggle:not([data-active="es"]):hover .lang-toggle__opt[data-lang="en"], .lang-toggle[data-active="es"]:hover .lang-toggle__opt[data-lang="es"] { color: var(--night); }
+.lang-toggle__flag { width: 18px; height: 12px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .18); }
+/* the keyboard still gets a ring (only on keyboard focus) */
+.lang-toggle:focus-visible { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px var(--teal-hi); }
+@media (prefers-reduced-motion: reduce) { .lang-toggle::before { transition: none; } }
+html[data-motion="off"] .lang-toggle::before { transition: none; }
 /* desktop: in the header, left of Order pickup */
 .lang-toggle--nav { order: -1; }
 /* phones and tablets: at the foot of the landing screen, bottom right */
 .lang-toggle--hero { display: none; }
 @media (max-width: 1023px) {
   .lang-toggle--nav { display: none; }
-  .lang-toggle--hero { display: inline-flex; position: absolute; z-index: 3; right: var(--gut); bottom: calc(20px + env(safe-area-inset-bottom));
-    height: 44px; background: color-mix(in oklab, var(--night) 55%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .lang-toggle--hero { display: inline-grid; position: absolute; z-index: 3; right: var(--gut); bottom: calc(20px + env(safe-area-inset-bottom));
+    height: 44px; --lt-pad: 4px; background: color-mix(in oklab, var(--night) 60%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .lang-toggle--hero .lang-toggle__opt { padding: 0 12px; }
 }
+
+/* ------------------------------------------------------------------ 27. round 19: FAQ heading, the footer close on sub-pages */
+/* the page heading sits in a four-column side column: set it at the h2 size so the long words fit beside the questions */
+.faq-top .section-head h1 { font-size: clamp(34px, 2.2vw + 16px, 52px); line-height: 1.08; text-wrap: balance; }
+.faq-top > .wrap > .span-4 { align-self: start; }
+@media (min-width: 1024px) { .faq-top > .wrap > .span-4 { position: sticky; top: calc(var(--nav) + 40px); } .faq-top .section-head { padding-right: var(--s-5, 24px); } }
+/* with the footer's .wrap set to block, the kit's grid gap between the close and the links is gone: give it back */
+footer.closing .closing__cta + .closing__links { margin-top: calc(var(--sec) * .6); padding-top: calc(var(--sec) / 2); border-top: 1px solid var(--line); }
 /* Spanish: the lines the stylesheet writes */
 html[lang="es"] .hours-board .hours > dt.is-today::before { content: "Hoy"; }
 html[lang="es"] .nav.is-open .nav__actions > .social-btns--sheet::before { content: "Síguenos"; }
