@@ -13,6 +13,9 @@ const ES = {
   'Visit': 'Visítanos',
   'Call us': 'Llámanos',
   'Order pickup': 'Pedir para llevar',
+  // the header link reads "Order" on desktop, "Order pickup" in the phone menu
+  'Order': 'Pedir',
+  'pickup': 'para llevar',
   'Book a table': 'Reservar mesa',
   'Full menu': 'Menú completo',
   'Get directions': 'Cómo llegar',
@@ -40,7 +43,8 @@ const ES = {
   'Del mar': 'Del mar',
   'Seafood for the whole table': 'Mariscos para toda la mesa',
   'Reserve': 'Reserva',
-  'Book a table on Portland Street': 'Reserva tu mesa en Portland Street',
+  "Book a table for PoNy's Bar & Grill": 'Reserva tu mesa en PoNy’s Bar & Grill',
+  'Book a table for PoNy’s Bar & Grill': 'Reserva tu mesa en PoNy’s Bar & Grill',
   'Open until midnight on Friday and Saturday. Ask for the patio or the private room in your booking; for a big group, call (602) 633-6666.':
     'Abierto hasta la medianoche viernes y sábado. Pide el patio o el salón privado en tu reservación; para grupos grandes, llama al (602) 633-6666.',
   'Book a table on OpenTable': 'Reserva en OpenTable',
@@ -69,8 +73,6 @@ const ES = {
 
   // walls
   'Read the walls': 'Lee las paredes',
-  'Jose Pacheco photographed these neon signs around the room on media night, April 22, 2026.':
-    'José Pacheco fotografió estos letreros de neón en el salón la noche de prensa, el 22 de abril de 2026.',
 
   // visit
   'Come by': 'Ven a visitarnos',

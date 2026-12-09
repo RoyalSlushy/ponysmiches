@@ -179,3 +179,11 @@ Book a table
 - robots.txt and sitemap.xml for the three pages.
 - Footer: the map sits 32px under the follow row (24px on phones), down from 80px.
 - Visible headings unchanged (Craft Cocktails, Our PHX Bar & Grill were the client's picks).
+
+## Dec 9, round 21
+- Read the walls: the line under the heading is gone (the photographer stays credited in the footer).
+- Header: the Toast link reads "Order" on desktop; the phone menu still says "Order pickup". Spanish: "Pedir" / "Pedir para llevar".
+- Desktop side socials name themselves on hover and keyboard focus (Instagram, Facebook, TikTok), in the same pill as the section dots.
+- Phones: the space between Craft Cocktails and Read the walls is about half what it was (109px from the carousel buttons to the kicker, was 221px).
+- Book heading: "Book a table for PoNy's Bar & Grill" on all three pages (Spanish: "Reserva tu mesa en PoNy's Bar & Grill").
+- Opening hours: "Today" sits on its own line above today's days; the times line up with the days.
