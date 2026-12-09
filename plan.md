@@ -158,3 +158,9 @@ Book a table
 - room.html is now faq.html: the questions first (h1 "Questions before you come"), the three room photos under them with no heading text. room.html redirects. Nav says FAQ; the footer drops "The room".
 - Menu page: three photos under each section heading (seafood, plates, drinks), a carousel on phones.
 - Del Mar band: the client's table photo (shrimp platters, ceviche bowls, chips, michelada, old fashioned), 1440 and 1672 wide.
+
+## Dec 9, round 18
+- Side menu after scrolling: the scrolled header's blur made it the box the drawer measured from while the blur faded, so the drawer opened 68px tall. Open (and closing), the header drops the blur at once; the drawer is full height from the first frame wherever the page is.
+- Drawer: Order pickup sizes to its words with 18px either side; Call us takes the rest.
+- Reserve band: the storefront at night (Jose Pacheco, Picflow 03), sign above the heading; a full portrait version on phones.
+- English/Spanish: i18n.js swaps every string, alt text, label and tab title for Spanish and back, kept in localStorage; open-now times, dates and prices by rule. Article headlines and outlet names stay as published. The toggle sits left of Order pickup on desktop and at the bottom right of the landing screen under 1024px. The Spanish should be read by a native speaker before launch.

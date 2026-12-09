@@ -125,7 +125,8 @@ html main > section.band {
   text-align: center; color: var(--foam);
 }
 .band__media { position: absolute; inset: -14% 0; z-index: -2; will-change: transform; }
-.band__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.band__media > picture { display: contents; }
+.band__media > img, .band__media > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--night) 35%, transparent), color-mix(in oklab, var(--night) 72%, transparent)); }
 html main > section.band > .wrap { height: auto; }
 .band__text { display: flex; flex-direction: column; align-items: center; }
@@ -347,7 +348,7 @@ address { font-style: normal; }
 /* the sign band: the client's own neon words, Spanish, over the wall they hang on */
 /* on a phone each band keeps its subject: its own crop point (style="--mpos"), the photograph's whole height */
 @media (max-width: 639px) {
-  .band__media > img { object-position: var(--mpos, 50% 50%); }
+  .band__media > img, .band__media > picture > img { object-position: var(--mpos, 50% 50%); }
 }
 /* a long value (the address) wraps beside its label instead of running into it */
 
@@ -800,3 +801,33 @@ html[data-motion="off"] .marquee__track { animation: none; }
   .menu-photos > a { flex: 0 0 72%; scroll-snap-align: start; }
   .menu-photos + .carousel-ctl { margin: var(--s-4) 0 var(--s-7, 40px); }
 }
+
+/* ------------------------------------------------------------------ 26. drawer after scrolling, Order pickup room, the language toggle */
+@media (max-width: 1023px) {
+  /* scrolled, the header carries a blur; a filter makes it the box its fixed children measure from, so while the blur
+     faded out the drawer was laid out inside the 68px header. Open, the header drops the blur at once. */
+  html .nav.is-open, html .nav.is-closing { transition: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Order pickup takes its own width plus padding; Call us takes the rest */
+  html .nav.is-open .nav__actions { grid-template-columns: auto minmax(0, 1fr); }
+  html .nav.is-open .nav__actions > a.nav__link:not(.nav__call) { padding-inline: 18px; }
+  html .nav.is-open .nav__actions > .lang-toggle { display: none; }
+}
+@media (max-width: 339px) { html .nav.is-open .nav__actions > a.nav__link:not(.nav__call) { padding-inline: 12px; } }
+
+.lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; padding: 0 10px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn, 4px); background: none; color: var(--ink);
+  font: 600 13px/1 var(--font-body, inherit); letter-spacing: .08em; cursor: pointer; transition: border-color .2s, color .2s; }
+.lang-toggle:is(:hover, :focus-visible) { border-color: var(--teal); color: var(--teal-hi); }
+/* desktop: in the header, left of Order pickup */
+.lang-toggle--nav { order: -1; }
+/* phones and tablets: at the foot of the landing screen, bottom right */
+.lang-toggle--hero { display: none; }
+@media (max-width: 1023px) {
+  .lang-toggle--nav { display: none; }
+  .lang-toggle--hero { display: inline-flex; position: absolute; z-index: 3; right: var(--gut); bottom: calc(20px + env(safe-area-inset-bottom));
+    height: 44px; background: color-mix(in oklab, var(--night) 55%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+}
+/* Spanish: the lines the stylesheet writes */
+html[lang="es"] .hours-board .hours > dt.is-today::before { content: "Hoy"; }
+html[lang="es"] .nav.is-open .nav__actions > .social-btns--sheet::before { content: "Síguenos"; }
+html[lang="es"] .footer__social::before { content: "Sigue a PoNy’s"; }

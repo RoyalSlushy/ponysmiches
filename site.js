@@ -204,6 +204,8 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
     const words = [...links.querySelectorAll('.nav__item > .nav__link')];
     const labelNode = (a) => [...a.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
     const longNames = new Map(words.map((a) => [a, labelNode(a)?.textContent]));
+    // a language switch rewrites the words: take the new ones as the long names
+    document.addEventListener('pony:lang', () => { if (!isOpen()) for (const a of words) longNames.set(a, labelNode(a)?.textContent); });
     const cramped = () => words.some((a) => {
       const item = a.parentElement, more = item.querySelector('.nav__expand');
       return a.scrollWidth + (more?.offsetWidth || 0) > item.clientWidth + 0.5;
