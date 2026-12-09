@@ -187,3 +187,8 @@ Book a table
 - Phones: the space between Craft Cocktails and Read the walls is about half what it was (109px from the carousel buttons to the kicker, was 221px).
 - Book heading: "Book a table for PoNy's Bar & Grill" on all three pages (Spanish: "Reserva tu mesa en PoNy's Bar & Grill").
 - Opening hours: "Today" sits on its own line above today's days; the times line up with the days.
+
+## Dec 9, round 22
+- Stars under the headings: the turn cycle is 2.6 s (1.3 s turn, 1.3 s rest), was 6 s with a 4.7 s rest. On first reveal the rule draws out from the left and pushes the star to its end while the star rolls in; the rule now sits in front of the star ("——★"). No motion for reduced motion or motion off.
+- Menu page: the category headings (Ceviches, Aguachiles, Micheladas...) are set in Strenuous, uppercase, teal.
+- Desktop side socials: white past the hero, back to their brand colours on hover and keyboard focus.

@@ -415,5 +415,8 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
 /* ---------------------------------------------------------------- the stars under the headings turn only while on screen */
 {
   const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('is-on', e.isIntersecting); });
-  for (const d of document.querySelectorAll('.divider')) io.observe(d);
+  // revealed once, when most of the line is in view: the rule draws out and pushes the star along
+  const rv = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-revealed'); rv.unobserve(e.target); } },
+    { rootMargin: '0px 0px -12% 0px' });
+  for (const d of document.querySelectorAll('.divider')) { io.observe(d); rv.observe(d); }
 }
