@@ -122,3 +122,9 @@ Anything else: message us on Instagram.
 Open until midnight on Friday and Saturday. Ask for the patio or the private room in your booking; for a big group, call (602) 633-6666.
 
 Book a table
+
+## Dec 9, later: order, marquee, side socials
+- Section order: hero, story, press, seafood band, menu, drinks, walls (#signs), visit, book.
+- "Fue sin querer queriendo" and "Read the walls" are one section: a 90s marquee of the sign band, three neon signs and the chandelier shot (Picflow 10). It pauses on hover/focus; reduced motion gets a plain scroll row.
+- Footer subtitle: "Also in Goodyear, at 99th Ave & McDowell Rd" (links to Maps).
+- Side socials: brand colours over the hero, white after it, hidden and inert once the footer's Follow row is in view.

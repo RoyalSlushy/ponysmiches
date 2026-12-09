@@ -345,8 +345,6 @@ address { font-style: normal; }
 .dish-tag > span:last-child { color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 639px) { .dish-tag { left: 6px; right: 6px; bottom: 6px; padding: 6px 8px; font-size: 12.5px; flex-direction: column; gap: 0; } }
 /* the sign band: the client's own neon words, Spanish, over the wall they hang on */
-.band--sign .band__title { max-width: 18ch; }
-.band--sign .band__lead { margin: var(--s-4) 0 0; }
 /* on a phone each band keeps its subject: its own crop point (style="--mpos"), the photograph's whole height */
 @media (max-width: 639px) {
   .band__media > img { object-position: var(--mpos, 50% 50%); }
@@ -469,18 +467,6 @@ address { font-style: normal; }
 .press__link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--teal); }
 @media (max-width: 1023px) { .press__video, .press__col { grid-column: 1 / -1; } }
 
-/* the neon wall: three signs from media night, three across; a swipe row on phones */
-.neon-wall .section-head { margin-bottom: var(--s-7, 40px); }
-.neon-wall__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-.neon-wall__row figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #000; }
-.neon-wall__row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
-.neon-wall__row figure:hover img { scale: 1.03; }
-@media (max-width: 639px) {
-  .neon-wall__row { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 4px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
-  .neon-wall__row::-webkit-scrollbar { display: none; }
-  .neon-wall__row figure { flex: 0 0 70%; scroll-snap-align: start; }
-}
 .footer__credit { color: var(--muted); }
 #press .press { align-items: start; }
 html .footer .social-btns { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; margin: 0; }
@@ -616,7 +602,6 @@ html .footer .social-btns > li { margin: 0; }
   .footer__social .social-btn__icon svg { width: 24px; height: 24px; }
   .footer__social .social-btn__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.neon-wall__row:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: var(--r-lg); }
 
 /* ------------------------------------------------------------------ 20. sticky socials, press list, second address */
 .nav__actions > .social-btns--sheet { display: none; }
@@ -636,3 +621,33 @@ html.js-press .press__list:not(.is-all) > .press__more { display: none; }
 .press__toggle { margin-top: var(--s-5); }
 .footer__addr--2 { margin-top: calc(var(--s-2) * -1); color: var(--muted); }
 .footer__addr--2 a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+
+/* ------------------------------------------------------------------ 21. Read the walls: one slow marquee of the room and its signs
+   Two copies of the set slide left forever (the second is hidden from screen readers); hover or focus pauses it, and with
+   reduced motion it stops and becomes a row you scroll. */
+.walls .section-head { margin-bottom: var(--s-7, 40px); }
+.walls__title { max-width: 20ch; margin-inline: auto; }
+.marquee { --mh: clamp(260px, 30vw, 440px); overflow: hidden; padding-block: 4px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee 90s linear infinite; }
+.marquee__set { display: flex; gap: var(--gutter, 24px); padding-right: var(--gutter, 24px); }
+.marquee__item { flex: none; height: var(--mh); margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.marquee__item img { display: block; height: 100%; width: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.marquee__item--wide img { aspect-ratio: 3 / 2; }
+.marquee:is(:hover, :focus-within) .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (max-width: 639px) { .marquee { --mh: 240px; } .marquee__track { animation-duration: 70s; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask: none; mask: none; scrollbar-width: none; }
+  .marquee__track { animation: none; }
+  .marquee__set[aria-hidden] { display: none; }
+}
+html[data-motion="off"] .marquee__track { animation: none; }
+
+/* the side socials: in brand colours over the hero, white once past it, gone at the footer's own Follow row */
+.float-social { transition: opacity .3s, visibility 0s; }
+.float-social.is-white .social-btn__icon { background: color-mix(in oklab, var(--night) 70%, transparent); color: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 40%, transparent); backdrop-filter: blur(6px); }
+.float-social.is-white .social-btn--tt .social-btn__icon svg { filter: none; }
+.float-social .social-btn__icon { transition: background-color .3s, box-shadow .3s; }
+.float-social.is-off { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }

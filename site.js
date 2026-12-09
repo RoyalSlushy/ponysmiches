@@ -272,16 +272,6 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
   new MutationObserver(trim).observe(el, { childList: true, characterData: true, subtree: true });
 }
 
-/* ---------------------------------------------------------------- the neon wall: on a phone it scrolls sideways, so it takes a
-   tab stop there and the arrow keys move it; on wider screens it's a still grid and needs none */
-{
-  const row = document.querySelector('.neon-wall__row');
-  if (row) {
-    const fit = () => { if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0; else row.removeAttribute('tabindex'); };
-    fit();
-    new ResizeObserver(fit).observe(row);
-  }
-}
 
 /* ---------------------------------------------------------------- In the news: three articles, the rest behind View more */
 {
@@ -296,5 +286,18 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
       btn.textContent = all ? 'View fewer' : 'View more';
       if (all) list.querySelector('.press__more a')?.focus();
     });
+  }
+}
+
+/* ---------------------------------------------------------------- the side socials (desktop): white once the hero has gone,
+   hidden (and out of the tab order) while the footer's Follow row is on screen */
+{
+  const fl = document.querySelector('.float-social');
+  if (fl) {
+    const hero = document.querySelector('main > .hero--cover');
+    const follow = document.querySelector('.footer__social');
+    if (hero) new IntersectionObserver(([e]) => fl.classList.toggle('is-white', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+    else fl.classList.add('is-white');
+    if (follow) new IntersectionObserver(([e]) => { const past = e.isIntersecting || e.boundingClientRect.top < 0; fl.classList.toggle('is-off', past); fl.inert = past; }).observe(follow);
   }
 }
