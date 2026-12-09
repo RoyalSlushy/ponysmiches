@@ -263,3 +263,22 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
     document.addEventListener('touchcancel', stop, { passive: true });
   }
 }
+
+/* ---------------------------------------------------------------- the hero's open line: "Opens today at 11 a.m." (the kit writes
+   "Closed, opens ..."; under the cover's big title the "Closed" reads as a warning, so it goes) */
+for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
+  const trim = () => { const t = el.textContent; if (/^Closed, opens /.test(t)) el.textContent = t.replace(/^Closed, opens /, 'Opens '); };
+  trim();
+  new MutationObserver(trim).observe(el, { childList: true, characterData: true, subtree: true });
+}
+
+/* ---------------------------------------------------------------- the neon wall: on a phone it scrolls sideways, so it takes a
+   tab stop there and the arrow keys move it; on wider screens it's a still grid and needs none */
+{
+  const row = document.querySelector('.neon-wall__row');
+  if (row) {
+    const fit = () => { if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0; else row.removeAttribute('tabindex'); };
+    fit();
+    new ResizeObserver(fit).observe(row);
+  }
+}

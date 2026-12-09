@@ -28,6 +28,8 @@ Hex's Dec 8 list: the hero copy above; the F Around and Find Out steak tacos ($1
 
 Header and phone menu (Dec 9): the header logo is white on every page (logo-white-300.webp, the teal logo recoloured; the footer keeps the teal one). Under 1024px the menu is a sidebar from the right, with everything to tap in the lower half for the thumb: the page words stack up from the foot, then Follow us (Instagram, Facebook, TikTok), Order pickup and Call, and Book a table on the bottom edge. Its top holds the logo, today's open-now line and the address. The page behind dims and goes inert; it closes with the close button, a tap on the dimmed page, Escape or a swipe to the right. A sideways swipe anywhere on a phone or tablet opens it, except inside the dish strip and the neon wall (which scroll sideways) and the screen's outer 24px (the phone's own back and forward swipes).
 
+Booking and pickup marks (Dec 9): every Book a table button carries the OpenTable mark and every Order pickup button the Toast mark (one SVG sprite per page, drawn in the button's text colour). Under the hero buttons the line reads "Tables book on [OpenTable logo]; pickup orders on [Toast logo]" (assets/img/brand). From 1400px wide the header shows the Instagram, Facebook and TikTok marks left of Order pickup. The footer's socials sit on their own row ("Follow PoNy's") between the links and the map, and the legal line adds "Website by Adrian Chavez, Galvez & Partners". The hero's open line drops "Closed," and reads "Opens today at 11 a.m." when the bar is shut. Archivo and Yellowtail are served from assets/fonts; the display face stays on the client's Adobe kit.
+
 Address and phone: shown in full at the client's request (105 W Portland St, Phoenix, AZ 85003; (602) 633-6666), which overrides the skill's house rule 9. The phone is in the nav, the phone sheet, Visit, the close and the footer.
 
 Glow: only the neon headings, the welcome and booking kickers, and the OPEN sign glow; content-section kickers are flat. On phones the photo bands are 64% of a screen, so the page runs about 9.3 screens.
@@ -69,6 +71,20 @@ Ceviches and aguachiles: Ceviche plate $18 · Tosticeviche $20 · Ceviche trio f
 Tacos and plates: Baja style tacos $21 · Gobernador tacos $14 · Camarones zarandeados $26 · La Torre del Pony $40
 
 Micheladas and cocktails: House classic, Pacifico $9 · Mango michelada $11 · Mango, non-alcoholic $8 · Pony's Marg $14
+
+### Drinks (index.html#drinks)
+
+Salud
+
+## Micheladas from $9
+
+PoNy's began in 2020 with its own michelada mix. The house classic is made with Pacifico. There are fruit micheladas too, and the full bar makes cocktails.
+
+### Signs (index.html#signs)
+
+## Read the walls
+
+Jose Pacheco photographed these neon signs around the room on media night, April 22, 2026.
 
 ### Story
 
