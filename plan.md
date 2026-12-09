@@ -200,3 +200,10 @@ Book a table
 ## Dec 9, round 24
 - Desktop side socials: the hover label is PoNy's handle on that network (@ponysmiches_barandgrill_phx, @ponysmiches, @ponys_michesbar_phx). Screen readers still hear Instagram, Facebook, TikTok.
 - Footer map: Google's light map is filtered into the site's night-and-teal palette (greyed, inverted, tinted teal), and returns to full colour while the pointer is on it or it has focus, so it stays easy to read when in use.
+
+## Dec 9, round 25
+- Footer map: the round 24 teal filter is taken out; the map is back to its earlier dark look.
+- Every link to another site (OpenTable, Toast, Google Maps, socials, press) opens in a new tab, with rel="noopener".
+- The food-and-drink panel ends with "See the full menu" (desktop panel and phone menu).
+- Over the landing photo, the header goes solid dark while the food-and-drink panel is open, on the panel's own 320ms delay, and clears again when it closes.
+- Spanish: the neon ABIERTO sign now lights. It only lit when the status line started with "Open now", which the translation changes to "Abierto ahora".

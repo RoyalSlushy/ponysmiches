@@ -149,7 +149,7 @@ if (neons.length && root.classList.contains('sm')) {
   const board = document.querySelector('.hours-board');
   const status = board?.querySelector('[data-open-now]');
   if (status) {
-    const update = () => board.classList.toggle('is-open', /^Open now/.test(status.textContent.trim()));
+    const update = () => board.classList.toggle('is-open', /^(Open now|Abierto ahora)/.test(status.textContent.trim()));
     update();
     new MutationObserver(update).observe(status, { childList: true, characterData: true, subtree: true });
   }

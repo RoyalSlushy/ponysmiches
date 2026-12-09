@@ -915,9 +915,17 @@ html main > section.section.menu-top { position: relative; overflow: clip; isola
 /* the three menu sections (seafood, plates, drinks) sit closer together */
 html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, calc(var(--sec) * .3)); }
 
-/* ------------------------------------------------------------------ 30. the footer map in the site's colours */
-/* Google's light map turned to the night-and-teal palette: greyed, inverted, then tinted teal; full colour while in use */
-.footer__map iframe { filter: grayscale(1) invert(1) contrast(.9) brightness(.95) sepia(1) hue-rotate(125deg) saturate(1.8);
-  transition: filter .4s ease; }
-.footer__map:is(:hover, :focus-within) iframe { filter: none; }
-@media (hover: none) { .footer__map:hover iframe { filter: grayscale(1) invert(1) contrast(.9) brightness(.95) sepia(1) hue-rotate(125deg) saturate(1.8); } }
+
+/* ------------------------------------------------------------------ 30. round 25 */
+/* over the landing photo the header is clear; when the food-and-drink panel opens it goes dark with it, on the
+   panel's own delay, so the words stay readable */
+@media (min-width: 1024px) {
+  html.has-cover:not(.is-scrolled) .nav:not(.is-open) { transition: background-color .25s ease, border-color .25s ease; }
+  html.has-cover:not(.is-scrolled) .nav:not(.is-open):has(.nav__item:is(:hover, :focus-within):not(.is-dismissed) > .nav__menu) {
+    background: var(--night, #050707); border-bottom-color: var(--line); transition-delay: 320ms; }
+  html.has-cover:not(.is-scrolled) .nav:has(.nav__item:is(:hover, :focus-within):not(.is-dismissed) > .nav__menu) .nav__link { text-shadow: none; }
+}
+/* the panel's way through to the whole menu */
+.nav__menu-all { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-2); text-transform: uppercase; letter-spacing: .14em;
+  font-size: 13px; font-weight: 600; }
+@media (max-width: 1023px) { html .nav.is-open .nav__menu-all { display: inline-flex; margin: 12px 0 16px; } }
