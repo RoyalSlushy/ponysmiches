@@ -884,11 +884,12 @@ html[lang="es"] .footer__social::before { content: "Sigue a PoNy’s"; }
 /* the side socials name themselves on hover and focus, like the section dots */
 @media (min-width: 1024px) {
   .social-btns--float .social-btn { position: relative; }
-  .social-btns--float .social-btn__text { position: absolute; right: 54px; top: 50%; width: auto; height: auto; overflow: visible; clip-path: none;
+  /* the label is PoNy's handle on that network; the link's own text stays the network's name for screen readers */
+  .social-btns--float .social-btn::before { content: attr(data-handle); position: absolute; right: 54px; top: 50%;
     padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--night) 85%, transparent); color: var(--mist);
-    font: 600 12px/1.4 var(--font-text); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+    font: 600 12px/1.4 var(--font-text); letter-spacing: .04em; text-transform: none; white-space: nowrap;
     opacity: 0; translate: 6px -50%; transition: opacity .2s, translate .2s; pointer-events: none; }
-  .social-btns--float .social-btn:is(:hover, :focus-visible) .social-btn__text { opacity: 1; translate: 0 -50%; }
+  .social-btns--float .social-btn:is(:hover, :focus-visible)::before { opacity: 1; translate: 0 -50%; }
 }
 /* opening hours: "Today" on its own line above today's days */
 .hours-board .hours > dt.is-today { flex-wrap: wrap; row-gap: 6px; }
@@ -913,3 +914,10 @@ html main > section.section.menu-top { position: relative; overflow: clip; isola
 }
 /* the three menu sections (seafood, plates, drinks) sit closer together */
 html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, calc(var(--sec) * .3)); }
+
+/* ------------------------------------------------------------------ 30. the footer map in the site's colours */
+/* Google's light map turned to the night-and-teal palette: greyed, inverted, then tinted teal; full colour while in use */
+.footer__map iframe { filter: grayscale(1) invert(1) contrast(.9) brightness(.95) sepia(1) hue-rotate(125deg) saturate(1.8);
+  transition: filter .4s ease; }
+.footer__map:is(:hover, :focus-within) iframe { filter: none; }
+@media (hover: none) { .footer__map:hover iframe { filter: grayscale(1) invert(1) contrast(.9) brightness(.95) sepia(1) hue-rotate(125deg) saturate(1.8); } }

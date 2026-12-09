@@ -196,3 +196,7 @@ Book a table
 ## Dec 9, round 23
 - Menu page opening: "Menu and prices" now sits over the table of chile shrimp platters, ceviche, guacamole and drinks (the same photo as the menu link card). The left is darkened under the words, the food clear on the right, and the foot fades into the page. On phones the photo darkens under the text from the middle down.
 - Menu sections (seafood, plates, drinks) sit closer: about 80px between the last row and the next heading on desktop (was about 130px), 48px on phones (was 72px).
+
+## Dec 9, round 24
+- Desktop side socials: the hover label is PoNy's handle on that network (@ponysmiches_barandgrill_phx, @ponysmiches, @ponys_michesbar_phx). Screen readers still hear Instagram, Facebook, TikTok.
+- Footer map: Google's light map is filtered into the site's night-and-teal palette (greyed, inverted, tinted teal), and returns to full colour while the pointer is on it or it has focus, so it stays easy to read when in use.
