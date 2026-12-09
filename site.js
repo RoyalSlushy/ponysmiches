@@ -301,3 +301,37 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
     if (follow) new IntersectionObserver(([e]) => { const past = e.isIntersecting || e.boundingClientRect.top < 0; fl.classList.toggle('is-off', past); fl.inert = past; }).observe(follow);
   }
 }
+
+/* Draggable marquee: JS drives the scroll so a drag can push it either way. */
+(() => {
+  const m = document.querySelector('.marquee');
+  if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off') return;
+  const track = m.querySelector('.marquee__track'), set = m.querySelector('.marquee__set');
+  m.classList.add('is-drag-ready');
+  let x = 0, last = performance.now(), drag = null, hover = false, vel = 0;
+  const speed = () => set.offsetWidth / (innerWidth < 640 ? 70 : 90);
+  const wrap = () => { const w = set.offsetWidth; if (w) { x %= w; if (x > 0) x -= w; } };
+  const tick = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!drag) { x -= (hover ? 0 : speed()) * dt; x += vel * dt; vel *= Math.pow(0.04, dt); }
+    wrap(); track.style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  m.addEventListener('pointerleave', () => { hover = false; });
+  m.addEventListener('focusin', () => { hover = true; });
+  m.addEventListener('focusout', () => { hover = false; });
+  m.addEventListener('pointerdown', e => {
+    drag = { sx: e.clientX, x0: x, lx: e.clientX, lt: e.timeStamp, id: e.pointerId }; vel = 0;
+  });
+  m.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!m.classList.contains('is-dragging') && Math.abs(e.clientX - drag.sx) > 4) { m.classList.add('is-dragging'); m.setPointerCapture(e.pointerId); }
+    const dt = Math.max(1, e.timeStamp - drag.lt);
+    vel = (e.clientX - drag.lx) / dt * 1000; drag.lx = e.clientX; drag.lt = e.timeStamp;
+    x = drag.x0 + (e.clientX - drag.sx);
+  });
+  const end = () => { if (!drag) return; drag = null; m.classList.remove('is-dragging'); vel = Math.max(-3000, Math.min(3000, vel)); };
+  m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
+})();

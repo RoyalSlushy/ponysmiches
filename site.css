@@ -651,3 +651,12 @@ html[data-motion="off"] .marquee__track { animation: none; }
 .float-social.is-white .social-btn--tt .social-btn__icon svg { filter: none; }
 .float-social .social-btn__icon { transition: background-color .3s, box-shadow .3s; }
 .float-social.is-off { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+
+/* ------------------------------------------------------------------ 22. Visit buttons, draggable marquee */
+.visit__actions { justify-content: center; margin-top: 20px; }
+.marquee.is-drag-ready { cursor: grab; touch-action: pan-y; user-select: none; }
+.marquee.is-drag-ready .marquee__track { animation: none; will-change: transform; }
+.marquee.is-dragging { cursor: grabbing; }
+.marquee.is-drag-ready img { pointer-events: none; -webkit-user-drag: none; }
+.cover__title-part { white-space: nowrap; }
+.cover__title .sep--break { display: contents; }
