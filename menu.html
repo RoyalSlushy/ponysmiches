@@ -4,15 +4,597 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu and prices: PoNy's Miches, Downtown Phoenix</title>
-<meta name="description" content="The full menu at PoNy's Miches on Portland Street: ceviches, aguachiles, tacos, burgers, micheladas and cocktails, with every price.">
+<meta name="description" content="The full menu with prices at PoNy's Miches in Downtown Phoenix: ceviches, aguachiles, seafood towers, tacos, burgers, micheladas from $9 and cocktails.">
+<link rel="canonical" href="https://ponysmiches.vercel.app/menu.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PoNy's Miches">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ponysmiches.vercel.app/menu.html">
 <meta property="og:title" content="Menu and prices: PoNy's Miches, Downtown Phoenix">
 <meta property="og:description" content="Every plate and drink with its price, from the $18 ceviche plate to the $45 langostinos.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://ponysmiches.vercel.app/share-menu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A table of chile shrimp platters, ceviche, guacamole and micheladas, with the words Menu and prices">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A table of chile shrimp platters, ceviche, guacamole and micheladas, with the words Menu and prices">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#050707">
-<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "@id": "https://ponysmiches.vercel.app/#restaurant",
+ "name": "PoNy's Miches Michelada Bar & Grill",
+ "url": "https://ponysmiches.vercel.app/",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "105 W Portland St",
+  "addressLocality": "Phoenix",
+  "addressRegion": "AZ",
+  "postalCode": "85003",
+  "addressCountry": "US"
+ },
+ "telephone": "+1-602-633-6666",
+ "hasMenu": "https://ponysmiches.vercel.app/menu.html"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Menu",
+ "name": "PoNy's Miches menu",
+ "url": "https://ponysmiches.vercel.app/menu.html",
+ "inLanguage": "en-US",
+ "mainEntityOfPage": "https://ponysmiches.vercel.app/menu.html",
+ "hasMenuSection": [
+  {
+   "@type": "MenuSection",
+   "name": "Ceviches",
+   "url": "https://ponysmiches.vercel.app/menu.html#ceviches",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Ceviche plate",
+     "offers": {
+      "@type": "Offer",
+      "price": "18",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Tosticeviche",
+     "offers": {
+      "@type": "Offer",
+      "price": "20",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Ceviche trio flightSinaloan shrimp three ways: red tomato-lime, yellow mango-habanero, green serrano-lime",
+     "offers": {
+      "@type": "Offer",
+      "price": "40",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Specialties",
+   "url": "https://ponysmiches.vercel.app/menu.html#specialties",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "La Torre del PonyA seafood tower",
+     "offers": {
+      "@type": "Offer",
+      "price": "40",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Langostinos",
+     "offers": {
+      "@type": "Offer",
+      "price": "45",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Aguachile tasajo steakHanger steak, cucumber, red onion, avocado",
+     "offers": {
+      "@type": "Offer",
+      "price": "35",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Pony's San Pedro style fajitas",
+     "offers": {
+      "@type": "Offer",
+      "price": "27",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Camarones zarandeados",
+     "offers": {
+      "@type": "Offer",
+      "price": "26",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Appetizers",
+   "url": "https://ponysmiches.vercel.app/menu.html#appetizers",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Guacamole and chips",
+     "offers": {
+      "@type": "Offer",
+      "price": "12",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Shrimp empanadas (3)",
+     "offers": {
+      "@type": "Offer",
+      "price": "15",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chicken nachos",
+     "offers": {
+      "@type": "Offer",
+      "price": "18",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Southwestern chicken egg rolls",
+     "offers": {
+      "@type": "Offer",
+      "price": "12",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Battered cauliflower",
+     "offers": {
+      "@type": "Offer",
+      "price": "12",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Fried pickle spears",
+     "offers": {
+      "@type": "Offer",
+      "price": "10",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Onion rings",
+     "offers": {
+      "@type": "Offer",
+      "price": "10",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Tacos",
+   "url": "https://ponysmiches.vercel.app/menu.html#tacos",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Baja styleBeer-battered mahi mahi or shrimp, cabbage, pico, two cremas",
+     "offers": {
+      "@type": "Offer",
+      "price": "21",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Pony's F Around and Find Out steak tacos (3)",
+     "offers": {
+      "@type": "Offer",
+      "price": "18",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chicken tacos (3)",
+     "offers": {
+      "@type": "Offer",
+      "price": "15",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Gobernador tacos (2)",
+     "offers": {
+      "@type": "Offer",
+      "price": "14",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Smoked marlin fish tacos (2)",
+     "offers": {
+      "@type": "Offer",
+      "price": "14",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Burgers",
+   "url": "https://ponysmiches.vercel.app/menu.html#burgers",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "PoNy's style burger",
+     "offers": {
+      "@type": "Offer",
+      "price": "21",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "FEZ inspired burgerBBQ sauce, crispy onions, feta, aioli, greens",
+     "offers": {
+      "@type": "Offer",
+      "price": "21",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Baja shrimp burger",
+     "offers": {
+      "@type": "Offer",
+      "price": "20",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chicken sandwich",
+     "offers": {
+      "@type": "Offer",
+      "price": "20",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Portobello burger",
+     "offers": {
+      "@type": "Offer",
+      "price": "18",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Extras",
+   "url": "https://ponysmiches.vercel.app/menu.html#extras",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Guacamole",
+     "offers": {
+      "@type": "Offer",
+      "price": "5",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Side salad",
+     "offers": {
+      "@type": "Offer",
+      "price": "5",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Fries",
+     "offers": {
+      "@type": "Offer",
+      "price": "5.99",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Avocado",
+     "offers": {
+      "@type": "Offer",
+      "price": "2.75",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Tostitos",
+     "offers": {
+      "@type": "Offer",
+      "price": "2.75",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Side of rice",
+     "offers": {
+      "@type": "Offer",
+      "price": "2.50",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "5 tostadas",
+     "offers": {
+      "@type": "Offer",
+      "price": "2",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chips and salsa",
+     "offers": {
+      "@type": "Offer",
+      "price": "2",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Extra shrimp, octopus, scallops or grilled chicken"
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Micheladas",
+   "url": "https://ponysmiches.vercel.app/menu.html#micheladas",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "House classic, Pacifico",
+     "offers": {
+      "@type": "Offer",
+      "price": "9",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "MangoOne of five flavors: chamoy-Tajín rim, Modelo on top, your choice of draft",
+     "offers": {
+      "@type": "Offer",
+      "price": "11",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Non-alcoholic mango",
+     "offers": {
+      "@type": "Offer",
+      "price": "8",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Non-alcoholic passionfruit",
+     "offers": {
+      "@type": "Offer",
+      "price": "8",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Signature cocktails",
+   "url": "https://ponysmiches.vercel.app/menu.html#cocktails",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Ixchel",
+     "offers": {
+      "@type": "Offer",
+      "price": "21",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "ELG Old Fashioned",
+     "offers": {
+      "@type": "Offer",
+      "price": "22",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Guadalupe Spritz",
+     "offers": {
+      "@type": "Offer",
+      "price": "16",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Agua de Rancho",
+     "offers": {
+      "@type": "Offer",
+      "price": "16",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Pony Chicc",
+     "offers": {
+      "@type": "Offer",
+      "price": "15",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "When Cultures Meet Up",
+     "offers": {
+      "@type": "Offer",
+      "price": "15",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Mírala Eh!",
+     "offers": {
+      "@type": "Offer",
+      "price": "15",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "FTC Martini"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Pony's Marg",
+     "offers": {
+      "@type": "Offer",
+      "price": "14",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Classics",
+   "url": "https://ponysmiches.vercel.app/menu.html#classics",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "MargaritaClassic, mango, passionfruit, coconut or strawberry",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Paloma, cantarito, tequila sunrise",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Hugo spritz, Aperol spritz",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Amaretto sour, whiskey sour",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Boulevardier, Sazerac",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Sangria"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Sidecar",
+     "offers": {
+      "@type": "Offer",
+      "price": "17",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "House shots",
+     "offers": {
+      "@type": "Offer",
+      "price": "13",
+      "priceCurrency": "USD"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">

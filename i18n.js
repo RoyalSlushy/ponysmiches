@@ -242,9 +242,9 @@ const ES = {
   'A carved tiki mug with a pink orchid, against green leaves': 'Un tarro tiki tallado con una orquídea rosa, sobre hojas verdes',
 
   // tab titles
-  "PoNy's Miches: Fresh Mariscos, Fire Tacos, Cold Micheladas in Downtown Phoenix": 'PoNy’s Miches: mariscos frescos, tacos de fuego y micheladas heladas en el centro de Phoenix',
+  "PoNy's Miches: Mexican Seafood and Micheladas, Downtown Phoenix": 'PoNy’s Miches: mariscos mexicanos y micheladas en el centro de Phoenix',
   "Menu and prices: PoNy's Miches, Downtown Phoenix": 'Menú y precios: PoNy’s Miches, centro de Phoenix',
-  "FAQ: PoNy's Miches, Portland Street, Phoenix": 'Preguntas: PoNy’s Miches, Portland Street, Phoenix',
+  "FAQ: Reservations, Parking and Pickup at PoNy's Miches, Phoenix": 'Preguntas: reservaciones, estacionamiento y pedidos para llevar en PoNy’s Miches, Phoenix',
 };
 
 const MONTHS = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio',

@@ -171,3 +171,11 @@ Book a table
 - FAQ: the heading is set smaller (34 to 52px) so it fits its column, sits at the top, and stays put beside the questions on desktop.
 - Sub-page footer: space and a rule between the big Book a table bar and the footer links.
 - Desktop side socials hide (and leave the tab order) once Visit ("Come by") is on screen, and come back when you scroll above it; on pages without Visit, at the footer's follow row.
+
+## Dec 9, round 20
+- Link previews: each page has its own 1200x630 card made from the client's photos, logo and fonts. Home is the logo over the chile shrimp pan with "Mariscos · Tacos · Micheladas" and the address (share.jpg). The menu card is the table of platters (share-menu.jpg) and the FAQ card the lit sign over the patio (share-faq.jpg). Image URLs are absolute on ponysmiches.vercel.app, with size and alt text.
+- Titles and descriptions rewritten around what people search for (Mexican seafood, micheladas, Downtown Phoenix, menu with prices, reservations and parking), under about 65 and 160 characters. Canonical URLs, og:url, site name and locale added. The Spanish tab titles follow.
+- Structured data for Google: Restaurant on the home page (address, phone, hours, cuisine, price range, menu, OpenTable, Toast, socials). The menu page lists every item with its price (9 sections, 55 items). The FAQ page has its questions, leaving out the happy hour answer, which is still an assumption.
+- robots.txt and sitemap.xml for the three pages.
+- Footer: the map sits 32px under the follow row (24px on phones), down from 80px.
+- Visible headings unchanged (Craft Cocktails, Our PHX Bar & Grill were the client's picks).

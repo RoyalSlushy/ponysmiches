@@ -621,6 +621,10 @@ html[data-motion="off"] .nav.is-open .nav__kb img { animation: none; }
 .footer__social { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
 .footer__social::before { content: "Follow PoNy's"; font: 400 clamp(28px, 2.4vw, 36px)/1.2 var(--script); color: var(--teal); }
 .footer__social + .footer__map { margin-top: var(--s-6); }
+/* the follow row and the map read as one block: the map sits as close under the row as the rule sits above it
+   (the links grid already puts its row gap between them, so the margin takes it back down to that) */
+.closing__links > .footer__social + .footer__map { margin-top: calc(var(--s-6) - var(--s-7)); }
+@media (max-width: 639px) { .closing__links > .footer__social + .footer__map { margin-top: 0; } }
 /* a phone: the three marks at full tap size beside the label, their names kept for screen readers */
 @media (max-width: 639px) {
   .footer__social { justify-content: space-between; gap: var(--s-3); }
