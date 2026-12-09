@@ -26,6 +26,8 @@ At the client's request every section takes its own content height, with one eve
 
 Hex's Dec 8 list: the hero copy above; the F Around and Find Out steak tacos ($18) are the house favorite (lit tile on the home grid, a marked row on the home list and on menu.html#faafo); Instagram, Facebook and TikTok (@ponys_michesbar_phx) as labelled brand-colour buttons at the foot of Visit, in the footer of every page and in the phone menu; the Visit photo is now the storefront at night. Night photographs credited to Jose Pacheco in the footer.
 
+Header and phone menu (Dec 9): the header logo is white on every page (logo-white-300.webp, the teal logo recoloured; the footer keeps the teal one). Under 1024px the menu is a sidebar from the right, with everything to tap in the lower half for the thumb: the page words stack up from the foot, then Follow us (Instagram, Facebook, TikTok), Order pickup and Call, and Book a table on the bottom edge. Its top holds the logo, today's open-now line and the address. The page behind dims and goes inert; it closes with the close button, a tap on the dimmed page, Escape or a swipe to the right. A sideways swipe anywhere on a phone or tablet opens it, except inside the dish strip and the neon wall (which scroll sideways) and the screen's outer 24px (the phone's own back and forward swipes).
+
 Address and phone: shown in full at the client's request (105 W Portland St, Phoenix, AZ 85003; (602) 633-6666), which overrides the skill's house rule 9. The phone is in the nav, the phone sheet, Visit, the close and the footer.
 
 Glow: only the neon headings, the welcome and booking kickers, and the OPEN sign glow; content-section kickers are flat. On phones the photo bands are 64% of a screen, so the page runs about 9.3 screens.

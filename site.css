@@ -426,11 +426,8 @@ address { font-style: normal; }
 .social-btns--compact .social-btn__icon svg { width: 17px; height: 17px; }
 .social-btns--compact .social-btn__net { font-size: 14px; }
 .footer__legal { flex-wrap: wrap; gap: var(--s-4); }
-/* the phone menu sheet: only there */
+/* the phone menu's socials: only in the sidebar (section 18) */
 .social-btns--sheet { display: none; }
-@media (max-width: 1023px) { .nav.is-open .social-btns--sheet { display: flex; justify-content: center; margin-top: var(--s-4); } }
-.social-btns--sheet .social-btn { padding-right: 14px; min-height: 44px; }
-.social-btns--sheet .social-btn__icon { width: 32px; height: 32px; }
 /* the foot of Visit: directions and call, then the follow row */
 #visit .visit__foot { margin-top: clamp(56px, 7vw, 112px); padding-top: var(--s-7, 40px); border-top: 1px solid var(--line); text-align: center; }
 #visit .visit__foot .visit__links { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -479,3 +476,88 @@ address { font-style: normal; }
 html .footer .social-btns { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; margin: 0; }
 html .footer .social-btns > li { margin: 0; }
 .footer__legal { align-items: center; }
+
+/* ------------------------------------------------------------------ 18. the phone and tablet menu: a sidebar from the right
+   Under 1024 the kit's full-screen sheet becomes a drawer. Everything you tap sits in the lower half, where a thumb
+   reaches: the words stack up from the foot, then the socials, then Order pickup and Call, and Book a table last, on
+   the bottom edge. The page dims behind it; a tap on the dimmed page, Escape, the close button or a swipe to the
+   right closes it, and a sideways swipe anywhere on the page opens it (site.js). */
+@media (max-width: 1023px) {
+  html .nav.is-open { --drawer-w: min(calc(100vw - 40px), 400px); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav.is-open::before { content: ""; position: fixed; inset: 0; z-index: 1; background: rgba(2, 5, 5, .62);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: drawer-dim .28s ease-out both; }
+  .nav.is-closing::before { animation: drawer-undim .24s ease-in both; }
+
+  /* the panel: the word list, bottom-anchored (its first word takes the free space above) */
+  html .nav.is-open .nav__links {
+    position: fixed; z-index: 2; top: 0; bottom: 0; left: auto; right: 0; width: var(--drawer-w);
+    padding: 0 var(--s-5) calc(var(--drawer-foot, 220px) + var(--s-3));
+    background: #070c0c; border-left: 1px solid var(--line); box-shadow: -24px 0 60px -12px rgba(0, 0, 0, .7);
+    overflow-y: auto; overscroll-behavior: contain; animation: drawer-in .34s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  html .nav.is-open .nav__links > .nav__drawer-head + .nav__item { margin-top: auto; border-top: 1px solid var(--line); }
+  html .nav.is-open .nav__drawer-head { display: block; flex: none; margin-bottom: var(--s-6); }
+  .nav__drawer-head img { display: block; height: 34px; width: auto; margin: calc((var(--nav) - 34px) / 2) 0 var(--s-5); }
+  .nav__drawer-status { margin: 0; font-size: 15px; line-height: 1.55; color: color-mix(in oklab, var(--ink) 72%, transparent); }
+  .nav__drawer-status [data-open-now] { color: var(--teal-hi); font-weight: 600; }
+  html .nav.is-open .nav__links .nav__link { height: 60px; font: 400 30px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+  html .nav.is-open .nav__links .nav__link[aria-current="page"] { color: var(--teal-hi); }
+  html .nav.is-open .nav__links .nav__link:is(:hover, :active) { color: var(--teal-hi); }
+  html .nav.is-open .nav__expand { width: 48px; height: 60px; color: var(--teal); }
+  html .nav.is-open .nav__menu { background: none; min-width: 0; }
+  html .nav.is-open .nav__menu .wrap { width: auto; max-width: none; margin: 0; padding: 0; }
+  html .nav.is-open .nav__menu .grid { display: block; }
+  html .nav.is-open .menu-card { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: 12px 0; min-height: 48px; }
+  html .nav.is-open .menu-card .t-small { color: var(--teal); font-variant-numeric: tabular-nums; }
+
+  /* the foot of the panel: socials, the two quiet actions, the main button on the bottom edge */
+  html .nav.is-open .nav__actions {
+    left: auto; right: 0; z-index: 3; width: var(--drawer-w);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-areas: "soc soc" "order call" "book book";
+    gap: 10px; padding: var(--s-4) var(--s-5) calc(var(--s-4) + env(safe-area-inset-bottom));
+    background: #070c0c; border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    animation: drawer-in .34s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  html .nav.is-open .nav__actions > .social-btns--sheet { grid-area: soc; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: 0 0 6px; }
+  html .nav.is-open .nav__actions > .social-btns--sheet::before { content: "Follow us"; flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap;
+    font: 400 26px/1.2 var(--script); color: var(--teal); }
+  .social-btns--sheet > li { flex: none; }
+  html .nav.is-open .nav__actions > a.nav__link:not(.nav__call) { grid-area: order; }
+  html .nav.is-open .nav__actions > .nav__call { grid-area: call; }
+  html .nav.is-open .nav__actions > .btn--primary { grid-area: book; height: 54px; font-size: 17px; }
+  html .nav.is-open .nav__actions > a.nav__link {
+    order: 0; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 10px; border-radius: var(--r-btn);
+    box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; text-shadow: none;
+  }
+  html .nav.is-open .nav__actions > a.nav__link::before { display: none; }
+  html .nav.is-open .nav__actions > a.nav__link:is(:hover, :active, :focus-visible) { box-shadow: inset 0 0 0 1px var(--teal); color: var(--teal-hi); }
+
+  /* the socials in the drawer: the three brand-coloured marks at full tap size; each keeps its name for a screen reader */
+  .social-btns--sheet .social-btn { width: 48px; height: 48px; min-height: 0; padding: 0; justify-content: center; border: 0; background: none; }
+  .social-btns--sheet .social-btn__icon { width: 48px; height: 48px; }
+  .social-btns--sheet .social-btn__icon svg { width: 24px; height: 24px; }
+  .social-btns--sheet .social-btn__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .social-btns--sheet .social-btn:is(:hover, :focus-visible) { translate: 0 -2px; background: none; }
+
+  /* the close button stays on top, at the panel's top right */
+  html .nav.is-open .nav__toggle { position: relative; z-index: 4; border-color: var(--line-strong); background: #070c0c; }
+  html .nav.is-open .nav__logo { position: relative; z-index: 0; }
+
+  /* closing: the panel slides back out before the kit takes the sheet away */
+  html .nav.is-closing :is(.nav__links, .nav__actions) { animation: drawer-out .24s cubic-bezier(.4, 0, 1, 1) both; }
+  html .nav.is-closing .nav__toggle { opacity: 0; transition: opacity .15s; }
+  body.nav-locked > .actionbar { visibility: hidden; }
+}
+@media (max-width: 340px) {
+  /* a very narrow phone: Call takes its own line under Order pickup */
+  html .nav.is-open .nav__actions { grid-template-areas: "soc soc" "order order" "call call" "book book"; }
+}
+.nav__drawer-head { display: none; }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes drawer-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-undim { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html .nav.is-open :is(.nav__links, .nav__actions), .nav.is-open::before { animation-name: drawer-dim; animation-duration: .15s; }
+  html .nav.is-closing :is(.nav__links, .nav__actions), .nav.is-closing::before { animation-name: drawer-undim; animation-duration: .12s; }
+}

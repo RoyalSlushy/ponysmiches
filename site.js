@@ -171,3 +171,95 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
     f.focus();
   });
 }
+
+/* ---------------------------------------------------------------- the phone and tablet menu as a sidebar (site.css section 18).
+   The kit opens and closes it (.nav.is-open, its toggle, its Escape); this adds the rest: the page behind goes inert while it
+   is open, focus moves into it and back out, it slides out before closing, a tap on the dimmed page closes it, and a sideways
+   swipe anywhere opens it (a swipe to the right closes it). A swipe that starts inside something that scrolls sideways
+   (the dish strip, the neon wall) stays that thing's own, and so do the screen's outer 24px, where the phone's back and
+   forward gestures live. */
+{
+  const nav = document.querySelector('header.nav');
+  const toggle = nav?.querySelector('.nav__toggle');
+  const narrow = matchMedia('(max-width: 1023px)');
+  if (nav && toggle) {
+    const links = nav.querySelector('.nav__links');
+    const actions = nav.querySelector('.nav__actions');
+    const isOpen = () => nav.classList.contains('is-open');
+    let passing = false;   // our own toggle.click(), let through to the kit
+    const kitToggle = () => { passing = true; toggle.click(); passing = false; };
+    let byKeys = false;   // opened from the keyboard: focus moves to the first word (a tap or a swipe leaves it, so no ring shows)
+    const open = () => { if (!isOpen()) { byKeys = false; kitToggle(); } };
+    let closing = 0;
+    const close = (refocus) => {
+      if (!isOpen() || closing) return;
+      const finish = () => { const inside = refocus || nav.contains(document.activeElement) || document.activeElement === document.body; closing = 0; nav.classList.remove('is-closing'); if (isOpen()) kitToggle(); if (inside) toggle.focus({ preventScroll: true }); };
+      if (!narrow.matches) return finish();
+      nav.classList.add('is-closing');
+      closing = setTimeout(finish, moving() ? 240 : 120);
+    };
+
+    // the page behind the drawer: inert while it is open (the logo and skip link too), so Tab and a screen reader stay inside
+    const behind = () => [...document.body.children].filter((el) => el !== nav && !/^(SCRIPT|TEMPLATE)$/.test(el.tagName))
+      .concat([...nav.querySelectorAll('.skip-link, .nav__logo')]);
+    const sync = () => {
+      const on = isOpen() && narrow.matches;
+      for (const el of behind()) el.inert = on;
+      if (on) {
+        nav.style.setProperty('--drawer-foot', `${actions?.offsetHeight || 220}px`);
+        if (byKeys) links?.querySelector('.nav__item a[href]')?.focus({ preventScroll: true });
+      }
+    };
+    let was = isOpen();
+    new MutationObserver(() => { if (isOpen() !== was) { was = isOpen(); sync(); } }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    narrow.addEventListener('change', sync);
+    new ResizeObserver(() => { if (isOpen()) nav.style.setProperty('--drawer-foot', `${actions.offsetHeight}px`); }).observe(actions);
+
+    // the close button, Escape and a tap on the dimmed page (the header's own box, under the scrim) slide it out first
+    document.addEventListener('click', (e) => {
+      if (passing) return;
+      if (!isOpen()) { if (toggle.contains(e.target)) byKeys = e.detail === 0; return; }
+      if (!narrow.matches) return;
+      if (toggle.contains(e.target)) { e.stopPropagation(); close(false); }
+      else if (e.target === nav || e.target.classList?.contains('nav__bar')) { e.stopPropagation(); close(false); }
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen() || !narrow.matches) return;
+      e.stopPropagation();
+      close(true);
+    }, true);
+
+    // the swipe
+    const scrollsSideways = (el) => {
+      for (; el && el !== document.body; el = el.parentElement) {
+        const ox = getComputedStyle(el).overflowX;
+        if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 1) return true;
+      }
+      return false;
+    };
+    let sx = 0, sy = 0, track = false;
+    document.addEventListener('touchstart', (e) => {
+      track = false;
+      if (!narrow.matches || e.touches.length !== 1 || closing) return;
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY;
+      if (sx < 24 || sx > innerWidth - 24) return;
+      if (e.target.closest?.('input, textarea, select, iframe, video, [data-no-swipe]')) return;
+      if (scrollsSideways(e.target)) return;
+      track = true;
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!track) return;
+      const t = e.touches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { track = false; return; }   // a scroll: let it be
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      track = false;
+      if (!isOpen()) open();
+      else if (dx > 0) close(false);
+    }, { passive: true });
+    const stop = () => { track = false; };
+    document.addEventListener('touchend', stop, { passive: true });
+    document.addEventListener('touchcancel', stop, { passive: true });
+  }
+}
