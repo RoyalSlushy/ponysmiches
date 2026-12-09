@@ -146,3 +146,8 @@ Book a table
 - No line under Visit, the last word, so the list doesn't look like it continues.
 - When a word no longer fits beside its arrow, "Food and drink" becomes "Food & Drinks"; if still too tight, all the words step down together (to 18px at the least). It resets on close and on desktop.
 - Under 340px wide, the status line, buttons and socials shrink; on screens under 700px tall the photo area is shorter so Visit stays clear of the buttons.
+
+## Dec 9, round 16
+- Phone carousels: dots on the left, square Previous/Next buttons together on the right.
+- Footer column titles 17px over 14px links.
+- The side menu's close button is a tab attached to the panel's edge at the bottom, on whichever side the panel opened from.

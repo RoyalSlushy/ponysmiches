@@ -372,9 +372,9 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
     const noun = strip.dataset.carousel === 'drinks' ? 'drink' : 'dish';
     const ctl = document.createElement('div');
     ctl.className = 'carousel-ctl';
-    ctl.innerHTML = `<button type="button" class="carousel-ctl__btn" aria-label="Previous ${noun}">${arrow('M15 18l-6-6 6-6')}</button>`
-      + `<span class="carousel-ctl__dots" aria-hidden="true">${items.map(() => '<i></i>').join('')}</span>`
-      + `<button type="button" class="carousel-ctl__btn" aria-label="Next ${noun}">${arrow('M9 18l6-6-6-6')}</button>`;
+    ctl.innerHTML = `<span class="carousel-ctl__dots" aria-hidden="true">${items.map(() => '<i></i>').join('')}</span>`
+      + `<span class="carousel-ctl__btns"><button type="button" class="carousel-ctl__btn" aria-label="Previous ${noun}">${arrow('M15 18l-6-6 6-6')}</button>`
+      + `<button type="button" class="carousel-ctl__btn" aria-label="Next ${noun}">${arrow('M9 18l6-6-6-6')}</button></span>`;
     strip.after(ctl);
     const [prev, next] = ctl.querySelectorAll('button');
     const dots = [...ctl.querySelectorAll('i')];
