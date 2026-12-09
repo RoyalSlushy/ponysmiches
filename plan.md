@@ -192,3 +192,7 @@ Book a table
 - Stars under the headings: the turn cycle is 2.6 s (1.3 s turn, 1.3 s rest), was 6 s with a 4.7 s rest. On first reveal the rule draws out from the left and pushes the star to its end while the star rolls in; the rule now sits in front of the star ("——★"). No motion for reduced motion or motion off.
 - Menu page: the category headings (Ceviches, Aguachiles, Micheladas...) are set in Strenuous, uppercase, teal.
 - Desktop side socials: white past the hero, back to their brand colours on hover and keyboard focus.
+
+## Dec 9, round 23
+- Menu page opening: "Menu and prices" now sits over the table of chile shrimp platters, ceviche, guacamole and drinks (the same photo as the menu link card). The left is darkened under the words, the food clear on the right, and the foot fades into the page. On phones the photo darkens under the text from the middle down.
+- Menu sections (seafood, plates, drinks) sit closer: about 80px between the last row and the next heading on desktop (was about 130px), 48px on phones (was 72px).
