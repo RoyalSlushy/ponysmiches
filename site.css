@@ -378,3 +378,104 @@ address { font-style: normal; }
 }
 @media (max-width: 1023px) { #visit .pl-photo { grid-column: 1 / -1; } }
 @media (min-width: 1024px) and (max-width: 1279px) { #visit .pl-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; } }
+
+/* ------------------------------------------------------------------ 17. Hex's round (Dec 8): hero copy, the house-favorite tacos,
+   socials, press, the night photographs */
+/* the hero title in three parts split by teal bars; the last part takes its own line */
+.cover .cover__title { font-size: clamp(34px, 4.6vw, 70px); line-height: 1.05; text-wrap: balance; }
+.cover__title .sep { display: inline-block; margin: 0 .12em; color: #2ec4b6; font-weight: 400; translate: 0 -.04em; }
+.cover__title-line { display: block; }
+.cover .cover__lead { max-width: 58ch; }
+.cover__title .sep--break > [aria-hidden] { display: none; }
+@media (max-width: 639px) {
+  .cover .cover__title { font-size: clamp(28px, 8.8vw, 40px); }
+  .cover__title-part { display: block; }
+  .cover__title .sep { position: absolute; margin: 0; }
+  .cover__title .sep > [aria-hidden] { display: none; }
+}
+
+/* the F Around and Find Out tacos: a lit script tag on the dish photo, and a marker on their menu rows */
+.dish-grid > a.dish--fav { outline: 2px solid #2ec4b6; outline-offset: -2px; box-shadow: 0 10px 30px -12px rgba(46,196,182,.7); }
+.dish-fav { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 2px 12px 4px; border-radius: 999px; background: rgba(5,7,7,.78);
+  font: 400 20px/1.1 var(--script); color: #c8f7f1; text-shadow: 0 0 8px rgba(46,196,182,.9); rotate: -4deg; }
+.fav-mark { display: inline-block; margin-left: 8px; padding: 1px 10px 3px; border: 1px solid rgba(46,196,182,.6); border-radius: 999px;
+  font: 400 17px/1.1 var(--script); color: var(--teal); white-space: nowrap; vertical-align: 1px; }
+.rows > li.rows__fav .rows__name, .rows > li.rows__fav .rows__name a { color: #c8f7f1; font-weight: 600; text-decoration: none; }
+.rows > li.rows__fav .rows__name a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.rows > li.rows__fav .rows__value { color: var(--teal); font-weight: 600; }
+#faafo { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
+@media (max-width: 639px) { .dish-fav { top: 6px; left: 6px; font-size: 16px; padding: 1px 9px 3px; } }
+
+/* socials: labelled buttons with the networks' own colours, so they read at a glance (Hex: "highly visible") */
+.social-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.social-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 18px 6px 6px; border-radius: 999px;
+  background: #0d1819; border: 1px solid color-mix(in oklab, var(--teal) 35%, transparent); color: var(--ink); text-decoration: none;
+  transition: border-color .2s, background-color .2s, translate .2s; }
+.social-btn:is(:hover, :focus-visible) { border-color: var(--teal); background: #12282a; translate: 0 -2px; }
+.social-btn__icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: #fff; }
+.social-btn__icon svg { width: 20px; height: 20px; }
+.social-btn--ig .social-btn__icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.social-btn--fb .social-btn__icon { background: #1877f2; }
+.social-btn--tt .social-btn__icon { background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.social-btn--tt .social-btn__icon svg { filter: drop-shadow(1.5px 1px 0 #fe2c55) drop-shadow(-1.5px -1px 0 #25f4ee); }
+.social-btn__text { display: grid; line-height: 1.15; }
+.social-btn__net { font-weight: 700; font-size: 16px; }
+.social-btn__handle { font-size: 14px; color: color-mix(in oklab, var(--ink) 70%, transparent); }
+.social-btns--compact .social-btn { min-height: 44px; padding-right: 16px; }
+.social-btns--compact .social-btn__icon { width: 32px; height: 32px; }
+.social-btns--compact .social-btn__icon svg { width: 17px; height: 17px; }
+.social-btns--compact .social-btn__net { font-size: 14px; }
+.footer__legal { flex-wrap: wrap; gap: var(--s-4); }
+/* the phone menu sheet: only there */
+.social-btns--sheet { display: none; }
+@media (max-width: 1023px) { .nav.is-open .social-btns--sheet { display: flex; justify-content: center; margin-top: var(--s-4); } }
+.social-btns--sheet .social-btn { padding-right: 14px; min-height: 44px; }
+.social-btns--sheet .social-btn__icon { width: 32px; height: 32px; }
+/* the foot of Visit: directions and call, then the follow row */
+#visit .visit__foot { margin-top: clamp(56px, 7vw, 112px); padding-top: var(--s-7, 40px); border-top: 1px solid var(--line); text-align: center; }
+#visit .visit__foot .visit__links { margin-top: 0; padding-top: 0; border-top: 0; }
+.follow { margin-top: var(--s-8, 56px); }
+.follow__title { margin: 0 0 var(--s-5); font: 400 clamp(22px, 2vw, 30px)/1 var(--font-display); text-transform: uppercase; color: var(--ink); }
+.follow .social-btns { justify-content: center; }
+.follow .social-btn { padding-right: 22px; }
+@media (max-width: 639px) { .follow .social-btns { flex-direction: column; align-items: stretch; max-width: 380px; margin-inline: auto; } .follow .social-btn { display: flex; width: 100%; text-align: left; } }
+
+/* press: the ABC15 video beside the list of articles, newest first */
+#press .section-head { margin-bottom: var(--s-8, 56px); }
+.press { row-gap: var(--s-7, 40px); }
+.press__video { margin: 0; }
+.press__play { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; }
+.press__play img, .press__frame { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border: 0; border-radius: var(--r-lg); }
+.press__play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5,7,7,.45)); }
+.press__btn { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+  background: rgba(5,7,7,.72); border: 2px solid #7fe3d8; color: #d8fbf7; box-shadow: 0 0 22px rgba(46,196,182,.55); transition: scale .2s, background-color .2s; }
+.press__btn svg { width: 30px; height: 30px; margin-left: 4px; }
+.press__play:is(:hover, :focus-visible) .press__btn { scale: 1.06; background: rgba(46,196,182,.9); color: #050707; }
+.press__list { margin: 0; padding: 0; list-style: none; }
+.press__list > li { padding: 16px 0; border-top: 1px solid var(--line); }
+.press__list > li:last-child { border-bottom: 1px solid var(--line); }
+.press__meta { display: flex; justify-content: space-between; gap: var(--s-4); margin: 0 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.press__outlet { color: var(--teal); font-weight: 700; }
+.press__date { color: var(--muted); }
+.press__link { color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.35; text-decoration: none; }
+.press__link::after { content: " \2197"; color: var(--teal); }
+.press__link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--teal); }
+@media (max-width: 1023px) { .press__video, .press__list { grid-column: 1 / -1; } }
+
+/* the neon wall: three signs from media night, three across; a swipe row on phones */
+.neon-wall .section-head { margin-bottom: var(--s-7, 40px); }
+.neon-wall__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+.neon-wall__row figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.neon-wall__row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+.neon-wall__row figure:hover img { scale: 1.03; }
+@media (max-width: 639px) {
+  .neon-wall__row { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 4px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .neon-wall__row::-webkit-scrollbar { display: none; }
+  .neon-wall__row figure { flex: 0 0 70%; scroll-snap-align: start; }
+}
+.footer__credit { margin-left: var(--s-4); color: var(--muted); }
+#press .press { align-items: start; }
+html .footer .social-btns { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; margin: 0; }
+html .footer .social-btns > li { margin: 0; }
+.footer__legal { align-items: center; }

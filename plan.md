@@ -15,12 +15,16 @@ At the client's request every section takes its own content height, with one eve
 | 1 | hero | what and where, open daily from 11; OpenTable and Toast named | the seafood platter from above (langostinos, shrimp, mussels), full screen, a soft dark scrim behind the words | entrance; the title flickers on like neon after the entrance; the photograph sinks and the words drift up and fade on scroll |
 | 2 | story | tailgate 2020 to Portland Street 2026 | opening day, with the portrait being painted inset | picture-develops; the inset drifts against the page |
 | - | band | Seafood for the whole table | a full table, full-bleed | parallax inside its frame |
+| 2b | press | In the news: ABC15 video (click to play) and six articles, newest first (Phoenix New Times x3, Mouth by Southwest, ABC15 x2, all checked live Dec 9) | the ABC15 interview still | reveal |
 | 3 | menu | the plates people come for, priced | four dishes, staggered 2x2 (one swipe row on phones), each tagged with its name and price | reveal; hover zoom |
 | - | band | the sign: "Fue sin querer queriendo" | the neon over the portrait wall, full-bleed | parallax; neon title |
+| 3b | signs | Read the walls: three neon signs from Jose Pacheco's media-night set (Hex's yellow dots) | three portrait photos; a swipe row on phones | reveal; hover zoom |
 | 4 | drinks | micheladas from $9 | the cantarito and the Old Fashioned, tall, staggered | reveal; the second photograph drifts |
 | 5 | visit | the street, the address and phone; the hours set like the door sign (a small neon OPEN sign lit only while open, today's row lit with a script "Today"), parking and access as sentences | the shopfront on opening day; the type moment `address` | open-now line; reveal |
 | 6 | book | book a table | the room, full-bleed band | parallax; neon title |
 | - | footer | links, the address and phone, the map | Google Maps embed, darkened, with an Open in Google Maps link | none |
+
+Hex's Dec 8 list: the hero copy above; the F Around and Find Out steak tacos ($18) are the house favorite (lit tile on the home grid, a marked row on the home list and on menu.html#faafo); Instagram, Facebook and TikTok (@ponys_michesbar_phx) as labelled brand-colour buttons at the foot of Visit, in the footer of every page and in the phone menu; the Visit photo is now the storefront at night. Night photographs credited to Jose Pacheco in the footer.
 
 Address and phone: shown in full at the client's request (105 W Portland St, Phoenix, AZ 85003; (602) 633-6666), which overrides the skill's house rule 9. The phone is in the nav, the phone sheet, Visit, the close and the footer.
 
@@ -32,9 +36,11 @@ Scroll motion (site.js): reveals as each block comes on screen (the kicker write
 
 ### Hero
 
-# Micheladas and mariscos in Downtown Phoenix
+# Fresh Mariscos | Tacos | The Coldest Micheladas in Downtown
 
-Ceviche, aguachile and a full bar on Portland Street. Open now, until 8 p.m. (live; reads "Open every day from 11 a.m." without script)
+Fresh Ceviche, Aguachiles, Fish Tacos, Steak Tacos, Burgers & Full Bar on Portland St. Open now, until 8 p.m. (live; reads "Open every day from 11 a.m." without script)
+
+(Hero title and line as Hex sent them on Dec 8. The bars are drawn teal on wide screens; on phones the three parts stack like a sign.)
 
 Book a table
 

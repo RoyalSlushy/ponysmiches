@@ -154,3 +154,20 @@ if (neons.length && root.classList.contains('sm')) {
     new MutationObserver(update).observe(status, { childList: true, characterData: true, subtree: true });
   }
 }
+
+/* ---------------------------------------------------------------- the ABC15 video in the press section: a poster that links
+   to YouTube; a click swaps in the player (youtube-nocookie), so nothing from YouTube loads until the visitor asks for it */
+for (const a of document.querySelectorAll('a[data-yt]')) {
+  a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.title = a.getAttribute('aria-label').replace(/^Play the /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'press__frame';
+    a.replaceWith(f);
+    f.focus();
+  });
+}
