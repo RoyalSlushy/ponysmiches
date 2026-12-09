@@ -221,6 +221,7 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
       if (!isOpen()) { if (toggle.contains(e.target)) byKeys = e.detail === 0; return; }
       if (!narrow.matches) return;
       if (toggle.contains(e.target)) { e.stopPropagation(); close(false); }
+      else if (e.target.closest?.('.nav__dismiss')) { e.stopPropagation(); close(false); }
       else if (e.target === nav || e.target.classList?.contains('nav__bar')) { e.stopPropagation(); close(false); }
     }, true);
     document.addEventListener('keydown', (e) => {

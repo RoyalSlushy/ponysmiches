@@ -128,3 +128,8 @@ Book a table
 - "Fue sin querer queriendo" and "Read the walls" are one section: a 90s marquee of the sign band, three neon signs and the chandelier shot (Picflow 10). It pauses on hover/focus; reduced motion gets a plain scroll row.
 - Footer subtitle: "Also in Goodyear, at 99th Ave & McDowell Rd" (links to Maps).
 - Side socials: brand colours over the hero, white after it, hidden and inert once the footer's Follow row is in view.
+
+## Dec 9, round 13: side menu, locations, Book band
+- Footer subtitle names two other locations: Goodyear, and 99th Ave & McDowell Rd, each with its own Maps link.
+- Book band buttons: 16px apart and 300px wide each on desktop; stacked 52px tall with a 14px gap on phones.
+- Phone side menu: 72px tap-out strip on the left with the close button at its foot (the header X hides while open); a Ken Burns slideshow of five dishes with a larger logo at the top; a one-line "Open now · Maps" row just above the words; Order pickup and Call us, then Book a table, then Follow us.

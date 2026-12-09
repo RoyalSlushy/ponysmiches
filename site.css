@@ -479,7 +479,7 @@ html .footer .social-btns > li { margin: 0; }
    the bottom edge. The page dims behind it; a tap on the dimmed page, Escape, the close button or a swipe to the
    right closes it, and a sideways swipe anywhere on the page opens it (site.js). */
 @media (max-width: 1023px) {
-  html .nav.is-open { --drawer-w: min(calc(100vw - 40px), 400px); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html .nav.is-open { --drawer-w: min(calc(100vw - 72px), 360px); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav.is-open::before { content: ""; position: fixed; inset: 0; z-index: 1; background: rgba(2, 5, 5, .62);
     backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: drawer-dim .28s ease-out both; }
   .nav.is-closing::before { animation: drawer-undim .24s ease-in both; }
@@ -491,10 +491,23 @@ html .footer .social-btns > li { margin: 0; }
     background: var(--night-2); border-left: 1px solid var(--line); box-shadow: -24px 0 60px -12px rgba(0, 0, 0, .7);
     overflow-y: auto; overscroll-behavior: contain; animation: drawer-in .34s cubic-bezier(.2, .8, .2, 1) both;
   }
-  html .nav.is-open .nav__links > .nav__drawer-head + .nav__item { margin-top: auto; border-top: 1px solid var(--line); }
-  html .nav.is-open .nav__drawer-head { display: block; flex: none; margin-bottom: var(--s-6); }
-  .nav__drawer-head img { display: block; height: 34px; width: auto; margin: calc((var(--nav) - 34px) / 2) 0 var(--s-5); }
-  .nav__drawer-status { margin: 0; font-size: 15px; line-height: 1.55; color: color-mix(in oklab, var(--ink) 72%, transparent); }
+  html .nav.is-open .nav__links > .nav__drawer-status + .nav__item { border-top: 1px solid var(--line); }
+  html .nav.is-open .nav__drawer-head { display: block; position: relative; flex: 1 0 200px; margin: 0 calc(-1 * var(--s-5)); overflow: hidden; background: #000; }
+  .nav__drawer-logo { position: absolute; z-index: 2; top: calc(var(--nav) / 2 + 16px); left: var(--s-5); height: 54px; width: auto;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .75)); }
+  .nav__drawer-head::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(2, 5, 5, .55), transparent 38%, transparent 55%, var(--night-2)); }
+  .nav__kb, .nav__kb img { position: absolute; inset: 0; }
+  .nav__kb img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform-origin: 50% 40%; }
+  html .nav.is-open .nav__kb img { animation: kb 25s linear infinite both; animation-delay: calc(var(--i) * 5s - .01s); }
+  html .nav.is-open .nav__kb img:nth-child(even) { transform-origin: 30% 60%; }
+  html .nav.is-open .nav__kb img:first-child { opacity: 1; }
+  html .nav.is-open .nav__drawer-status { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex: none;
+    margin: var(--s-3) 0 0; min-height: 44px; font-size: 15px; line-height: 1.3; white-space: nowrap; color: color-mix(in oklab, var(--ink) 72%, transparent); }
+  .nav__drawer-status [data-open-now] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .nav__maps { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding-left: var(--s-2);
+    color: var(--teal-hi); font-weight: 600; text-decoration: none; }
+  .nav__maps:is(:hover, :focus-visible) { color: var(--ink); }
   .nav__drawer-status [data-open-now] { color: var(--teal-hi); font-weight: 600; }
   html .nav.is-open .nav__links .nav__link { height: 60px; font: 400 30px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
   html .nav.is-open .nav__links .nav__link[aria-current="page"] { color: var(--teal-hi); }
@@ -509,12 +522,12 @@ html .footer .social-btns > li { margin: 0; }
   /* the foot of the panel: socials, the two quiet actions, the main button on the bottom edge */
   html .nav.is-open .nav__actions {
     left: auto; right: 0; z-index: 3; width: var(--drawer-w);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-areas: "soc soc" "order call" "book book";
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-areas: "order call" "book book" "soc soc";
     gap: 10px; padding: var(--s-4) var(--s-5) calc(var(--s-4) + env(safe-area-inset-bottom));
     background: var(--night-2); border-top: 1px solid var(--line); border-left: 1px solid var(--line);
     animation: drawer-in .34s cubic-bezier(.2, .8, .2, 1) both;
   }
-  html .nav.is-open .nav__actions > .social-btns--sheet { grid-area: soc; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: 0 0 6px; }
+  html .nav.is-open .nav__actions > .social-btns--sheet { grid-area: soc; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: 4px 0 0; }
   html .nav.is-open .nav__actions > .social-btns--sheet::before { content: "Follow us"; flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap;
     font: 400 26px/1.2 var(--script); color: var(--teal); }
   .social-btns--sheet > li { flex: none; }
@@ -536,7 +549,14 @@ html .footer .social-btns > li { margin: 0; }
   .social-btns--sheet .social-btn:is(:hover, :focus-visible) { translate: 0 -2px; background: none; }
 
   /* the close button stays on top, at the panel's top right */
-  html .nav.is-open .nav__toggle { position: relative; z-index: 4; border-color: var(--line-strong); background: var(--night-2); }
+  html .nav.is-open .nav__toggle { visibility: hidden; }
+  html .nav.is-open .nav__dismiss { display: inline-flex; align-items: center; justify-content: center; position: fixed; z-index: 4;
+    left: calc((100vw - var(--drawer-w) - 48px) / 2); bottom: calc(24px + env(safe-area-inset-bottom)); width: 48px; height: 48px;
+    border-radius: 50%; border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); background: rgba(2, 5, 5, .5); color: var(--ink);
+    cursor: pointer; animation: drawer-dim .34s ease-out both; }
+  html .nav.is-open .nav__dismiss:is(:hover, :focus-visible) { border-color: var(--teal); color: var(--teal-hi); }
+  html .nav.is-closing .nav__dismiss { opacity: 0; transition: opacity .15s; }
+  html .nav.is-open .nav__actions > .nav__call svg { flex: none; margin-right: 8px; }
   html .nav.is-open .nav__logo { position: relative; z-index: 0; }
 
   /* closing: the panel slides back out before the kit takes the sheet away */
@@ -544,11 +564,16 @@ html .footer .social-btns > li { margin: 0; }
   html .nav.is-closing .nav__toggle { opacity: 0; transition: opacity .15s; }
   body.nav-locked > .actionbar { visibility: hidden; }
 }
-@media (max-width: 340px) {
-  /* a very narrow phone: Call takes its own line under Order pickup */
-  html .nav.is-open .nav__actions { grid-template-areas: "soc soc" "order order" "call call" "book book"; }
+.nav__drawer-head, .nav__drawer-status, .nav__dismiss { display: none; }
+@keyframes kb {
+  0% { opacity: 0; transform: scale(1) translate(0, 0); }
+  4% { opacity: 1; }
+  20% { opacity: 1; }
+  25% { opacity: 0; transform: scale(1.14) translate(-2%, 1.5%); }
+  100% { opacity: 0; transform: scale(1.14) translate(-2%, 1.5%); }
 }
-.nav__drawer-head { display: none; }
+@media (prefers-reduced-motion: reduce) { html .nav.is-open .nav__kb img { animation: none; } }
+html[data-motion="off"] .nav.is-open .nav__kb img { animation: none; }
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes drawer-out { from { transform: none; } to { transform: translateX(100%); } }
 @keyframes drawer-dim { from { opacity: 0; } to { opacity: 1; } }
@@ -660,3 +685,14 @@ html[data-motion="off"] .marquee__track { animation: none; }
 .marquee.is-drag-ready img { pointer-events: none; -webkit-user-drag: none; }
 .cover__title-part { white-space: nowrap; }
 .cover__title .sep--break { display: contents; }
+
+/* ------------------------------------------------------------------ 23. Book band: the two buttons as a pair */
+.band--close .btn-row { gap: var(--s-4); }
+@media (min-width: 640px) { .band--close .btn-row > .btn { min-width: 300px; justify-content: center; } }
+@media (max-width: 639px) { .band--close .btn-row { gap: 14px; } .band--close .btn-row > .btn { height: 52px; } }
+@media (max-width: 379px) {
+  html .nav.is-open .nav__links .nav__link { font-size: 26px; }
+  html .nav.is-open .nav__actions > .social-btns--sheet { gap: 6px; }
+  html .nav.is-open .nav__actions > .social-btns--sheet::before { font-size: 22px; }
+  .social-btns--sheet .social-btn, .social-btns--sheet .social-btn__icon { width: 44px; height: 44px; }
+}
