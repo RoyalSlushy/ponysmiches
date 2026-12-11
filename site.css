@@ -926,9 +926,11 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
   html.has-cover:not(.is-scrolled) .nav:has(.nav__item:is(:hover, :focus-within):not(.is-dismissed) > .nav__menu) .nav__link { text-shadow: none; }
 }
 /* the panel's way through to the whole menu */
-.nav__menu-all { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-2); text-transform: uppercase; letter-spacing: .14em;
-  font-size: 13px; font-weight: 600; }
-@media (max-width: 1023px) { html .nav.is-open .nav__menu-all { display: inline-flex; margin: 12px 0 16px; } }
+.nav__menu-all { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-2); }
+/* the phone and tablet drawer: Food and drink is a plain link, no submenu */
+@media (max-width: 1023px) {
+  html .nav.is-open .nav__item > .nav__menu, html .nav.is-open .nav__item > .nav__expand, html .nav.is-open .nav__item > .nav__link .chev { display: none; }
+}
 
 /* ---------------------------------------------------------------- 31. full menu: the bottom bar names the group you're in and the next one */
 .groups [id] { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
@@ -971,9 +973,14 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
   .menu-next__go { flex: 0 1 auto; min-width: 0; max-width: 70%; }
   body.nav-locked > .menu-next { visibility: hidden; }
 }
+/* phones: the strip lives inside the Book / Order bar (site.js moves it there), so the two always move as one */
 @media (max-width: 639px) {
-  :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="always"])) .menu-next {
-    bottom: var(--actionbar-h, var(--bar)); padding-bottom: var(--s-2); border-bottom: 0;
+  .actionbar:has(> .menu-next) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-2); }
+  .actionbar > .menu-next {
+    position: static; grid-column: 1 / -1; translate: none; opacity: 1; visibility: inherit; pointer-events: auto;
+    padding: 0 0 var(--s-2); margin: 0 calc(var(--gut) * -1); padding-inline: var(--gut);
+    border-top: 0; border-bottom: 1px solid var(--line); background: none; transition: none;
   }
+  .actionbar > .menu-next[data-state="off"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-next, .menu-next[data-state="off"] { transition: none; } }

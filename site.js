@@ -437,14 +437,14 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
   const foot = document.querySelector('footer.closing');
   if (bar && groupList.length && sectionList.length && top && foot) {
     const now = bar.querySelector('.menu-next__now'), go = bar.querySelector('.menu-next__go'), name = bar.querySelector('.menu-next__name');
-    const label = g => (g.querySelector(':scope > .t-label') || g.querySelector('h2')).textContent.trim();
+    const label = g => g === foot ? 'Book a table' : (g.querySelector(':scope > .t-label') || g.querySelector('h2')).textContent.trim();
     let last = '';
     const update = () => {
-      const groups = wide.matches ? sectionList : groupList;
+      const groups = [...(wide.matches ? sectionList : groupList), foot];   // the last step is Book a table
       const line = innerHeight * 0.4;
       let i = -1;
       for (let k = 0; k < groups.length; k++) if (groups[k].getBoundingClientRect().top <= line) i = k;
-      const show = top.getBoundingClientRect().bottom < innerHeight * 0.5 && foot.getBoundingClientRect().top > innerHeight * 0.85 && i < groups.length - 1;
+      const show = top.getBoundingClientRect().bottom < innerHeight * 0.5 && foot.getBoundingClientRect().top > innerHeight * 0.5 && i < groups.length - 1;
       const next = groups[i + 1];
       const key = [show, i, wide.matches, document.documentElement.lang].join('|');
       if (key === last) return;
@@ -461,9 +461,17 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue, { passive: true });
 
-    // the phone Book / Order bar's real height, so the strip sits flush on it
+    // phones: the strip goes inside the Book / Order bar, so it can never sit under it or float apart from it
     const ab = document.querySelector('body > nav.actionbar');
-    if (ab && 'ResizeObserver' in window) new ResizeObserver(() => document.documentElement.style.setProperty('--actionbar-h', ab.offsetHeight + 'px')).observe(ab);
+    const phone = matchMedia('(max-width: 639px)');
+    const spot = document.createComment('menu-next');
+    bar.before(spot);
+    const place = () => {
+      if (ab && phone.matches) { if (bar.parentNode !== ab) ab.prepend(bar); }
+      else if (bar.parentNode !== spot.parentNode) spot.after(bar);
+    };
+    place();
+    phone.addEventListener('change', place);
 
     // Next: a quick glide to the group (about 0.45 s), not a jump; any wheel, touch or key stops it
     let glide = 0;

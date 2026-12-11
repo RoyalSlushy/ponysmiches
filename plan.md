@@ -221,3 +221,10 @@ Book a table
 ## Dec 11, round 28
 - Menu bottom bar: on phones and tablets it is a full-width strip, the page's width, sitting flush on the Book / Order bar (its real height is measured). On desktop the pill keeps one width (520px) whatever the labels.
 - Next no longer jumps: the page glides to the group in about half a second (ease-out), re-aiming every frame so photos loading above can't throw it off. A wheel, touch or key stops the glide; reduced motion jumps straight there.
+
+## Dec 11, round 29
+- Menu bottom bar: the last step is now "Next: Book a table" (the footer), on every width.
+- Sinking fix: on phones the strip now lives inside the Book / Order bar (site.js moves it in under 640px and back out above), so the two move as one block whatever the phone's toolbar or text size does. The measured-offset approach is gone.
+- Drawer: Food and drink is a plain link, no submenu or chevron.
+- Mega menu: "See the full menu" is a secondary (ghost) button.
+- Home: the Del mar band now sits between Food and Drinks.
