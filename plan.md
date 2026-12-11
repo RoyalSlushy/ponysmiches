@@ -213,3 +213,7 @@ Book a table
 - Drinks on menu.html rebuilt from the bar's drink menu PDF: micheladas (+$4 on any beer), virgin micheladas, N/A cocktails, seltzers and N/A beer, signature cocktails with ingredients, La Vecindad, classics, specialty shots (no prices in the PDF), draft beer 16/22 oz, bottles and cans.
 - FAQ answer on N/A micheladas updated; menu JSON-LD now lists every group (23 sections, 94 items).
 - To confirm with the client: "Humpheys Hefeweizen" spelling, shot prices.
+
+## Dec 11, round 27
+- Home: Story ("From a tailgate to Central Phoenix") and In the news now follow Food and Drinks. Page dots and the hero's scroll cue follow the new order (cue goes to the menu).
+- Full menu: a bottom bar names the part you're reading and links to the next one. Phones and tablets step group by group (Ceviches, Aguachiles, ...); desktop steps by the three sections, since the groups sit in columns there. It hides on the menu's opening screen, at the last item and over the footer, and sits above the phone action bar.

@@ -424,3 +424,43 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     { rootMargin: '0px 0px -12% 0px' });
   for (const d of document.querySelectorAll('.divider')) { io.observe(d); rv.observe(d); }
 }
+
+
+/* ---------------------------------------------------------------- full menu: bottom bar with the group on screen and a link to the next */
+{
+  const bar = document.querySelector('.menu-next');
+  // phones and tablets: one group after another (they stack); desktop: the three sections (groups sit in columns there)
+  const groupList = [...document.querySelectorAll('main .groups [id]')].filter(g => g.querySelector(':scope > .t-label'));
+  const sectionList = [...document.querySelectorAll('main > section[id]')].filter(s => s.querySelector('h2'));
+  const wide = matchMedia('(min-width: 1024px)');
+  const top = document.querySelector('.menu-top');
+  const foot = document.querySelector('footer.closing');
+  if (bar && groupList.length && sectionList.length && top && foot) {
+    const now = bar.querySelector('.menu-next__now'), go = bar.querySelector('.menu-next__go'), name = bar.querySelector('.menu-next__name');
+    const label = g => (g.querySelector(':scope > .t-label') || g.querySelector('h2')).textContent.trim();
+    let last = '';
+    const update = () => {
+      const groups = wide.matches ? sectionList : groupList;
+      const line = innerHeight * 0.4;
+      let i = -1;
+      for (let k = 0; k < groups.length; k++) if (groups[k].getBoundingClientRect().top <= line) i = k;
+      const show = top.getBoundingClientRect().bottom < innerHeight * 0.5 && foot.getBoundingClientRect().top > innerHeight * 0.85 && i < groups.length - 1;
+      const next = groups[i + 1];
+      const key = [show, i, wide.matches, document.documentElement.lang].join('|');
+      if (key === last) return;
+      last = key;
+      bar.dataset.state = show ? 'on' : 'off';
+      bar.inert = !show;
+      if (!next) return;
+      now.textContent = i >= 0 ? label(groups[i]) : '';
+      name.textContent = label(next);
+      go.href = '#' + next.id;
+    };
+    let raf = 0;
+    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue, { passive: true });
+    new MutationObserver(() => { last = ''; setTimeout(update, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    update();
+  }
+}

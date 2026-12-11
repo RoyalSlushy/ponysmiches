@@ -929,3 +929,34 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
 .nav__menu-all { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-2); text-transform: uppercase; letter-spacing: .14em;
   font-size: 13px; font-weight: 600; }
 @media (max-width: 1023px) { html .nav.is-open .nav__menu-all { display: inline-flex; margin: 12px 0 16px; } }
+
+/* ---------------------------------------------------------------- 31. full menu: the bottom bar names the group you're in and the next one */
+.groups [id] { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
+.menu-next {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 39; translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 2 * var(--gut)); padding: 5px 5px 5px 18px;
+  border-radius: 999px; background: color-mix(in oklab, var(--night) 82%, transparent); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px rgb(0 0 0 / .45);
+  transition: opacity .3s var(--ease), translate .3s var(--ease), bottom .24s var(--ease), visibility 0s;
+}
+.menu-next[data-state="off"] { opacity: 0; translate: -50% 16px; visibility: hidden; pointer-events: none;
+  transition: opacity .3s var(--ease), translate .3s var(--ease), bottom .24s var(--ease), visibility 0s .3s; }
+.menu-next__now { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
+.menu-next__now:empty { display: none; }
+.menu-next__go {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 16px; border-radius: 999px;
+  background: var(--teal); color: var(--night); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap;
+  transition: background-color .2s, scale .15s;
+}
+.menu-next__go:hover { background: color-mix(in oklab, var(--teal) 85%, white); }
+.menu-next__go:active { scale: .97; }
+.menu-next__go:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.menu-next__k { font-family: var(--font-display); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; opacity: .75; }
+.menu-next__name { overflow: hidden; text-overflow: ellipsis; }
+.menu-next svg { flex: none; }
+@media (max-width: 639px) {
+  .menu-next { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="always"])) .menu-next { bottom: calc(var(--bar) + 10px); }
+  body.nav-locked > .menu-next { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-next, .menu-next[data-state="off"] { transition: none; translate: -50% 0; } }
