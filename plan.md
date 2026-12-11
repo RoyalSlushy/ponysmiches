@@ -233,3 +233,6 @@ Book a table
 - The clay-cup photo is the PoNy Chicc ($15), not a cantarito: tags, alt text, mega menu card and the home drinks list now say so, and the photos link to Signature cocktails.
 - The beaded-glass photo is PoNy's Marg ($14): it now carries that tag and alt text.
 - Footer credit on every page: "Website by Galvez & Partners Marketing and Advertising", linked to galvezandpartners.com (new tab, underlined, teal on hover).
+
+## Dec 11, round 31
+- Del mar band: new photo (seafood tower, ceviches, tacos). The source is 700px wide, so the band uses a 1400px upscale; a larger original would be sharper.

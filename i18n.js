@@ -255,6 +255,7 @@ const ES = {
   'Downtown Phoenix at dusk from above, the light rail running down Central Avenue toward the mountains': 'El centro de Phoenix al atardecer desde arriba, con el tren ligero por Central Avenue hacia las montañas',
   'Play the ABC15 Arizona video: PoNy’s Michés expands with new downtown Phoenix location': 'Ver el video de ABC15 Arizona: PoNy’s Michés expands with new downtown Phoenix location',
   'Pony and Analiz at a table with an ABC15 Arizona reporter, in their black PoNy’s Michés shirts': 'Pony y Analiz en una mesa con una reportera de ABC15 Arizona, con sus camisas negras de PoNy’s Michés',
+  'A seafood tower of shrimp, tuna and mango in chile broth, with three bowls of ceviche and a tray of tacos': 'Una torre de mariscos con camarón, atún y mango en caldo de chile, con tres platos de ceviche y una charola de tacos',
   'Friends at a table of chile shrimp platters, ceviche and guacamole bowls, chips, a michelada and an old fashioned': 'Amigos en una mesa con charolas de camarones enchilados, ceviche, guacamole, totopos, una michelada y un old fashioned',
   'Aguachile verde from above: shrimp in green chile-lime sauce inside a ring of cucumber slices': 'Aguachile verde desde arriba: camarón en salsa verde de chile y limón dentro de un anillo de pepino',
   'Three golden shrimp empanadas on a blue plate with green and white dipping sauces': 'Tres empanadas de camarón doradas en un plato azul con salsas verde y blanca',
