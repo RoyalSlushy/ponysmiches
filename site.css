@@ -988,3 +988,6 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
 /* footer credit: the agency link reads as a link */
 .footer__credit a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 3px; transition: color .2s; }
 .footer__credit a:hover, .footer__credit a:focus-visible { color: var(--teal); text-decoration-color: currentColor; }
+
+/* story page: the h1 wears the same size and colour as the story heading on the home page */
+html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50px); line-height: 1.04; color: var(--teal-hi); text-wrap: balance; }

@@ -249,6 +249,8 @@ const ES = {
   'A seafood platter from above: chile-rubbed langostinos, shrimp and mussels in a ring of cucumber': 'Una charola de mariscos vista desde arriba: langostinos enchilados, camarones y mejillones en un anillo de pepino',
   'Scroll to our story': 'Bajar a nuestra historia',
   'Scroll to the menu': 'Bajar al menú',
+  'Our story and the news': 'Nuestra historia y las noticias',
+  "Our Story and In the News: PoNy's Miches, Phoenix": 'Nuestra historia y en las noticias: PoNy’s Miches, Phoenix',
   'Next': 'Sigue',
   'Menu sections': 'Secciones del menú',
   'The crew in black shirts cutting a red ribbon on the lawn outside the restaurant, aqua balloons behind them': 'El equipo con camisas negras cortando un listón rojo en el pasto afuera del restaurante, con globos aqua detrás',
