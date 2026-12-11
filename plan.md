@@ -217,3 +217,7 @@ Book a table
 ## Dec 11, round 27
 - Home: Story ("From a tailgate to Central Phoenix") and In the news now follow Food and Drinks. Page dots and the hero's scroll cue follow the new order (cue goes to the menu).
 - Full menu: a bottom bar names the part you're reading and links to the next one. Phones and tablets step group by group (Ceviches, Aguachiles, ...); desktop steps by the three sections, since the groups sit in columns there. It hides on the menu's opening screen, at the last item and over the footer, and sits above the phone action bar.
+
+## Dec 11, round 28
+- Menu bottom bar: on phones and tablets it is a full-width strip, the page's width, sitting flush on the Book / Order bar (its real height is measured). On desktop the pill keeps one width (520px) whatever the labels.
+- Next no longer jumps: the page glides to the group in about half a second (ease-out), re-aiming every frame so photos loading above can't throw it off. A wheel, touch or key stops the glide; reduced motion jumps straight there.

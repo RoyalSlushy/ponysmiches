@@ -954,9 +954,26 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
 .menu-next__k { font-family: var(--font-display); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; opacity: .75; }
 .menu-next__name { overflow: hidden; text-overflow: ellipsis; }
 .menu-next svg { flex: none; }
-@media (max-width: 639px) {
-  .menu-next { bottom: calc(12px + env(safe-area-inset-bottom)); }
-  :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="always"])) .menu-next { bottom: calc(var(--bar) + 10px); }
+/* desktop: one fixed width, so the pill does not change size from label to label */
+@media (min-width: 1024px) {
+  .menu-next { width: 520px; justify-content: space-between; }
+  .menu-next__go { min-width: 0; }
+}
+/* phones and tablets: a full-width strip, the width of the page, sitting right on top of the Book / Order bar */
+@media (max-width: 1023px) {
+  .menu-next {
+    left: 0; right: 0; bottom: 0; translate: none; max-width: none; width: auto; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-2) var(--gut) calc(var(--s-2) + env(safe-area-inset-bottom)); border-radius: 0;
+    background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border-top: 1px solid var(--line);
+  }
+  .menu-next[data-state="off"] { translate: 0 100%; }
+  .menu-next__now { padding-right: 0; flex: 1 1 auto; min-width: 0; }
+  .menu-next__go { flex: 0 1 auto; min-width: 0; max-width: 70%; }
   body.nav-locked > .menu-next { visibility: hidden; }
 }
-@media (prefers-reduced-motion: reduce) { .menu-next, .menu-next[data-state="off"] { transition: none; translate: -50% 0; } }
+@media (max-width: 639px) {
+  :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="always"])) .menu-next {
+    bottom: var(--actionbar-h, var(--bar)); padding-bottom: var(--s-2); border-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .menu-next, .menu-next[data-state="off"] { transition: none; } }

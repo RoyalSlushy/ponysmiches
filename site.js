@@ -460,6 +460,36 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue, { passive: true });
+
+    // the phone Book / Order bar's real height, so the strip sits flush on it
+    const ab = document.querySelector('body > nav.actionbar');
+    if (ab && 'ResizeObserver' in window) new ResizeObserver(() => document.documentElement.style.setProperty('--actionbar-h', ab.offsetHeight + 'px')).observe(ab);
+
+    // Next: a quick glide to the group (about 0.45 s), not a jump; any wheel, touch or key stops it
+    let glide = 0;
+    const stopGlide = () => { cancelAnimationFrame(glide); glide = 0; };
+    for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stopGlide, { passive: true });
+    go.addEventListener('click', e => {
+      const id = go.getAttribute('href').slice(1), el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      // the target is re-read every frame: photos loading above it can move it while the page glides
+      const target = () => Math.max(0, Math.min(el.getBoundingClientRect().top + scrollY - off, document.documentElement.scrollHeight - innerHeight));
+      const from = scrollY, to = target();
+      history.replaceState(null, '', '#' + id);
+      stopGlide();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'off') { scrollTo(0, to); return; }
+      const dur = Math.min(600, 320 + Math.abs(to - from) / 12), t0 = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 4);
+      const step = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        scrollTo(0, from + (target() - from) * ease(t));
+        glide = t < 1 ? requestAnimationFrame(step) : 0;
+        if (t === 1) setTimeout(() => { if (!glide && Math.abs(target() - scrollY) > 2) scrollTo(0, target()); }, 250);
+      };
+      glide = requestAnimationFrame(step);
+    });
     new MutationObserver(() => { last = ''; setTimeout(update, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     update();
   }
