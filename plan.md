@@ -207,3 +207,9 @@ Book a table
 - The food-and-drink panel ends with "See the full menu" (desktop panel and phone menu).
 - Over the landing photo, the header goes solid dark while the food-and-drink panel is open, on the panel's own 320ms delay, and clears again when it closes.
 - Spanish: the neon ABIERTO sign now lights. It only lit when the status line started with "Open now", which the translation changes to "Abierto ahora".
+
+## Dec 11, round 26
+- Side menu open line drops "Closed, " (EN and ES), same trim as the cover line.
+- Drinks on menu.html rebuilt from the bar's drink menu PDF: micheladas (+$4 on any beer), virgin micheladas, N/A cocktails, seltzers and N/A beer, signature cocktails with ingredients, La Vecindad, classics, specialty shots (no prices in the PDF), draft beer 16/22 oz, bottles and cans.
+- FAQ answer on N/A micheladas updated; menu JSON-LD now lists every group (23 sections, 94 items).
+- To confirm with the client: "Humpheys Hefeweizen" spelling, shot prices.

@@ -291,8 +291,12 @@ for (const a of document.querySelectorAll('a[data-yt]')) {
 
 /* ---------------------------------------------------------------- the hero's open line: "Opens today at 11 a.m." (the kit writes
    "Closed, opens ..."; under the cover's big title the "Closed" reads as a warning, so it goes) */
-for (const el of document.querySelectorAll('.cover__open[data-open-now]')) {
-  const trim = () => { const t = el.textContent; if (/^Closed, opens /.test(t)) el.textContent = t.replace(/^Closed, opens /, 'Opens '); };
+for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__drawer-status [data-open-now]')) {
+  const trim = () => {
+    const t = el.textContent;
+    if (/^Closed, opens /.test(t)) el.textContent = t.replace(/^Closed, opens /, 'Opens ');
+    else if (/^Cerrado, abre /.test(t)) el.textContent = t.replace(/^Cerrado, abre /, 'Abre ');
+  };
   trim();
   new MutationObserver(trim).observe(el, { childList: true, characterData: true, subtree: true });
 }
