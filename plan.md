@@ -228,3 +228,8 @@ Book a table
 - Drawer: Food and drink is a plain link, no submenu or chevron.
 - Mega menu: "See the full menu" is a secondary (ghost) button.
 - Home: the Del mar band now sits between Food and Drinks.
+
+## Dec 11, round 30
+- The clay-cup photo is the PoNy Chicc ($15), not a cantarito: tags, alt text, mega menu card and the home drinks list now say so, and the photos link to Signature cocktails.
+- The beaded-glass photo is PoNy's Marg ($14): it now carries that tag and alt text.
+- Footer credit on every page: "Website by Galvez & Partners Marketing and Advertising", linked to galvezandpartners.com (new tab, underlined, teal on hover).

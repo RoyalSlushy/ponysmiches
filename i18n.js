@@ -99,7 +99,8 @@ const ES = {
   'Our story': 'Nuestra historia',
   'Open in Google Maps': 'Abrir en Google Maps',
   'Night photographs by Jose Pacheco': 'Fotografías nocturnas de José Pacheco',
-  'Website by Adrian Chavez, Galvez & Partners': 'Sitio web de Adrian Chavez, Galvez & Partners',
+  'Website by': 'Sitio web de',
+  'Galvez & Partners Marketing and Advertising': 'Galvez & Partners Marketing and Advertising',
 
   // menu page
   'Most plates $10 to $45, micheladas $9 to $11, cocktails $13 to $22. Vegan options on request.':
@@ -240,7 +241,7 @@ const ES = {
   'Sliced hanger steak in dark sauce on a plate ringed with cucumber': 'Arrachera rebanada en salsa oscura en un plato rodeado de pepino',
   'Red langostinos fanned round a cup of green sauce on a cucumber ring': 'Langostinos rojos en abanico alrededor de una salsa verde sobre un anillo de pepino',
   'An amber old fashioned over one clear ice cube': 'Un old fashioned ámbar sobre un cubo de hielo transparente',
-  'A painted clay cantarito with a chile-salt rim and a dried orange wheel': 'Un cantarito de barro pintado con escarchado de chile y sal y una rodaja de naranja deshidratada',
+  'The PoNy Chicc in a painted clay cup with a chile-salt rim and a dried orange wheel': 'El PoNy Chicc en una copa de barro pintada con escarchado de chile y sal y una rodaja de naranja deshidratada',
   'Call us, (602) 633-6666': 'Llámanos, (602) 633-6666',
   "PoNy's Miches on social media": 'PoNy’s Miches en redes sociales',
   'Menu': 'Menú',
@@ -279,7 +280,7 @@ const ES = {
   'Footer': 'Pie de página',
   "Map: PoNy's Miches at 105 W Portland St, Phoenix, AZ 85003": 'Mapa: PoNy’s Miches en 105 W Portland St, Phoenix, AZ 85003',
   'Quick actions': 'Acciones rápidas',
-  'A pink cocktail in a beaded glass with a salt rim and two dried citrus wheels': 'Un cóctel rosa en un vaso labrado con escarchado de sal y dos rodajas de cítricos deshidratados',
+  "PoNy's Marg in a beaded glass with a salt rim and dried orange and lime wheels": 'La PoNy’s Marg en un vaso labrado con escarchado de sal y rodajas de naranja y limón deshidratadas',
   'Photos of the room': 'Fotos del salón',
   "A table of friends in the room with the living plant wall, the PoNy's Michés sign on it": 'Una mesa de amigos en el salón del muro de plantas, con el letrero de PoNy’s Michés',
   'An artist, back turned, burning a portrait into the wooden wall': 'Un artista, de espaldas, quemando un retrato en el muro de madera',
