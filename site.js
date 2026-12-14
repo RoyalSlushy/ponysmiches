@@ -502,3 +502,9 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     update();
   }
 }
+
+/* ---------------------------------------------------------------- footer year: 2027 (launch year), then the current year */
+for (const el of document.querySelectorAll('[data-year]')) {
+  const y = String(Math.max(2027, new Date().getFullYear()));
+  if (el.textContent !== y) el.textContent = y;
+}

@@ -241,3 +241,6 @@ Book a table
 - FAQ: the photo trio under the questions is gone; the page is the FAQ alone.
 - New story.html: the story (as the page's h1) and In the news, with View more. Nav "Story" on every page points to it; footer "Our story" and "In the news" too. In sitemap.xml.
 - Home keeps the short story section, now with an "Our story and the news" link; In the news left the home page (and its dot).
+
+## Dec 14, round 33
+- Footer copyright: 2027 (launch year) until then, the current year from 2027 on (site.js, [data-year]); 2027 is also in the HTML for no-script.
