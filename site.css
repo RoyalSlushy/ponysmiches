@@ -1043,3 +1043,31 @@ html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50p
   .rows > li.has-photo:hover { padding-top: calc(var(--s-5, 24px) + 64px); }
 }
 @media (prefers-reduced-motion: reduce) { .rows > li.has-photo { transition: none; } }
+
+/* full menu: hover waits 0.8 s before a photo row opens (leaving is immediate) */
+@media (hover: hover) {
+  .rows > li.has-photo:hover { transition-delay: .8s; }
+  .rows > li.has-photo:hover .rows__photo { transition-delay: .8s; }
+}
+
+/* full menu: on desktop the bottom bar is just the Next button, on the right edge of the page's content */
+@media (min-width: 1024px) {
+  .menu-next { left: auto; translate: none; width: auto; padding: 5px; gap: 0;
+    right: calc((100% - min(100% - 2 * var(--gut), var(--container))) / 2); }
+  .menu-next[data-state="off"] { translate: 0 16px; }
+  .menu-next__now { display: none; }
+}
+
+/* full menu top: a slow Ken Burns through six table photographs, 6 s each, one fading into the next */
+.menu-top__kb img { position: absolute; inset: 0; opacity: 0; transform-origin: 55% 50%; }
+.menu-top__kb img:first-child { opacity: 1; }
+.menu-top__kb img:nth-child(even) { transform-origin: 35% 60%; }
+html:not([data-motion="off"]) .menu-top__kb img { animation: kb6 36s linear infinite both; animation-delay: calc(var(--i) * 6s - 1s); }
+@keyframes kb6 {
+  0% { opacity: 0; transform: scale(1) translate(0, 0); }
+  3% { opacity: 1; }
+  17% { opacity: 1; }
+  21% { opacity: 0; transform: scale(1.12) translate(-2%, 1.5%); }
+  100% { opacity: 0; transform: scale(1.12) translate(-2%, 1.5%); }
+}
+@media (prefers-reduced-motion: reduce) { .menu-top__kb img { animation: none !important; } }

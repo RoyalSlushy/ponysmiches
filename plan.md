@@ -269,3 +269,9 @@ Book a table
 - Menu rows with a photo grow 64px taller on hover, the words sliding to the bottom (padding-top transition).
 - Prices in the menu groups sit 14px in from the right edge.
 - Carousels loop endlessly: copies of the photos follow the last one (hidden from readers and keys); Next from the last keeps moving forward, then jumps unseen to the real first; Previous from the first steps back onto the last. Desktop home strips that aren't carousels hide the copies.
+
+## Dec 15, round 38
+- Photo rows wait 0.8 s on hover before growing and widening the photo; leaving is immediate.
+- Desktop bottom bar: only the Next button, its right edge on the page content's right edge.
+- Full menu top: Ken Burns through six table photos (table spread, booth, overhead, fries, aguachile, micheladas), 6 s each, 36 s loop; still for reduced motion.
+- Subtitle: "Ceviches, aguachiles and mariscos, tacos and burgers from the kitchen; micheladas, cocktails and cold beer from the bar. Vegan options on request." (no prices).

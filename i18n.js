@@ -249,6 +249,7 @@ const ES = {
   'A seafood platter from above: chile-rubbed langostinos, shrimp and mussels in a ring of cucumber': 'Una charola de mariscos vista desde arriba: langostinos enchilados, camarones y mejillones en un anillo de pepino',
   'Scroll to our story': 'Bajar a nuestra historia',
   'Scroll to the menu': 'Bajar al menú',
+  'Ceviches, aguachiles and mariscos, tacos and burgers from the kitchen; micheladas, cocktails and cold beer from the bar. Vegan options on request.': 'Ceviches, aguachiles y mariscos, tacos y hamburguesas de la cocina; micheladas, cócteles y cerveza fría del bar. Opciones veganas a pedido.',
   "The chicken sandwich on a brioche bun with lettuce and a roasted chile on top": "El sándwich de pollo en pan brioche con lechuga y un chile asado encima",
   "PoNy Wings (5)": "Alitas PoNy (5)",
   "PoNy Wings": "Alitas PoNy",
