@@ -261,3 +261,6 @@ Book a table
 - Menu rows with a photo (18): the photo sits inset behind the row, darkened so the words read, and the row is a little taller. On hover the whole uncropped picture opens above the row (below it near the top of the screen). Phones show the backdrop only.
 - Fixes: the "Baja shrimp burger" photo is the chicken sandwich (renamed, re-tagged $20); "Wings" is "PoNy Wings" (tag and menu row).
 - Added an Agua de Rancho photo for its row.
+
+## Dec 15, round 36
+- Menu row photos now sit inside the row: right-aligned, 66% wide, fading out to the left (mask), cover-fit. On hover the photo widens to the full row (0.45 s). The pop-out preview and its -full images are gone.

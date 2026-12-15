@@ -1015,31 +1015,20 @@ html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50p
   .menu-photos[data-carousel-all] > a { flex-basis: calc((100% - var(--gutter)) / 2); }
 }
 
-/* a menu row with its photo: the picture sits inset behind the words, darkened so they read; the row grows a little */
-.rows > li.has-photo { position: relative; isolation: isolate; min-height: 92px; align-content: center;
-  padding-block: var(--s-5, 24px); }
+/* a menu row with its photo: the picture sits inside the row on the right, two thirds wide, fading out to the left
+   so the words read; the row is a little taller. Hover opens the picture across the whole row. */
+.rows > li.has-photo { position: relative; isolation: isolate; min-height: 92px; align-content: center; padding-block: var(--s-5, 24px); }
 .rows > li.has-photo:first-child { padding-top: var(--s-5, 24px); }
-/* the photo reaches 14px past the words on each side, so the text lines up with the rows without a photo */
-.rows__photo { position: absolute; inset: 6px -14px; z-index: -1; overflow: hidden; border-radius: var(--r-lg, 10px); pointer-events: none; }
-.rows__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: scale .5s var(--ease), filter .3s; }
-.rows__photo::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(5 7 7 / .9) 0%, rgb(5 7 7 / .72) 55%, rgb(5 7 7 / .6) 100%); transition: opacity .3s; }
-.rows > li.has-photo .rows__value { text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
-.rows > li.has-photo .rows__name small { color: color-mix(in oklab, var(--ink) 78%, transparent); }
-/* the whole picture, uncropped, on hover */
-.rows__peek { position: absolute; right: -14px; bottom: calc(100% - 4px); z-index: 2; width: min(300px, 78%);
-  border-radius: var(--r-lg, 10px); overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px rgb(0 0 0 / .55);
-  opacity: 0; visibility: hidden; translate: 0 8px; pointer-events: none;
-  transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s .22s; }
-.rows__peek img { display: block; width: 100%; height: auto; }
+.rows__photo { position: absolute; top: 6px; bottom: 6px; right: 0; width: 66%; z-index: -1; overflow: hidden;
+  border-radius: var(--r-lg, 10px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%); mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+  transition: width .45s var(--ease); }
+.rows__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.rows__photo::after { content: ""; position: absolute; inset: 0; background: rgb(5 7 7 / .42); transition: background-color .3s; }
+.rows > li.has-photo .rows__value { text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
+.rows > li.has-photo .rows__name small { color: color-mix(in oklab, var(--ink) 80%, transparent); }
 @media (hover: hover) {
-  .rows > li.has-photo:hover { z-index: 5; }
-  .rows > li.has-photo:hover .rows__photo img { scale: 1.03; }
-  .rows > li.has-photo:hover .rows__photo::after { opacity: .85; }
-  .rows > li.has-photo:hover .rows__peek { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s; }
+  .rows > li.has-photo:hover .rows__photo { width: 100%; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .35) 0, #000 40%); mask-image: linear-gradient(90deg, rgb(0 0 0 / .35) 0, #000 40%); }
+  .rows > li.has-photo:hover .rows__photo::after { background: rgb(5 7 7 / .5); }
 }
-/* near the top of the screen the preview opens under the row instead (site.js sets .peek-below) */
-.rows > li.has-photo.peek-below .rows__peek { bottom: auto; top: calc(100% - 4px); translate: 0 -8px; }
-.rows > li.has-photo.peek-below:hover .rows__peek { translate: 0 0; }
-@media (hover: none) { .rows__peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .rows__photo img, .rows__peek { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rows__photo { transition: none; } }

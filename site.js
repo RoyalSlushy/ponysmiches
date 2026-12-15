@@ -511,13 +511,3 @@ for (const el of document.querySelectorAll('[data-year]')) {
   if (el.textContent !== y) el.textContent = y;
 }
 
-
-/* ---------------------------------------------------------------- full menu: the hover preview of a row's photo opens under the row when there is no room above */
-for (const li of document.querySelectorAll('.rows > li.has-photo')) {
-  li.addEventListener('pointerenter', () => {
-    const peek = li.querySelector('.rows__peek');
-    const need = peek ? peek.offsetHeight + 16 : 300;
-    const nav = parseFloat(getComputedStyle(root).getPropertyValue('--nav')) || 72;
-    li.classList.toggle('peek-below', li.getBoundingClientRect().top - nav < need);
-  });
-}
