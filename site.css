@@ -1032,3 +1032,14 @@ html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50p
   .rows > li.has-photo:hover .rows__photo::after { background: rgb(5 7 7 / .5); }
 }
 @media (prefers-reduced-motion: reduce) { .rows__photo { transition: none; } }
+
+/* carousel copies (site.js, for the endless loop): only where the strip is a carousel */
+@media (min-width: 640px) { [data-carousel]:not([data-carousel-all]) > .is-clone { display: none; } }
+
+/* full menu rows: prices clear the edge; a row with a photo grows on hover and its words drop to the bottom */
+.groups .rows__value { padding-right: 14px; }
+.rows > li.has-photo { transition: padding-top .4s var(--ease); }
+@media (hover: hover) {
+  .rows > li.has-photo:hover { padding-top: calc(var(--s-5, 24px) + 64px); }
+}
+@media (prefers-reduced-motion: reduce) { .rows > li.has-photo { transition: none; } }

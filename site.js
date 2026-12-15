@@ -369,7 +369,7 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
 })();
 
 /* ---------------------------------------------------------------- the dish and drink photographs as carousels (phones; the full menu's rows at every width, [data-carousel-all]).
-   A swipe row with Previous and Next buttons under it; it moves on by itself every 4.5 s and goes back to the first at
+   A swipe row with Previous and Next buttons under it; it moves on by itself every 4.5 s and loops on past the last photo (copies follow it) rather than rewinding,
    the end. It holds still while a finger or the pointer is on it, while it is off screen, and for reduced motion. */
 {
   const phone = matchMedia('(max-width: 639px)');
@@ -388,15 +388,40 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     const [prev, next] = ctl.querySelectorAll('button');
     const dots = [...ctl.querySelectorAll('i')];
     const pad = () => parseFloat(getComputedStyle(strip).scrollPaddingInlineStart) || 0;
-    const index = () => {
-      const x = strip.scrollLeft + pad();
+    // "infinite": copies of every photo follow the last one, so Next from the end keeps going forward; once the strip
+    // rests on a copy it jumps, unseen, to the same photo in the first set (copies are hidden from readers and keys)
+    const n = items.length;
+    const clones = items.map((el) => {
+      const c = el.cloneNode(true);
+      c.classList.add('is-clone');
+      c.removeAttribute('data-reveal'); c.removeAttribute('data-parallax'); c.removeAttribute('id');
+      c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+      c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+      return c;
+    });
+    clones.forEach((c) => strip.append(c));
+    const all = items.concat(clones);
+    const left = (el) => el.offsetLeft - strip.offsetLeft - pad();
+    const raw = () => {
+      const x = strip.scrollLeft;
       let best = 0, d = Infinity;
-      items.forEach((el, i) => { const dd = Math.abs(el.offsetLeft - strip.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
-      return strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2 ? items.length - 1 : best;
+      all.forEach((el, i) => { const dd = Math.abs(left(el) - x); if (dd < d) { d = dd; best = i; } });
+      return best;
     };
+    const index = () => raw() % n;
+    const jump = (x) => { strip.style.scrollSnapType = 'none'; strip.scrollLeft = x; strip.offsetWidth; strip.style.scrollSnapType = ''; };
+    const settle = () => { const r = raw(); if (r >= n) jump(left(items[r - n])); };
+    let settleT = 0;
+    strip.addEventListener('scroll', () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); }, { passive: true });
     const go = (i) => {
-      const n = (i + items.length) % items.length;
-      strip.scrollTo({ left: items[n].offsetLeft - strip.offsetLeft - pad(), behavior: still ? 'auto' : 'smooth' });
+      const r = raw();
+      if (i < 0 || (i % n) < 0) { // Previous from the first: stand on the first copy, then step back onto the last photo
+        if (r < n) jump(left(clones[r]));
+        strip.scrollTo({ left: left(all[(r < n ? r + n : r) - 1]), behavior: still ? 'auto' : 'smooth' });
+        return;
+      }
+      const target = r + (i - (r % n));   // the next slot to the right of where it stands
+      strip.scrollTo({ left: left(all[Math.min(target, all.length - 1)]), behavior: still ? 'auto' : 'smooth' });
     };
     const mark = () => { const i = index(); dots.forEach((dot, k) => dot.classList.toggle('is-on', k === i)); };
     strip.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });

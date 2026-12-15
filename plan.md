@@ -264,3 +264,8 @@ Book a table
 
 ## Dec 15, round 36
 - Menu row photos now sit inside the row: right-aligned, 66% wide, fading out to the left (mask), cover-fit. On hover the photo widens to the full row (0.45 s). The pop-out preview and its -full images are gone.
+
+## Dec 15, round 37
+- Menu rows with a photo grow 64px taller on hover, the words sliding to the bottom (padding-top transition).
+- Prices in the menu groups sit 14px in from the right edge.
+- Carousels loop endlessly: copies of the photos follow the last one (hidden from readers and keys); Next from the last keeps moving forward, then jumps unseen to the real first; Previous from the first steps back onto the last. Desktop home strips that aren't carousels hide the copies.
