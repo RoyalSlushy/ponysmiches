@@ -1021,14 +1021,17 @@ html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50p
 .rows > li.has-photo:first-child { padding-top: var(--s-5, 24px); }
 .rows__photo { position: absolute; top: 6px; bottom: 6px; right: 0; width: 66%; z-index: -1; overflow: hidden;
   border-radius: var(--r-lg, 10px); pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%); mask-image: linear-gradient(90deg, transparent 0, #000 45%);
   transition: width .45s var(--ease); }
+/* the fade to the left: the page colour over the photo's left edge. On hover it stays until the row has opened, then thins */
+.rows__photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg, #050707) 0, rgb(5 7 7 / 0) 45%); transition: opacity .35s var(--ease); }
 .rows__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .rows__photo::after { content: ""; position: absolute; inset: 0; background: rgb(5 7 7 / .42); transition: background-color .3s; }
 .rows > li.has-photo .rows__value { text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
 .rows > li.has-photo .rows__name small { color: color-mix(in oklab, var(--ink) 80%, transparent); }
 @media (hover: hover) {
-  .rows > li.has-photo:hover .rows__photo { width: 100%; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .35) 0, #000 40%); mask-image: linear-gradient(90deg, rgb(0 0 0 / .35) 0, #000 40%); }
+  .rows > li.has-photo:hover .rows__photo { width: 100%; }
+  .rows > li.has-photo:hover .rows__photo::before { opacity: .55; transition-delay: .95s; }   /* 0.5 s wait + 0.45 s opening */
   .rows > li.has-photo:hover .rows__photo::after { background: rgb(5 7 7 / .5); }
 }
 @media (prefers-reduced-motion: reduce) { .rows__photo { transition: none; } }
@@ -1044,10 +1047,10 @@ html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50p
 }
 @media (prefers-reduced-motion: reduce) { .rows > li.has-photo { transition: none; } }
 
-/* full menu: hover waits 0.8 s before a photo row opens (leaving is immediate) */
+/* full menu: hover waits 0.5 s before a photo row opens (leaving is immediate) */
 @media (hover: hover) {
-  .rows > li.has-photo:hover { transition-delay: .8s; }
-  .rows > li.has-photo:hover .rows__photo { transition-delay: .8s; }
+  .rows > li.has-photo:hover { transition-delay: .5s; }
+  .rows > li.has-photo:hover .rows__photo { transition-delay: .5s; }
 }
 
 /* full menu: on desktop the bottom bar is just the Next button, on the right edge of the page's content */

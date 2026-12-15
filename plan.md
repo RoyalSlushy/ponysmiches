@@ -275,3 +275,7 @@ Book a table
 - Desktop bottom bar: only the Next button, its right edge on the page content's right edge.
 - Full menu top: Ken Burns through six table photos (table spread, booth, overhead, fries, aguachile, micheladas), 6 s each, 36 s loop; still for reduced motion.
 - Subtitle: "Ceviches, aguachiles and mariscos, tacos and burgers from the kitchen; micheladas, cocktails and cold beer from the bar. Vegan options on request." (no prices).
+
+## Dec 15, round 39
+- Row hover waits 0.5 s. The left fade is now an overlay (not a mask), so it holds while the row opens and only thins once the photo is full width (~0.95 s).
+- Header "Food and drink" opens menu.html from every page (home pointed at its own #menu section).
