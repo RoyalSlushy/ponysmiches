@@ -244,3 +244,14 @@ Book a table
 
 ## Dec 14, round 33
 - Footer copyright: 2027 (launch year) until then, the current year from 2027 on (site.js, [data-year]); 2027 is also in the HTML for no-script.
+
+## Dec 15, round 34
+- New Jose Pacheco gallery (147 photos, 21 dishes and drinks plus group shots). Used:
+  - Full menu photo rows, now six per section (two rows of three on desktop, swipe on phones):
+    - Seafood: ceviche trio, aguachile verde, aguachile negro, langostinos, aguachile tasajo, platter.
+    - Plates: FAAFO tacos, FEZ burger, PoNy's style burger, Baja shrimp burger, Baja shrimp fries, wings.
+    - Drinks: PoNy Chicc, Guadalupe Spritz, Ixchel, PoNy's Marg, ELG Old Fashioned, Mírala Eh!
+  - Full menu backdrop: the wide table spread (group photo 074).
+  - Dropdown cards on every page: new tasajo, langostinos, old fashioned and PoNy Chicc shots.
+- "Aguachile negro" has no price tag: the menu lists one aguachile at $26 (verde). Confirm if negro is a separate item.
+- Menu footer credits Jose Pacheco for the food and drink photographs.
