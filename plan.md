@@ -279,3 +279,6 @@ Book a table
 ## Dec 15, round 39
 - Row hover waits 0.5 s. The left fade is now an overlay (not a mask), so it holds while the row opens and only thins once the photo is full width (~0.95 s).
 - Header "Food and drink" opens menu.html from every page (home pointed at its own #menu section).
+
+## Dec 15, round 40
+- Menu bottom bar: a Previous button (up arrow only, no border, no label) beside Next. It glides back to the part before the one on screen; from the first part, to the top of the menu. Screen readers hear "Previous section" ("Sección anterior").

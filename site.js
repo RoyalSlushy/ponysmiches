@@ -453,7 +453,7 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
 }
 
 
-/* ---------------------------------------------------------------- full menu: bottom bar with the group on screen and a link to the next */
+/* ---------------------------------------------------------------- full menu: bottom bar with the group on screen, a link back to the one before and on to the next */
 {
   const bar = document.querySelector('.menu-next');
   // phones and tablets: one group after another (they stack); desktop: the three sections (groups sit in columns there)
@@ -464,6 +464,7 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
   const foot = document.querySelector('footer.closing');
   if (bar && groupList.length && sectionList.length && top && foot) {
     const now = bar.querySelector('.menu-next__now'), go = bar.querySelector('.menu-next__go'), name = bar.querySelector('.menu-next__name');
+    const back = bar.querySelector('.menu-next__prev');
     const label = g => g === foot ? 'Book a table' : (g.querySelector(':scope > .t-label') || g.querySelector('h2')).textContent.trim();
     let last = '';
     const update = () => {
@@ -482,6 +483,8 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
       now.textContent = i >= 0 ? label(groups[i]) : '';
       name.textContent = label(next);
       go.href = '#' + next.id;
+      // Previous: the part before the one on screen; from the first part, the top of the menu
+      if (back) back.href = i >= 1 ? '#' + groups[i - 1].id : '#top';
     };
     let raf = 0;
     const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
@@ -504,15 +507,15 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     let glide = 0;
     const stopGlide = () => { cancelAnimationFrame(glide); glide = 0; };
     for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stopGlide, { passive: true });
-    go.addEventListener('click', e => {
-      const id = go.getAttribute('href').slice(1), el = document.getElementById(id);
-      if (!el) return;
+    const glideTo = (link, e) => {
+      const id = link.getAttribute('href').slice(1), el = id === 'top' ? null : document.getElementById(id);
+      if (id !== 'top' && !el) return;
       e.preventDefault();
-      const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      const off = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0;
       // the target is re-read every frame: photos loading above it can move it while the page glides
-      const target = () => Math.max(0, Math.min(el.getBoundingClientRect().top + scrollY - off, document.documentElement.scrollHeight - innerHeight));
+      const target = () => el ? Math.max(0, Math.min(el.getBoundingClientRect().top + scrollY - off, document.documentElement.scrollHeight - innerHeight)) : 0;
       const from = scrollY, to = target();
-      history.replaceState(null, '', '#' + id);
+      history.replaceState(null, '', el ? '#' + id : location.pathname + location.search);
       stopGlide();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'off') { scrollTo(0, to); return; }
       const dur = Math.min(600, 320 + Math.abs(to - from) / 12), t0 = performance.now();
@@ -524,7 +527,9 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
         if (t === 1) setTimeout(() => { if (!glide && Math.abs(target() - scrollY) > 2) scrollTo(0, target()); }, 250);
       };
       glide = requestAnimationFrame(step);
-    });
+    };
+    go.addEventListener('click', e => glideTo(go, e));
+    back?.addEventListener('click', e => glideTo(back, e));
     new MutationObserver(() => { last = ''; setTimeout(update, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     update();
   }
