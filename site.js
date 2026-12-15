@@ -368,7 +368,7 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
   m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
 })();
 
-/* ---------------------------------------------------------------- phones: the dish and drink photographs as carousels.
+/* ---------------------------------------------------------------- the dish and drink photographs as carousels (phones; the full menu's rows at every width, [data-carousel-all]).
    A swipe row with Previous and Next buttons under it; it moves on by itself every 4.5 s and goes back to the first at
    the end. It holds still while a finger or the pointer is on it, while it is off screen, and for reduced motion. */
 {
@@ -407,11 +407,13 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
     prev.addEventListener('click', () => { go(index() - 1); hold(); release(); });
     next.addEventListener('click', () => { go(index() + 1); hold(); release(); });
     strip.addEventListener('touchstart', hold, { passive: true });
+    strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(); });
+    strip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') release(); });
     strip.addEventListener('touchend', release, { passive: true });
     for (const el of [strip, ctl]) { el.addEventListener('focusin', hold); el.addEventListener('focusout', release); }
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 }).observe(strip);
     if (!still) timer = setInterval(() => {
-      if (phone.matches && seen && !held && !document.hidden && !document.body.classList.contains('nav-locked')) go(index() + 1);
+      if ((phone.matches || strip.hasAttribute('data-carousel-all')) && seen && !held && !document.hidden && !document.body.classList.contains('nav-locked')) go(index() + 1);
     }, 4500);
   }
 }
@@ -507,4 +509,15 @@ for (const el of document.querySelectorAll('.cover__open[data-open-now], .nav__d
 for (const el of document.querySelectorAll('[data-year]')) {
   const y = String(Math.max(2027, new Date().getFullYear()));
   if (el.textContent !== y) el.textContent = y;
+}
+
+
+/* ---------------------------------------------------------------- full menu: the hover preview of a row's photo opens under the row when there is no room above */
+for (const li of document.querySelectorAll('.rows > li.has-photo')) {
+  li.addEventListener('pointerenter', () => {
+    const peek = li.querySelector('.rows__peek');
+    const need = peek ? peek.offsetHeight + 16 : 300;
+    const nav = parseFloat(getComputedStyle(root).getPropertyValue('--nav')) || 72;
+    li.classList.toggle('peek-below', li.getBoundingClientRect().top - nav < need);
+  });
 }

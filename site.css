@@ -991,3 +991,55 @@ html main:has(> .menu-top) > section:not(.menu-top) { padding-block: max(24px, c
 
 /* story page: the h1 wears the same size and colour as the story heading on the home page */
 html main > section.room-top#story h1 { font-size: clamp(30px, 1.8vw + 24px, 50px); line-height: 1.04; color: var(--teal-hi); text-wrap: balance; }
+
+/* ---------------------------------------------------------------- 32. full menu: one row of photos that moves on by itself, and rows with a photo */
+/* desktop and tablet: the photo row is a single strip, three across, scrolled by the carousel (site.js) */
+@media (min-width: 640px) {
+  .menu-photos[data-carousel-all] {
+    display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scrollbar-width: none; margin-bottom: 0;
+  }
+  .menu-photos[data-carousel-all]::-webkit-scrollbar { display: none; }
+  .menu-photos[data-carousel-all] > a { flex: 0 0 calc((100% - 2 * var(--gutter)) / 3); scroll-snap-align: start; }
+  .menu-photos[data-carousel-all] + .carousel-ctl { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: var(--s-4) 0 var(--s-7, 40px); }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__btns { display: flex; gap: 8px; }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border-radius: var(--r-btn, 4px); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s, scale .15s; }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__btn:is(:hover, :focus-visible) { border-color: var(--teal); color: var(--teal-hi); }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__btn:active { scale: .94; }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__dots { display: flex; gap: 8px; }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); transition: background-color .25s, scale .25s; }
+  .menu-photos[data-carousel-all] + .carousel-ctl .carousel-ctl__dots i.is-on { background: var(--teal); scale: 1.3; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .menu-photos[data-carousel-all] > a { flex-basis: calc((100% - var(--gutter)) / 2); }
+}
+
+/* a menu row with its photo: the picture sits inset behind the words, darkened so they read; the row grows a little */
+.rows > li.has-photo { position: relative; isolation: isolate; min-height: 92px; align-content: center;
+  padding-block: var(--s-5, 24px); }
+.rows > li.has-photo:first-child { padding-top: var(--s-5, 24px); }
+/* the photo reaches 14px past the words on each side, so the text lines up with the rows without a photo */
+.rows__photo { position: absolute; inset: 6px -14px; z-index: -1; overflow: hidden; border-radius: var(--r-lg, 10px); pointer-events: none; }
+.rows__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: scale .5s var(--ease), filter .3s; }
+.rows__photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(5 7 7 / .9) 0%, rgb(5 7 7 / .72) 55%, rgb(5 7 7 / .6) 100%); transition: opacity .3s; }
+.rows > li.has-photo .rows__value { text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.rows > li.has-photo .rows__name small { color: color-mix(in oklab, var(--ink) 78%, transparent); }
+/* the whole picture, uncropped, on hover */
+.rows__peek { position: absolute; right: -14px; bottom: calc(100% - 4px); z-index: 2; width: min(300px, 78%);
+  border-radius: var(--r-lg, 10px); overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px rgb(0 0 0 / .55);
+  opacity: 0; visibility: hidden; translate: 0 8px; pointer-events: none;
+  transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s .22s; }
+.rows__peek img { display: block; width: 100%; height: auto; }
+@media (hover: hover) {
+  .rows > li.has-photo:hover { z-index: 5; }
+  .rows > li.has-photo:hover .rows__photo img { scale: 1.03; }
+  .rows > li.has-photo:hover .rows__photo::after { opacity: .85; }
+  .rows > li.has-photo:hover .rows__peek { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s; }
+}
+/* near the top of the screen the preview opens under the row instead (site.js sets .peek-below) */
+.rows > li.has-photo.peek-below .rows__peek { bottom: auto; top: calc(100% - 4px); translate: 0 -8px; }
+.rows > li.has-photo.peek-below:hover .rows__peek { translate: 0 0; }
+@media (hover: none) { .rows__peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rows__photo img, .rows__peek { transition: none; } }

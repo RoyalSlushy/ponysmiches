@@ -255,3 +255,9 @@ Book a table
   - Dropdown cards on every page: new tasajo, langostinos, old fashioned and PoNy Chicc shots.
 - "Aguachile negro" has no price tag: the menu lists one aguachile at $26 (verde). Confirm if negro is a separate item.
 - Menu footer credits Jose Pacheco for the food and drink photographs.
+
+## Dec 15, round 35
+- Full menu photo strips: one row each, a carousel at every width (three across on desktop, two on tablets, one and a peek on phones). It moves on every 4.5 s, pauses under the mouse, a finger or focus, and while off screen; dots and arrows under it.
+- Menu rows with a photo (18): the photo sits inset behind the row, darkened so the words read, and the row is a little taller. On hover the whole uncropped picture opens above the row (below it near the top of the screen). Phones show the backdrop only.
+- Fixes: the "Baja shrimp burger" photo is the chicken sandwich (renamed, re-tagged $20); "Wings" is "PoNy Wings" (tag and menu row).
+- Added an Agua de Rancho photo for its row.
