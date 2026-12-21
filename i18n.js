@@ -294,6 +294,7 @@ const ES = {
   'The aqua neon over the burned-wood portrait wall, with Analiz and Pony standing beneath it': 'El neón aqua sobre el muro con el retrato en madera quemada, con Analiz y Pony debajo',
   'Blue neon sign on a dark wall: “PoNy’s made me do it!”': 'Letrero de neón azul en una pared oscura: “PoNy’s made me do it!”',
   'A table of seafood seen from above: chile-red prawns around green salsa, aguachile on cucumber, three bowls of ceviche, a shrimp cocktail and Baja tacos': 'Una mesa de mariscos vista desde arriba: langostinos en chile rojo alrededor de salsa verde, aguachile sobre pepino, tres tazones de ceviche, un cóctel de camarón y tacos Baja',
+  'A full dining room at night under rattan pendant lights, with the jungle mural and the “Live life, don’t let life live you” neon on the back wall': 'El comedor lleno de noche bajo lámparas de ratán, con el mural de selva y el neón “Live life, don’t let life live you” en la pared del fondo',
   'La Torre del PoNy, a stacked seafood tower with mango and chile sauce, on a blue plate': 'La Torre del PoNy, una torre de mariscos con mango y salsa de chile, en un plato azul',
   'A shrimp cocktail in a tall glass, topped with sliced avocado': 'Un cóctel de camarón en copa alta, con rebanadas de aguacate encima',
   'A platter of chile-red grilled prawns and shrimp around a cup of green salsa, on sliced cucumber': 'Una charola de langostinos y camarones asados en chile rojo alrededor de un vasito de salsa verde, sobre pepino en rodajas',

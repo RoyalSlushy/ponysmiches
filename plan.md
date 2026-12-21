@@ -293,3 +293,6 @@ Book a table
 ## Dec 21, round 42
 - Del mar band: replaced the client's 700px upload with Picflow Photo Gallery "Food Group Photos -9", an overhead seafood table (prawns, aguachile, three ceviches, shrimp cocktail, Baja tacos), at 960/1440/1920. The old band-spread files are removed.
 - Home footer credit now reads "Photographs by Jose Pacheco", since every home photo is his.
+
+## Dec 21, round 43
+- Walls marquee: removed the burned-wood mural photo (the aqua "Fue sin querer queriendo" neon with Analiz and Pony). In its place is a full dining room at night from the Grand Opening gallery (photo 95): rattan pendant lights, the jungle mural and the "Live life" neon. 3:2 at 720/1440, with Spanish alt text. The band-sign files are removed.
