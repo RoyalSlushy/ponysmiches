@@ -289,3 +289,7 @@ Book a table
 - Walls marquee ("Fue sin querer queriendo"): removed the low-angle chandelier storefront shot and added four food photos between the signs: La Torre del PoNy, a shrimp cocktail, grilled prawns, Baja tacos (Photo Gallery, 4:5 crops at 500/1000).
 - Reserve band: the chandelier storefront shot is now the backdrop (960/1280/1920, plus a 780x1170 phone crop), replacing the patio storefront.
 - Spanish alt text added for the new photos.
+
+## Dec 21, round 42
+- Del mar band: replaced the client's 700px upload with Picflow Photo Gallery "Food Group Photos -9", an overhead seafood table (prawns, aguachile, three ceviches, shrimp cocktail, Baja tacos), at 960/1440/1920. The old band-spread files are removed.
+- Home footer credit now reads "Photographs by Jose Pacheco", since every home photo is his.

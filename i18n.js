@@ -99,6 +99,7 @@ const ES = {
   'Our story': 'Nuestra historia',
   'Open in Google Maps': 'Abrir en Google Maps',
   'Night photographs by Jose Pacheco': 'Fotografías nocturnas de José Pacheco',
+  'Photographs by Jose Pacheco': 'Fotografías de José Pacheco',
   'Website by': 'Sitio web de',
   'Galvez & Partners Marketing and Advertising': 'Galvez & Partners Marketing and Advertising',
 
@@ -292,6 +293,7 @@ const ES = {
   'Photographs of the room and its neon signs': 'Fotos del salón y sus letreros de neón',
   'The aqua neon over the burned-wood portrait wall, with Analiz and Pony standing beneath it': 'El neón aqua sobre el muro con el retrato en madera quemada, con Analiz y Pony debajo',
   'Blue neon sign on a dark wall: “PoNy’s made me do it!”': 'Letrero de neón azul en una pared oscura: “PoNy’s made me do it!”',
+  'A table of seafood seen from above: chile-red prawns around green salsa, aguachile on cucumber, three bowls of ceviche, a shrimp cocktail and Baja tacos': 'Una mesa de mariscos vista desde arriba: langostinos en chile rojo alrededor de salsa verde, aguachile sobre pepino, tres tazones de ceviche, un cóctel de camarón y tacos Baja',
   'La Torre del PoNy, a stacked seafood tower with mango and chile sauce, on a blue plate': 'La Torre del PoNy, una torre de mariscos con mango y salsa de chile, en un plato azul',
   'A shrimp cocktail in a tall glass, topped with sliced avocado': 'Un cóctel de camarón en copa alta, con rebanadas de aguacate encima',
   'A platter of chile-red grilled prawns and shrimp around a cup of green salsa, on sliced cucumber': 'Una charola de langostinos y camarones asados en chile rojo alrededor de un vasito de salsa verde, sobre pepino en rodajas',
