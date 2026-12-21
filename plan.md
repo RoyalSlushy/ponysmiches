@@ -296,3 +296,6 @@ Book a table
 
 ## Dec 21, round 43
 - Walls marquee: removed the burned-wood mural photo (the aqua "Fue sin querer queriendo" neon with Analiz and Pony). In its place is a full dining room at night from the Grand Opening gallery (photo 95): rattan pendant lights, the jungle mural and the "Live life" neon. 3:2 at 720/1440, with Spanish alt text. The band-sign files are removed.
+
+## Dec 21, round 44
+- Walls section: removed the dining room photo (the marquee is now seven tall tiles, food and neon alternating) and the "Read the walls" kicker.
