@@ -282,3 +282,10 @@ Book a table
 
 ## Dec 15, round 40
 - Menu bottom bar: a Previous button (up arrow only, no border, no label) beside Next. It glides back to the part before the one on screen; from the first part, to the top of the menu. Screen readers hear "Previous section" ("Sección anterior").
+
+## Dec 21, round 41
+- Del mar band: searched the whole Picflow collection (Menu Photo Gallery, Photo Gallery, Grand Opening, Media Night, Videos; 696 photos) by image hash. The seafood tower photo is not in it, so the band keeps the 1400px version for now.
+- Story section (home and story.html): removed the Downtown Phoenix skyline inset and the space it reserved.
+- Walls marquee ("Fue sin querer queriendo"): removed the low-angle chandelier storefront shot and added four food photos between the signs: La Torre del PoNy, a shrimp cocktail, grilled prawns, Baja tacos (Photo Gallery, 4:5 crops at 500/1000).
+- Reserve band: the chandelier storefront shot is now the backdrop (960/1280/1920, plus a 780x1170 phone crop), replacing the patio storefront.
+- Spanish alt text added for the new photos.

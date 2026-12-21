@@ -137,7 +137,7 @@ html main > section.band--close { height: clamp(520px, 86vh, 820px); }
 /* ------------------------------------------------------------------ 6. the sections */
 .grid--top { align-items: center; }
 /* story: the text beside the opening-day photograph, a small square photograph over its corner */
-.story__media { position: relative; padding-bottom: 12%; }
+.story__media { position: relative; }
 .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
 .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .story__inset { position: absolute; left: -10%; bottom: 0; width: 42%; margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6); outline: 6px solid var(--night); }
