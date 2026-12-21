@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "place",
+ "category": "Mexican seafood bar and grill",
+ "primary": "Book a table",
+ "rounds": 3,
+ "start": "2026-12-07T21:15:56.045Z",
+ "by": "gate.mjs --start"
+}
